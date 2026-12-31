@@ -10,14 +10,16 @@ import {
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useNavigate } from 'react-router-dom';
-import { useT } from '../i18n/useLangContext';
+import { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { QUESTIONS, NUM_QUESTIONS } from '../bti/questions';
 import { Answers, scoreAnswers } from '../bti/scoring';
+import Seo from '../seo/Seo';
 
 type QuestionId = keyof ReturnType<typeof useT>['questions'];
 
 export default function WizardPage() {
   const t = useT();
+  const localized = useLocalizedPath();
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -44,7 +46,7 @@ export default function WizardPage() {
     if (selected === undefined) return;
     if (isLast) {
       const code = scoreAnswers({ ...answers, [question.id]: selected });
-      navigate(`/loading/${code}`);
+      navigate(localized(`/loading/${code}/`));
     } else {
       setIndex(index + 1);
     }
@@ -52,8 +54,7 @@ export default function WizardPage() {
 
   return (
     <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-      <title>{`${t.home_cta_start} — ${t.app_title}`}</title>
-      <meta name="description" content={t.app_description} />
+      <Seo title={t.seo_test_title} description={t.seo_test_description} />
       <Stack spacing={1} sx={{ mb: { xs: 3, sm: 4 } }}>
         <Stack direction="row" justifyContent="space-between" alignItems="baseline">
           <Typography variant="body2" sx={{ color: 'text.secondary' }} data-testid="wizard-progress-text">
@@ -83,6 +84,7 @@ export default function WizardPage() {
         }}
       >
         <Typography
+          component="h1"
           variant="h4"
           sx={{
             fontSize: { xs: '1.4rem', sm: '1.75rem' },

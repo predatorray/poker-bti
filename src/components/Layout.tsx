@@ -2,6 +2,7 @@ import React, { ReactNode, useState } from 'react';
 import {
   AppBar,
   Box,
+  Button,
   Container,
   IconButton,
   Toolbar,
@@ -11,7 +12,7 @@ import {
 import ShareIcon from '@mui/icons-material/Share';
 import { Link as RouterLink } from 'react-router-dom';
 import LanguageMenu from '../i18n/LanguageMenu';
-import { useT } from '../i18n/useLangContext';
+import { useLocalizedPath, useT } from '../i18n/useLangContext';
 import ShareDialog from './ShareDialog';
 
 interface LayoutProps {
@@ -20,6 +21,7 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   const t = useT();
+  const localized = useLocalizedPath();
   const [shareOpen, setShareOpen] = useState(false);
 
   return (
@@ -48,7 +50,7 @@ export default function Layout({ children }: LayoutProps) {
           <Typography
             variant="h6"
             component={RouterLink}
-            to="/"
+            to={localized('/')}
             sx={{
               flexGrow: 1,
               color: 'text.primary',
@@ -59,6 +61,16 @@ export default function Layout({ children }: LayoutProps) {
           >
             {t.app_title}
           </Typography>
+          <Button
+            component={RouterLink}
+            to={localized('/types/')}
+            color="inherit"
+            size="small"
+            sx={{ px: 1.5, mr: 0.5 }}
+            data-testid="header-types-link"
+          >
+            {t.nav_types}
+          </Button>
           <Tooltip title={t.share_button}>
             <IconButton
               onClick={() => setShareOpen(true)}
@@ -76,6 +88,7 @@ export default function Layout({ children }: LayoutProps) {
       </AppBar>
       <ShareDialog open={shareOpen} onClose={() => setShareOpen(false)} />
       <Container
+        component="main"
         maxWidth="md"
         sx={{
           flex: 1,

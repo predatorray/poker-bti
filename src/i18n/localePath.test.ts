@@ -1,0 +1,25 @@
+import { localizePath, splitLocalePath } from './localePath';
+
+describe('splitLocalePath', () => {
+  test.each([
+    ['/', 'en', '/'],
+    ['/test/', 'en', '/test/'],
+    ['/zh', 'zh', '/'],
+    ['/zh/', 'zh', '/'],
+    ['/zh/result/NSGI/', 'zh', '/result/NSGI/'],
+    ['/zhou/', 'en', '/zhou/'],
+  ])('%s -> %s %s', (pathname, lang, path) => {
+    expect(splitLocalePath(pathname)).toEqual({ lang, path });
+  });
+});
+
+describe('localizePath', () => {
+  test.each([
+    ['/', 'en', '/'],
+    ['/', 'zh', '/zh/'],
+    ['/test', 'en', '/test/'],
+    ['/result/NSGI/', 'zh', '/zh/result/NSGI/'],
+  ] as const)('%s in %s -> %s', (path, lang, expected) => {
+    expect(localizePath(path, lang)).toBe(expected);
+  });
+});

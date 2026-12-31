@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 test('home page renders the start CTA', async ({ page }) => {
   await expect(page.getByTestId('start-test-button')).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: /Poker BTI/i, level: 2 }),
+    page.getByRole('heading', { name: /Poker BTI/i, level: 1 }),
   ).toBeVisible();
 });
 
@@ -35,6 +35,11 @@ test('completes the wizard and shows a valid result type', async ({ page }) => {
   expect(code).toMatch(/^[NM][SC][GV][IT]$/);
 
   await expect(page.getByTestId('result-type-name')).toBeVisible();
+  // Test takers get their result; people who land here from search get a profile.
+  await expect(page.getByText('You are', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('result-retake-button')).toHaveText('Retake the Test');
+  await page.reload();
+  await expect(page.getByText('You are', { exact: true })).toBeVisible();
 });
 
 test('wizard previous button preserves answers and navigates back', async ({ page }) => {

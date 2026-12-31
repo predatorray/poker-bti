@@ -4,7 +4,7 @@
 players. Twelve quick questions reveal which kind of player you really are at
 the table.
 
-👉 **Try it online: <https://predatorray.github.io/poker-bti/>**
+👉 **Try it online: <https://www.predatorray.me/poker-bti/>**
 
 ![Result page screenshot](https://raw.githubusercontent.com/predatorray/poker-bti/assets/screenshot-result.png)
 
@@ -15,7 +15,8 @@ GitHub Pages.
 
 - React 19 + TypeScript (Create React App)
 - MUI 7
-- `react-router-dom` 7 (BrowserRouter, prerendered routes for GitHub Pages)
+- `react-router-dom` 7 (BrowserRouter)
+- Every page rendered to static HTML at build time, then hydrated
 - Lightweight in-house i18n (English + 简体中文)
 - Jest + React Testing Library (unit tests)
 - Playwright (end-to-end tests, desktop + mobile profiles)
@@ -41,12 +42,36 @@ npm test             # unit tests (watch mode)
 npm run test:ci      # unit tests (single run)
 npm run e2e:install  # one-time: download Playwright Chromium
 npm run e2e          # run end-to-end tests
+npm run images       # regenerate social cards and icons in public/
 ```
+
+## Pages and search
+
+`npm run build` ends with `scripts/prerender.js`, which renders these routes to
+HTML in both languages and writes `sitemap.xml` and `404.html`:
+
+| Route | Page |
+|-------|------|
+| `/` | Home, FAQ |
+| `/test/` | The test |
+| `/types/` | All 16 types, grouped by playing style |
+| `/result/<CODE>/` | One type's profile; also where the test ends |
+
+Chinese pages have the same paths under `/zh/`. Visitors with a Chinese browser,
+or who picked Chinese before, are moved there from the English URLs on arrival.
+
+- Titles, descriptions, canonical and `hreflang` links, social tags and JSON-LD
+  come from `src/seo/`. Render `<Seo>` once per page.
+- Internal links go through `useLocalizedPath()`, which adds the language prefix
+  and the trailing slash. GitHub Pages redirects URLs without the slash.
+- To add an indexable route, add it to `src/App.tsx` and to `PATHS` in
+  `src/prerender.tsx`.
 
 ## Deploy
 
 The `homepage` field in `package.json` is set for
-`https://predatorray.github.io/poker-bti`. To deploy:
+`https://www.predatorray.me/poker-bti`, which is also the base of every canonical
+URL. To deploy:
 
 ```bash
 npm run deploy

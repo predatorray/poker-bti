@@ -14,7 +14,7 @@ export function supportLanguage(lang: string): SupportedLanguages | undefined {
 type TranslationSchema<T> = T extends (...args: infer A) => any
   ? (...args: A) => string
   : T extends readonly any[]
-    ? { [K in keyof T]: string }
+    ? { [K in keyof T]: TranslationSchema<T[K]> }
     : T extends object
       ? { readonly [K in keyof T]: TranslationSchema<T[K]> }
       : string;

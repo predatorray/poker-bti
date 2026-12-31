@@ -1,7 +1,11 @@
 {
   "short_name": "Poker BTI",
-  "name": "Poker Behavior Type Indicator",
-  "icons": [],
+  "name": "Poker BTI: Poker Personality Test",
+  "description": "A 12-question personality test for Texas Hold'em players, with 16 possible types.",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#0a6b3d",
