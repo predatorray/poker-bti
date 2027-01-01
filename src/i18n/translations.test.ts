@@ -1,10 +1,29 @@
 import en from './locales/en';
 import zh from './locales/zh';
+import zhHant from './locales/zh-hant';
+import { supportLanguage } from './translations.type';
 import { ALL_TYPE_CODES } from '../bti/types';
 import { QUESTIONS } from '../bti/questions';
 import { familyOf } from '../bti/families';
 
-const LOCALES = { en, zh };
+const LOCALES = { en, zh, 'zh-hant': zhHant };
+
+describe('supportLanguage', () => {
+  test.each([
+    ['en-US', 'en'],
+    ['zh', 'zh'],
+    ['zh-CN', 'zh'],
+    ['zh-SG', 'zh'],
+    ['zh-Hans-HK', 'zh'],
+    ['zh-hant', 'zh-hant'],
+    ['zh-TW', 'zh-hant'],
+    ['zh-HK', 'zh-hant'],
+    ['zh-Hant-MO', 'zh-hant'],
+    ['fr-FR', undefined],
+  ])('%s -> %s', (tag, expected) => {
+    expect(supportLanguage(tag)).toBe(expected);
+  });
+});
 
 describe('translations', () => {
   test.each(Object.entries(LOCALES))('all 16 types are translated in %s', (_name, locale) => {

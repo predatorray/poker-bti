@@ -49,7 +49,7 @@ test.describe('without JavaScript', () => {
 
   test('every sitemap URL is a complete, self-canonical page', async ({ page }) => {
     const paths = await sitemapPaths(page);
-    expect(paths).toHaveLength(2 * (3 + 16));
+    expect(paths).toHaveLength(3 * (3 + 16));
 
     const titles = new Set<string>();
     const descriptions = new Set<string>();
@@ -59,13 +59,14 @@ test.describe('without JavaScript', () => {
       expect(response!.status(), p).toBe(200);
 
       const head = await readHead(page);
-      const neutral = p.replace(/^\/zh\//, '/');
+      const neutral = p.replace(/^\/zh(-hant)?\//, '/');
       expect(head.titles, p).toHaveLength(1);
       expect(head.descriptions, p).toHaveLength(1);
       expect(head.canonicals, p).toEqual([SITE_URL + p]);
       expect(head.alternates, p).toEqual({
         en: SITE_URL + neutral,
         zh: `${SITE_URL}/zh${neutral}`,
+        'zh-hant': `${SITE_URL}/zh-hant${neutral}`,
         'x-default': SITE_URL + neutral,
       });
       titles.add(head.titles[0]);
@@ -76,7 +77,7 @@ test.describe('without JavaScript', () => {
 
       await expect(page.locator('html')).toHaveAttribute(
         'lang',
-        p.startsWith('/zh/') ? 'zh-CN' : 'en',
+        p.startsWith('/zh-hant/') ? 'zh-Hant' : p.startsWith('/zh/') ? 'zh-CN' : 'en',
       );
       await expect(page.locator('h1'), p).toHaveCount(1);
       for (const json of await page.locator('script[type="application/ld+json"]').allTextContents()) {
@@ -111,7 +112,7 @@ test('hydration reuses the prerendered markup and head tags', async ({ page }) =
   });
   page.on('pageerror', (e) => problems.push(e.message));
 
-  for (const p of ['/', '/test/', '/types/', '/result/NSGI/', '/zh/', '/zh/result/MCVT/']) {
+  for (const p of ['/', '/test/', '/types/', '/result/NSGI/', '/zh/', '/zh/result/MCVT/', '/zh-hant/', '/zh-hant/result/MCVT/']) {
     await page.goto(p);
     await page.getByTestId('header-share-button').click();
     await expect(page.getByTestId('share-dialog')).toBeVisible();

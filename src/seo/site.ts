@@ -13,11 +13,13 @@ export const AUTHOR = { name: 'predatorray', url: 'https://www.predatorray.me' }
 export const HTML_LANG: Record<SupportedLanguages, string> = {
   en: 'en',
   zh: 'zh-CN',
+  'zh-hant': 'zh-Hant',
 };
 
 export const OG_LOCALE: Record<SupportedLanguages, string> = {
   en: 'en_US',
   zh: 'zh_CN',
+  'zh-hant': 'zh_TW',
 };
 
 export const OG_IMAGE_WIDTH = 1200;

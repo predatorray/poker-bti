@@ -170,10 +170,14 @@ const CHINA_TARGETS: ShareTarget[] = [
   },
 ];
 
-/** Every network is offered in both languages; the local ones come first. */
+/**
+ * Every network is offered in every language; the local ones come first. In Taiwan and
+ * Hong Kong those are the global ones.
+ */
 const TARGETS: Record<SupportedLanguages, ShareTarget[]> = {
   en: [...GLOBAL_TARGETS, ...CHINA_TARGETS],
   zh: [...CHINA_TARGETS, ...GLOBAL_TARGETS],
+  'zh-hant': [...GLOBAL_TARGETS, ...CHINA_TARGETS],
 };
 
 export default function ShareDialog({ open, onClose, text, image = 'home' }: ShareDialogProps) {

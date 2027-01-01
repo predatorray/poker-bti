@@ -56,10 +56,14 @@ test('wizard previous button preserves answers and navigates back', async ({ pag
   await expect(page.getByTestId('wizard-next-button')).toBeEnabled();
 });
 
-test('language switcher updates UI to Chinese', async ({ page }) => {
+test('language switcher updates UI to Simplified and Traditional Chinese', async ({ page }) => {
   await page.getByTestId('language-menu-button').click();
   await page.getByTestId('language-option-zh').click();
   await expect(page.getByTestId('start-test-button')).toContainText('开始测试');
+
+  await page.getByTestId('language-menu-button').click();
+  await page.getByTestId('language-option-zh-hant').click();
+  await expect(page.getByTestId('start-test-button')).toContainText('開始測驗');
 });
 
 test('retake from the result returns to the wizard', async ({ page }) => {

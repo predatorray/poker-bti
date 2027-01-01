@@ -1,7 +1,7 @@
 import { Translations } from '../translations.type';
 
 const zh: Translations = {
-  lang: '中文',
+  lang: '简体中文',
   app_title: 'Poker BTI',
   app_subtitle: '德州扑克人格类型测试',
   app_description:
