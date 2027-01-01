@@ -56,6 +56,22 @@ describe('translations', () => {
     for (const d of descriptions) expect(d.length).toBeLessThanOrEqual(160);
   });
 
+  // Guides and hands have their own titles, which scripts/build-content.js checks.
+  test.each(Object.entries(LOCALES))('section titles and descriptions fit a search snippet in %s', (_name, t) => {
+    // Chinese characters take the room of two Latin letters.
+    const width = (s: string) => Array.from(s).reduce((n, ch) => n + (ch > '\u2e7f' ? 2 : 1), 0);
+    const titles = [t.seo_learn_title, t.seo_videos_title(10), t.seo_news_title, t.seo_glossary_title(100), t.seo_community_title];
+    const descriptions = [
+      t.seo_learn_description,
+      t.seo_videos_description,
+      t.seo_news_description,
+      t.seo_glossary_description(100),
+      t.seo_community_description,
+    ];
+    for (const title of titles) expect(width(title)).toBeLessThanOrEqual(65);
+    for (const d of descriptions) expect(width(d)).toBeLessThanOrEqual(160);
+  });
+
   test.each(Object.entries(LOCALES))('all questions are translated in %s with two options', (_name, locale) => {
     for (const q of QUESTIONS) {
       const qt = (locale.questions as any)[q.id];

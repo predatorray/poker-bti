@@ -1,20 +1,18 @@
 import React from 'react';
-import { Box, Button, Container, Stack, Typography } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
-import useLangContext, { useLocalizedPath, useT } from '../i18n/useLangContext';
+import { Box, Container, Stack, Typography } from '@mui/material';
+import useLangContext, { useT } from '../i18n/useLangContext';
 import { FAMILIES } from '../bti/families';
 import Footer from '../components/Footer';
+import TestCta from '../components/TestCta';
 import TypeTile from '../components/TypeTile';
 import PokerChip from '../components/poker/PokerChip';
 import Suit from '../components/poker/Suit';
 import Seo from '../seo/Seo';
 import { typesStructuredData } from '../seo/structuredData';
-import { GOLD } from '../theme';
 
 export default function TypesPage() {
   const t = useT();
   const { lang } = useLangContext();
-  const localized = useLocalizedPath();
 
   return (
     <Box data-testid="types-page">
@@ -69,20 +67,7 @@ export default function TypesPage() {
         );
       })}
 
-      <Box sx={{ bgcolor: GOLD, py: { xs: 6, md: 8 }, px: 2, textAlign: 'center' }}>
-        <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' } }}>
-          {t.types_cta_heading}
-        </Typography>
-        <Button
-          component={RouterLink}
-          to={localized('/test/')}
-          variant="contained"
-          size="large"
-          sx={{ mt: 3, px: 6, py: 1.75, fontSize: '1.25rem' }}
-        >
-          {t.home_cta_start}
-        </Button>
-      </Box>
+      <TestCta heading={t.types_cta_heading} />
       <Footer />
     </Box>
   );

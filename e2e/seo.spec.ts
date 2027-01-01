@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
 import path from 'path';
 
 // These tests read the prerendered files as a crawler would, without running
@@ -8,6 +8,10 @@ import path from 'path';
 const SITE_URL: string = JSON.parse(
   readFileSync(path.join(__dirname, '../package.json'), 'utf8'),
 ).homepage.replace(/\/$/, '');
+
+const CONTENT = path.join(__dirname, '../content');
+const GUIDES = readdirSync(path.join(CONTENT, 'learn')).filter((f) => f.endsWith('.en.md')).length;
+const HANDS = readFileSync(path.join(CONTENT, 'videos.yaml'), 'utf8').match(/^- slug:/gm)!.length;
 
 interface HeadTags {
   titles: string[];
@@ -49,7 +53,8 @@ test.describe('without JavaScript', () => {
 
   test('every sitemap URL is a complete, self-canonical page', async ({ page }) => {
     const paths = await sitemapPaths(page);
-    expect(paths).toHaveLength(3 * (3 + 16));
+    // Home, test, types, 16 results, five section pages, and each guide and hand.
+    expect(paths).toHaveLength(3 * (3 + 16 + 5 + GUIDES + HANDS));
 
     const titles = new Set<string>();
     const descriptions = new Set<string>();
@@ -98,7 +103,7 @@ test.describe('without JavaScript', () => {
       await page.goto(p);
       const hrefs = await page
         .locator('a[href^="/"]')
-        .evaluateAll((links) => links.map((a) => a.getAttribute('href')!));
+        .evaluateAll((links) => links.map((a) => a.getAttribute('href')!.split('#')[0]));
       queue.push(...hrefs);
     }
     expect(Array.from(seen).sort()).toEqual((await sitemapPaths(page)).sort());
@@ -112,7 +117,34 @@ test('hydration reuses the prerendered markup and head tags', async ({ page }) =
   });
   page.on('pageerror', (e) => problems.push(e.message));
 
-  for (const p of ['/', '/test/', '/types/', '/result/NSGI/', '/zh/', '/zh/result/MCVT/', '/zh-hant/', '/zh-hant/result/MCVT/']) {
+  const paths = [
+    '/',
+    '/test/',
+    '/types/',
+    '/result/NSGI/',
+    '/learn/',
+    '/learn/hand-rankings/',
+    '/learn/starting-hands/',
+    '/learn/table-positions/',
+    '/videos/',
+    '/videos/dwan-wesley-2023/',
+    '/news/',
+    '/glossary/',
+    '/community/',
+    '/zh/',
+    '/zh/result/MCVT/',
+    '/zh/learn/pot-odds/',
+    '/zh/videos/moneymaker-farha-2003/',
+    '/zh/news/',
+    '/zh/glossary/',
+    '/zh-hant/',
+    '/zh-hant/result/MCVT/',
+    '/zh-hant/learn/starting-hands/',
+    '/zh-hant/videos/dwan-wesley-2023/',
+    '/zh-hant/news/',
+    '/zh-hant/glossary/',
+  ];
+  for (const p of paths) {
     await page.goto(p);
     await page.getByTestId('header-share-button').click();
     await expect(page.getByTestId('share-dialog')).toBeVisible();

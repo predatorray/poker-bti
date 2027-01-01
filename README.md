@@ -2,7 +2,8 @@
 
 **Poker Behavior Type Indicator** — a 16-personality test for Texas Hold'em
 players. Twelve quick questions reveal which kind of player you really are at
-the table.
+the table. Around the test there's a small poker hub in English and Chinese:
+strategy guides, famous hands on YouTube, news, a glossary and a community page.
 
 👉 **Try it online: <https://www.predatorray.me/poker-bti/>**
 
@@ -26,6 +27,7 @@ GitHub Pages.
 - `react-router-dom` 7 (BrowserRouter)
 - Every page rendered to static HTML at build time, then hydrated
 - Lightweight in-house i18n (English, 简体中文 and 繁體中文)
+- Guides, hands, news and glossary in Markdown and YAML under `content/`
 - Jest + React Testing Library (unit tests)
 - Playwright (end-to-end tests, desktop + mobile profiles)
 
@@ -56,6 +58,7 @@ suit and a colour on the site:
 npm install
 npm start            # dev server on http://localhost:3000
 npm run build        # production bundle
+npm run content      # check and compile content/ (start, build and test do this too)
 npm test             # unit tests (watch mode)
 npm run test:ci      # unit tests (single run)
 npm run e2e:install  # one-time: download Playwright Chromium
@@ -71,6 +74,29 @@ table, chips and hole cards are vector graphics added afterwards, so every playe
 holds exactly two different cards. [`scripts/art`](scripts/art/README.md) has the
 prompts and the steps to redraw them.
 
+## Writing content
+
+Everything outside the test is in `content/`, with English and Simplified Chinese
+side by side. Traditional Chinese is made from the Simplified by
+`scripts/traditional.js`, which also holds the poker words the converter gets wrong.
+To write a passage by hand instead, add a `zh-hant` text next to `zh`, or a
+`<slug>.zh-hant.md` guide. `scripts/build-content.js` checks it and compiles it to JSON; a missing
+translation, a dead internal link, a title too long for search results or a card
+dealt twice stops the build with a message.
+
+| To add | Edit |
+|--------|------|
+| News | An entry at the top of `content/news.yaml`, with its source |
+| A famous hand | An entry in `content/videos.yaml`, with the YouTube ID and the cards |
+| A term | An entry in `content/glossary.yaml` |
+| A link, book or film | An entry in `content/community.yaml` |
+| A guide | `content/learn/<slug>.en.md` and `<slug>.zh.md`, and the slug in `content/learn/index.yaml`; then `npm run images -- learn-<slug>` for its social card |
+
+New pages get their route, sitemap entry and place in the lists by themselves.
+Inside Markdown, cards go in backticks (`` `As Kh` ``), links to other pages start
+with a slash and have no language prefix (`/glossary/#outs`), and a `widget` code
+block places one of the charts from `src/components/content/widgets`.
+
 ## Pages and search
 
 `npm run build` ends with `scripts/prerender.js`, which renders these routes to
@@ -82,6 +108,11 @@ HTML in every language and writes `sitemap.xml` and `404.html`:
 | `/test/` | The test |
 | `/types/` | All 16 types, with a guide to each family's style |
 | `/result/<CODE>/` | One type's profile; also where the test ends |
+| `/learn/`, `/learn/<slug>/` | Guides by category, one guide |
+| `/videos/`, `/videos/<slug>/` | Famous hands, one hand with its video |
+| `/news/` | News, newest first |
+| `/glossary/` | Poker terms, with the name in the other language |
+| `/community/` | Forums, channels, courses, books and films |
 
 Chinese pages have the same paths under `/zh/` (Simplified) and `/zh-hant/`
 (Traditional). Visitors with a Chinese browser, or who picked Chinese before, are
@@ -92,8 +123,10 @@ Traditional, everyone else Simplified.
   come from `src/seo/`. Render `<Seo>` once per page.
 - Internal links go through `useLocalizedPath()`, which adds the language prefix
   and the trailing slash. GitHub Pages redirects URLs without the slash.
-- To add an indexable route, add it to `src/App.tsx` and to `PATHS` in
+- To add an indexable route, add it to `src/App.tsx` and to `PAGES` in
   `src/prerender.tsx`.
+- Each page's text is a separate chunk, loaded by `src/content/store.ts` before
+  hydration. If it can't be fetched, the static page stays up as it is.
 
 ## Deploy
 

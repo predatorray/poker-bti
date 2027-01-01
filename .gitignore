@@ -9,6 +9,9 @@
 # production
 /build
 
+# compiled from content/ by scripts/build-content.js
+/src/content/generated/
+
 # misc
 .DS_Store
 .env.local

@@ -62,6 +62,117 @@ const en = {
   nav_home: 'Home',
   nav_types: 'Player types',
   nav_breadcrumb_label: 'Breadcrumb',
+  nav_learn: 'Learn',
+  nav_videos: 'Famous hands',
+  nav_news: 'News',
+  nav_glossary: 'Glossary',
+  nav_community: 'Community',
+  nav_menu: 'Menu',
+  nav_label: 'Main',
+
+  format_date: (year: number, month: number, day: number) =>
+    `${
+      ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][month - 1]
+    } ${day}, ${year}`,
+  content_updated: (date: string) => `Updated ${date}`,
+  content_sources: 'Sources:',
+
+  seo_learn_title: "Learn Texas Hold'em: Free Poker Strategy Guides",
+  seo_learn_description:
+    "Free Texas Hold'em guides: rules, hand rankings, positions, starting hands, pot odds, bluffing, tilt and bankroll. Short, in plain words, no sign-up.",
+  learn_heading: "Learn Texas Hold'em",
+  learn_intro:
+    "Short guides you can read between hands. If you've never played, go through the basics in order. If you have, strategy is where the money is, and the last two are where most of it gets lost.",
+  learn_start_here: 'Start here',
+  learn_categories: {
+    basics: { name: 'The basics', summary: 'Rules, hands, seats, and how to run a game that people come back to.' },
+    strategy: { name: 'Strategy', summary: 'Which hands to play, what a call costs, and when to bet.' },
+    mindset: { name: 'Head and wallet', summary: 'How to keep a bad night from becoming an expensive one.' },
+  },
+  guide_minutes: (minutes: number) => `${minutes} min read`,
+  guide_toc: 'In this guide',
+  guide_next: 'Next guide',
+  guide_more: 'More guides',
+
+  seo_videos_title: (count: number) => `${count} Famous Poker Hands on YouTube, Explained Card by Card`,
+  seo_videos_description:
+    "Moneymaker's bluff, aces losing to aces, a royal flush against four aces: watch the most famous poker hands on YouTube and see what each player was thinking.",
+  videos_heading: 'Famous poker hands',
+  videos_intro:
+    "Every poker player ends up watching these sooner or later. Each page has the video, the cards, the betting on every street, and what you can take to your own table.",
+  video_play: (title: string) => `Video: ${title}`,
+  video_watch_on: (channel: string) => `Watch on YouTube (${channel})`,
+  video_fallback: "Video won't load? The whole hand is written out below.",
+  video_board: 'The board',
+  video_won: 'Won the pot',
+  video_pot: 'Pot',
+  video_story_heading: 'What happened',
+  video_lesson_heading: 'What to take from it',
+  video_more: 'More famous hands',
+
+  seo_news_title: 'Poker News: WSOP, WPT and the Stories Worth Knowing',
+  seo_news_description:
+    'Poker news without the filler: who won the WSOP and WPT, records, rule changes and cheating cases, each in a short paragraph with a link to the source.',
+  news_heading: 'Poker news',
+  news_intro: 'What happened in poker, a paragraph or two at a time. Every item links to where it was reported.',
+
+  seo_glossary_title: (count: number) => `Poker Terms Glossary: ${count} Words Explained (With Chinese)`,
+  seo_glossary_description: (count: number) =>
+    `${count} poker terms in plain English, from ante to VPIP: nit, cooler, blocker, 3-bet, GTO and more, each with its Chinese name.`,
+  glossary_heading: 'Poker glossary',
+  glossary_intro: (count: number) =>
+    `${count} words you'll hear at the table or in a video, each with its Chinese name for when your game is bilingual.`,
+  glossary_filter: 'Find a term',
+  glossary_no_match: (query: string) => `Nothing here matches "${query}".`,
+
+  seo_community_title: 'Poker Community Guide: Forums, Channels, Books and Films',
+  seo_community_description:
+    'Where poker players hang out: forums, YouTube channels, news sites, free courses, books and films, with a line on what each one is good for.',
+  community_heading: 'Where poker players hang out',
+  community_intro:
+    "Poker is more fun with people to argue with. These are the forums, channels, books and films we'd send a friend to. Nobody paid to be listed, and there are no links to real-money sites.",
+  community_suggest_heading: "What's missing?",
+  community_suggest_body: 'If your favorite channel, book or famous hand should be here, open an issue on GitHub and say why.',
+  community_suggest_cta: 'Suggest something',
+
+  home_hub_heading: 'Around the table',
+  home_hub_intro: 'Hands worth rewatching, guides to get better, and what happened in poker lately.',
+  home_hub_videos: 'Famous hands',
+  home_hub_guides: 'Guides',
+  home_hub_news: 'Latest news',
+  home_hub_all_videos: 'All famous hands',
+  home_hub_all_guides: 'All guides',
+  home_hub_all_news: 'All news',
+  home_hub_glossary: (count: number) => `Glossary: ${count} poker terms`,
+  result_read_heading: (name: string) => `Guides for ${name}`,
+
+  // Best to worst, like the HandRankings widget that shows them.
+  hand_names: [
+    'Royal flush',
+    'Straight flush',
+    'Four of a kind',
+    'Full house',
+    'Flush',
+    'Straight',
+    'Three of a kind',
+    'Two pair',
+    'One pair',
+    'High card',
+  ],
+  hands_column_hand: 'Hand',
+  hands_column_example: 'Example',
+  hands_column_chance: 'Chance by the river',
+  hands_one_in: (n: string) => `1 in ${n}`,
+  chart_caption: 'Hands to raise first in, by seat',
+  chart_early: 'Any seat',
+  chart_cutoff: 'Cutoff or button',
+  chart_button: 'Button only',
+  chart_fold: 'Fold',
+  chart_share: (percent: string) => `${percent} of hands`,
+  seat_early: 'Act early: play tight',
+  seat_late: 'Act late: play more hands',
+  seat_blinds: 'Blinds: first to act after the flop',
+  seat_dealer: 'Dealer button',
 
   social_card_heading: 'The poker personality test',
   home_how_heading: 'How the poker personality test works',
@@ -106,6 +217,7 @@ const en = {
   types_intro:
     'Poker books sort players into four styles by how many hands they play and how hard they bet them. Poker BTI asks two more questions: do you decide with math or with reads, and what happens to you after a bad beat? That makes 16 types. Find yours below, or find the person who keeps taking your money.',
   types_cta_heading: 'Not sure which one you are?',
+  test_cta_heading: 'What kind of player are you?',
 
   type_overline: 'Poker player type',
   type_style_heading: (style: string) => `Playing style: ${style.toLowerCase()}`,
@@ -164,6 +276,8 @@ const en = {
 
   footer_author: 'AUTHOR',
   footer_source: 'SOURCE',
+  footer_note:
+    "A hobby site. There's no gambling here and no real-money games. If you play elsewhere, follow your local law and only bring what you can afford to lose.",
   result_axes_heading: 'Your dimensions',
   result_family_heading: (family: string) => `More ${family} at the table`,
 

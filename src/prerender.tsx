@@ -8,15 +8,29 @@ import { CacheProvider } from '@emotion/react';
 import createEmotionServer from '@emotion/server/create-instance';
 import App from './App';
 import { ALL_TYPE_CODES } from './bti/types';
+import { getContentIndex, preloadContent } from './content/store';
 import { DEFAULT_LANGUAGE, localizePath } from './i18n/localePath';
 import { SUPPORTED_LANGUAGES, SupportedLanguages } from './i18n/translations.type';
 import { HTML_LANG, pageUrl } from './seo/site';
 
-const PATHS = [
-  '/',
-  '/test/',
-  '/types/',
-  ...ALL_TYPE_CODES.map((code) => `/result/${code}/`),
+const { guides, videos, latestNews } = getContentIndex(DEFAULT_LANGUAGE);
+
+const latest = (items: { updated: string }[]) =>
+  items.reduce((max, { updated }) => (updated > max ? updated : max), '');
+
+/** Every indexable page, with the date its content last changed where that's known. */
+const PAGES: { path: string; lastmod?: string }[] = [
+  { path: '/' },
+  { path: '/test/' },
+  { path: '/types/' },
+  ...ALL_TYPE_CODES.map((code) => ({ path: `/result/${code}/` })),
+  { path: '/learn/', lastmod: latest(guides) },
+  ...guides.map(({ slug, updated }) => ({ path: `/learn/${slug}/`, lastmod: updated })),
+  { path: '/videos/', lastmod: latest(videos) },
+  ...videos.map(({ slug, updated }) => ({ path: `/videos/${slug}/`, lastmod: updated })),
+  { path: '/news/', lastmod: latestNews[0].date },
+  { path: '/glossary/' },
+  { path: '/community/' },
 ];
 
 export interface PrerenderedPage {
@@ -27,8 +41,9 @@ export interface PrerenderedPage {
   body: string;
 }
 
-function renderPage(path: string, lang: SupportedLanguages): PrerenderedPage {
+async function renderPage(path: string, lang: SupportedLanguages): Promise<PrerenderedPage> {
   const localizedPath = localizePath(path, lang);
+  await preloadContent(localizedPath);
   // Same key as Emotion's default client cache, so the styles are adopted.
   const cache = createCache({ key: 'css' });
   const { extractCriticalToChunks, constructStyleTagsFromChunks } =
@@ -58,9 +73,9 @@ function renderPage(path: string, lang: SupportedLanguages): PrerenderedPage {
   };
 }
 
-export function renderPages(): PrerenderedPage[] {
-  return SUPPORTED_LANGUAGES.flatMap((lang) =>
-    PATHS.map((path) => renderPage(path, lang)),
+export function renderPages(): Promise<PrerenderedPage[]> {
+  return Promise.all(
+    SUPPORTED_LANGUAGES.flatMap((lang) => PAGES.map(({ path }) => renderPage(path, lang))),
   );
 }
 
@@ -77,9 +92,11 @@ export function renderSitemap(): string {
       .join('');
 
   const urls = SUPPORTED_LANGUAGES.flatMap((lang) =>
-    PATHS.map(
-      (path) =>
-        `  <url>\n    <loc>${pageUrl(path, lang)}</loc>\n${alternates(path)}  </url>\n`,
+    PAGES.map(
+      ({ path, lastmod }) =>
+        `  <url>\n    <loc>${pageUrl(path, lang)}</loc>\n` +
+        (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : '') +
+        `${alternates(path)}  </url>\n`,
     ),
   );
 

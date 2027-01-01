@@ -6,6 +6,7 @@ import useLangContext, { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { FAMILIES } from '../bti/families';
 import { AXES, AXIS_POLES } from '../bti/types';
 import Footer from '../components/Footer';
+import HomeHub from '../components/content/HomeHub';
 import TypeTile from '../components/TypeTile';
 import PokerChip from '../components/poker/PokerChip';
 import Suit from '../components/poker/Suit';
@@ -244,6 +245,8 @@ export default function HomePage() {
           </Button>
         </Container>
       </Box>
+
+      <HomeHub />
 
       <Box sx={{ bgcolor: GOLD, py: { xs: 6, md: 9 } }}>
         <Container maxWidth="lg" component="section">

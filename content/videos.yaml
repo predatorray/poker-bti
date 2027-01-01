@@ -1,0 +1,436 @@
+# Famous hands on YouTube, one page each under /videos/<slug>/.
+#
+# Cards: rank + suit, e.g. As = ace of spades, Th or 10h = ten of hearts.
+# `youtube` is the 11-character ID from the video's URL. Prefer the official channel.
+# `uploaded` is optional: the date shown under the video on YouTube.
+# `won: true` marks whoever took the pot. Leave `board` out if the suits aren't known.
+# `story` and `lesson` are Markdown, like the guides.
+
+- slug: moneymaker-farha-2003
+  youtube: EUxk1P172Xc
+  channel: The Chip Race
+  uploaded: 2019-08-26
+  updated: 2027-01-01
+  year: 2003
+  event: { en: WSOP Main Event, zh: WSOP 主赛事 }
+  title:
+    en: "Moneymaker's bluff against Sam Farha"
+    zh: Moneymaker 诈唬 Sam Farha
+  seoTitle:
+    en: "Moneymaker vs Farha: the 2003 WSOP Bluff, Hand by Hand"
+    zh: Moneymaker 诈唬 Farha：2003 年 WSOP 世纪诈唬解析
+  description:
+    en: "Chris Moneymaker shoved the river with king high against Sam Farha's top pair in 2003. The video, both hands, every bet, and why it worked."
+    zh: 2003 年 WSOP 主赛事单挑，Chris Moneymaker 拿 K 高牌在河牌全下，逼退 Sam Farha 的顶对。视频、双方底牌、每条街的下注和成功的原因。
+  players:
+    - { name: Chris Moneymaker, cards: Ks 7h, won: true }
+    - { name: Sam Farha, cards: Qs 9h }
+  board: 9s 2d 6s 8s 3h
+  story:
+    en: |
+      Two players were left out of 839. Chris Moneymaker was an accountant from Tennessee who had won his seat in a small online satellite. Sam Farha was a high-stakes professional with an unlit cigarette in his mouth. First prize was $2.5 million.
+
+      Moneymaker raised to 100,000 and Farha called. Farha flopped top pair, and both of them checked. The `8s` on the turn gave Moneymaker a flush draw and a straight draw, so when Farha bet 300,000 he raised to 800,000. Farha called.
+
+      The river was the `3h`, and Moneymaker had nothing. Farha checked. Moneymaker moved all in. Farha thought about it for a long time, said aloud that his opponent must have missed a flush draw, and folded the best hand anyway.
+    zh: |
+      839 人参赛，只剩两个人。Chris Moneymaker 是田纳西州的一名会计，靠一场线上小卫星赛赢到了参赛资格。Sam Farha 是高额桌职业牌手，嘴里总叼着一根没点的烟。冠军奖金 250 万美元。
+
+      Moneymaker 加注到 10 万，Farha 跟注。Farha 翻牌中了顶对，两人都过牌。转牌 `8s` 让 Moneymaker 同时有了同花听牌和顺子听牌，所以 Farha 下注 30 万时，他加注到 80 万。Farha 跟注。
+
+      河牌是 `3h`，Moneymaker 什么都没中。Farha 过牌，Moneymaker 全下。Farha 想了很久，甚至说出了对手可能是同花没中，最后还是把更大的牌弃掉了。
+  lesson:
+    en: |
+      The bluff worked because the story held together. A flush, a straight and two pair would all have raised that turn and shoved that river. He also picked someone who could fold. The same bet into a [calling station](/glossary/#calling-station) would have sent him home, and poker in the 2000s might have looked different. More on choosing your moment in [how to bluff](/learn/bluffing/).
+    zh: |
+      这个诈唬能成，是因为故事讲得通：同花、顺子、两对，都会在转牌加注、在河牌全下。他也选对了人，Farha 是弃得了牌的。同样的下注放到[跟注站](/glossary/#calling-station)面前，他当场就回家了，之后的扑克热潮也许会是另一个样子。怎么挑时机，见[怎么诈唬](/learn/bluffing/)。
+  source: { name: PokerNews, url: "https://www.pokernews.com/strategy/analyzing-moneymaker-bluff-of-the-century-against-farha-35218.htm" }
+
+- slug: chan-seidel-1988
+  youtube: pf6tSFq9QXE
+  channel: The Chip Race
+  uploaded: 2026-07-19
+  updated: 2027-01-01
+  year: 1988
+  event: { en: WSOP Main Event, zh: WSOP 主赛事 }
+  title:
+    en: "Johnny Chan traps Erik Seidel, the hand from Rounders"
+    zh: 陈金海慢打 Erik Seidel：《赌王之王》里的那手牌
+  seoTitle:
+    en: "Johnny Chan vs Erik Seidel 1988: the Rounders Hand"
+    zh: 陈金海 vs Erik Seidel：1988 年 WSOP 与电影《赌王之王》
+  description:
+    en: "The last hand of the 1988 WSOP, replayed in the film Rounders. Johnny Chan flops a straight and lets Erik Seidel bet himself out."
+    zh: 1988 年 WSOP 主赛事最后一手牌，后来被电影《赌王之王》（Rounders）引用。陈金海翻牌中顺子，一路示弱，等 Erik Seidel 自己全下。
+  players:
+    - { name: Johnny Chan, cards: Jc 9c, won: true }
+    - { name: Erik Seidel, cards: Qc 7h }
+  board: Qs 8d Th 2s 6d
+  story:
+    en: |
+      Johnny Chan was the defending champion. Erik Seidel was 28, had worked in the stock market in New York, and was playing his first World Series.
+
+      Chan just called from the button with `Jc 9c` and flopped the best possible hand, a queen-high straight. Seidel had top pair. There was a bet and a raise on the flop, and Chan only called. On the turn both of them checked.
+
+      That check is what the hand is remembered for. After the `6d` on the river Seidel decided his queen was good and moved all in, and Chan called at once. He had won the Main Event twice in a row. Ten years later Matt Damon's character watches the tape over and over in Rounders.
+    zh: |
+      陈金海（Johnny Chan）是卫冕冠军。Erik Seidel 当时 28 岁，之前在纽约做股票，这是他第一次打世界扑克系列赛。
+
+      陈金海在庄位拿 `Jc 9c` 只是跟注，翻牌直接中了最大的牌，Q 高顺子。Seidel 中了顶对。翻牌有人下注、有人加注，陈金海只是跟。转牌，两个人都过牌。
+
+      这手牌出名，就出名在这个过牌。河牌发出 `6d`，Seidel 觉得自己的 Q 已经够大，于是全下，陈金海立刻跟注，连续第二年拿下主赛事冠军。十年后的电影《赌王之王》里，马特·达蒙演的主角反复看的就是这盘录像。
+  lesson:
+    en: |
+      Slow playing is right when your opponent will bet for you and few cards can hurt you. Chan had both. Most of the time you have neither, and checking a big hand just wins a small pot. [Value betting](/learn/value-betting/) is the better habit.
+
+      Seidel did fine, by the way. He has won ten bracelets since.
+    zh: |
+      慢打要满足两个条件：对手会替你下注，而且后面没几张牌能伤到你。陈金海两个都有。大多数时候你一个都没有，拿着大牌过牌，只会赢个小底池。平时还是老老实实[价值下注](/learn/value-betting/)更好。
+
+      顺便一提，Seidel 后来也混得不错，到现在已经拿了十条金手链。
+  source: { name: PokerListings, url: "https://www.pokerlistings.com/news/wsop-main-event-heads-up-flashback-erik-seidel-vs-johnny-chan-54663" }
+
+- slug: dwan-eastgate-greenstein
+  youtube: k-fO6YegeGU
+  channel: Conscious Poker by Alec Torelli
+  uploaded: 2016-10-06
+  updated: 2027-01-01
+  year: 2009
+  event: { en: High Stakes Poker, zh: High Stakes Poker 节目 }
+  title:
+    en: "Tom Dwan bluffs two better hands at once"
+    zh: Tom Dwan 一次吓退两手更好的牌
+  seoTitle:
+    en: "Tom Dwan's Bluff vs Eastgate and Greenstein Explained"
+    zh: Tom Dwan 诈唬 Eastgate 和 Greenstein：三人底池解析
+  description:
+    en: "On High Stakes Poker, Tom Dwan made Peter Eastgate fold three deuces and Barry Greenstein fold aces. Every card, every bet, and his own explanation."
+    zh: 在 High Stakes Poker 节目里，Tom Dwan 拿一对 T，让 Peter Eastgate 弃掉三条 2，又让 Barry Greenstein 弃掉 AA。每条街的下注和他自己的解释。
+  players:
+    - { name: Tom Dwan, cards: Qc Tc, won: true }
+    - { name: Barry Greenstein, cards: Ah Ac }
+    - { name: Peter Eastgate, cards: 4h 2d }
+  board: Td 2c 2s 7d
+  story:
+    en: |
+      Barry Greenstein raised to $2,500 with aces and all seven other players called. Eight people saw the flop.
+
+      Greenstein bet $10,000. Tom Dwan, with a pair of tens, raised to $37,300. Everyone got out of the way except Peter Eastgate, the 2008 world champion, who had three deuces and just called. Greenstein called too. Dwan now had the worst hand of the three.
+
+      On the turn they both checked to him, and he bet $104,200. Eastgate folded. Greenstein thought for a long time and folded his aces. When another player said Greenstein had thrown away the best hand, Dwan corrected him: Eastgate had.
+    zh: |
+      Barry Greenstein 拿 AA 加注到 2500 美元，其他七个人全都跟了，八个人一起看翻牌。
+
+      Greenstein 下注 1 万。Tom Dwan 有一对 T，加注到 37300。其他人都让开了，只有 2008 年世界冠军 Peter Eastgate 拿着三条 2，平跟。Greenstein 也跟了。这时候 Dwan 的牌是三个人里最小的。
+
+      转牌两人都过牌给他，他下注 104200。Eastgate 弃牌。Greenstein 想了很久，也弃掉了 AA。旁边有人说 Greenstein 把最大的牌扔了，Dwan 当场纠正：最大的是 Eastgate。
+  lesson:
+    en: |
+      In a Q&A years later Dwan called the play terrible on paper. When Eastgate called the flop, Dwan was almost certain he had a deuce, and he still saw a spot to bluff, because each opponent had to worry about the other one as well as about him. Eastgate couldn't be sure three deuces with a four was good with two people showing so much strength.
+
+      Enjoy it, and don't copy it. Bluffing into two players who have both just called is usually a fast way to lose money.
+    zh: |
+      多年以后回答提问，Dwan 自己也说，这手牌从纸面上看很糟糕。Eastgate 一跟翻牌，他就几乎认定对方有一张 2，但他还是看到了诈唬的机会，因为两个对手要提防的不只是他，还有彼此。两个人都这么强势，Eastgate 没法确定自己踢脚是 4 的三条 2 还够不够大。
+
+      看着过瘾就好，别学。两个人刚刚都跟了注，你还去诈唬他们，通常是亏钱最快的办法。
+  source: { name: PokerNews, url: "https://www.pokernews.com/news/2026/02/tom-dwan-peter-eastgate-high-stakes-poker-hand-50552.htm" }
+
+- slug: drinan-katz-aces
+  youtube: uFynwiUdsx4
+  channel: Ride The Pine
+  uploaded: 2014-07-30
+  updated: 2027-01-01
+  year: 2014
+  event: { en: "WSOP Big One for One Drop, $1 million buy-in", zh: WSOP 一滴水慈善赛，买入 100 万美元 }
+  title:
+    en: "Aces lose to aces in a $1 million tournament"
+    zh: 百万美元买入，AA 输给了 AA
+  seoTitle:
+    en: "Aces vs Aces: Connor Drinan's $1 Million Bad Beat"
+    zh: AA 输给 AA：Connor Drinan 的百万美元暴击
+  description:
+    en: "Connor Drinan and Cary Katz both had pocket aces in the 2014 Big One for One Drop. Four hearts came and a $1 million entry was gone."
+    zh: 2014 年一滴水慈善赛，Connor Drinan 和 Cary Katz 都拿着 AA。公共牌连来四张红桃，Drinan 的 100 万美元买入就此报销。附概率计算。
+  players:
+    - { name: Connor Drinan, cards: Ad Ac }
+    - { name: Cary Katz, cards: As Ah, won: true }
+  board: 2d Kh 5h 4h 2h
+  story:
+    en: |
+      Forty-two people paid $1 million each to play. On the second day, still short of the prizes, Connor Drinan looked down at aces. Cary Katz raised to 225,000, Drinan made it 580,000, Katz went to 2 million, and Drinan moved all in for 4.97 million. Katz called straight away, because he had the other two aces.
+
+      When that happens the pot is nearly always split. But the flop had two hearts, and Katz had the `Ah`. The turn was a heart. The river was a heart. Katz had a flush and Drinan was out.
+    zh: |
+      42 个人，每人交了 100 万美元参赛。第二天，离钱圈还有一段距离，Connor Drinan 看到了 AA。Cary Katz 加注到 22.5 万，Drinan 加到 58 万，Katz 加到 200 万，Drinan 全下 497 万。Katz 秒跟，因为另外两张 A 在他手里。
+
+      这种情况几乎总是平分底池。可翻牌有两张红桃，而 Katz 手里有 `Ah`。转牌，红桃。河牌，还是红桃。Katz 成了同花，Drinan 出局。
+  lesson:
+    en: |
+      There isn't one, and that's the point. Before the flop each of them had about a 2% chance of winning outright. After the flop Katz needed two hearts in a row, which happens 4.5% of the time. Drinan played it perfectly and lost a million dollars.
+
+      If you ever need proof that a good decision and a good result are two different things, this is it. It's worth watching before you read about [tilt](/learn/tilt-control/).
+    zh: |
+      这手牌没什么可学的，重点就在这里。翻牌前，两个人单独赢下底池的概率各只有 2% 左右。翻牌后 Katz 需要连来两张红桃，概率 4.5%。Drinan 打得毫无问题，然后输掉了一百万美元。
+
+      如果哪天你需要证明“决定做得对”和“结果好”是两回事，就看这手。建议先看它，再去读[怎么控制上头](/learn/tilt-control/)。
+  source: { name: PokerNews, url: "https://www.pokernews.com/news/2021/08/connor-drinan-bad-luck-friday-13th-39638.htm" }
+
+- slug: hansen-negreanu-quads
+  youtube: vjM60lqRhPg
+  channel: PokerGO
+  updated: 2027-01-01
+  year: 2006
+  event: { en: High Stakes Poker, zh: High Stakes Poker 节目 }
+  pot: { en: "$575,700", zh: 575700 美元 }
+  title:
+    en: "Gus Hansen's quads against Negreanu's full house"
+    zh: Gus Hansen 的四条对上 Negreanu 的葫芦
+  seoTitle:
+    en: "Hansen vs Negreanu: Quads Beat a Full House for $575,700"
+    zh: Hansen vs Negreanu：四条打葫芦，57 万美元底池
+  description:
+    en: "Gus Hansen turned four fives against Daniel Negreanu's sixes full on High Stakes Poker in 2006. The cards, the bets, and whether he could have folded."
+    zh: 2006 年 High Stakes Poker，Gus Hansen 转牌中四条 5，Daniel Negreanu 拿着 6 带 5 的葫芦。底牌、每条街的下注，以及 Negreanu 能不能弃。
+  players:
+    - { name: Gus Hansen, cards: 5d 5c, won: true }
+    - { name: Daniel Negreanu, cards: 6s 6h }
+  board: 9c 6d 5h 5s 8s
+  story:
+    en: |
+      Blinds were $300 and $600. Gus Hansen raised to $2,100 with fives, Daniel Negreanu made it $5,000 with sixes, and Hansen called.
+
+      Both flopped three of a kind, and Negreanu's was bigger. He bet $8,000, Hansen raised to $26,000, and Negreanu called. Then came the `5s`. It gave Negreanu a full house and gave Hansen four of a kind.
+
+      Hansen bet $24,000 and was called. On the river he checked. Negreanu bet $65,000, and Hansen moved all in for $232,000. Negreanu talked his way through the hands Hansen could have, named the right one, and called. The pot was $575,700.
+    zh: |
+      盲注 300/600 美元。Gus Hansen 拿一对 5 加注到 2100，Daniel Negreanu 拿一对 6 再加到 5000，Hansen 跟注。
+
+      两人翻牌都中了暗三条，Negreanu 的更大。他下注 8000，Hansen 加注到 26000，Negreanu 跟。接着来了 `5s`：Negreanu 成了葫芦，Hansen 成了四条。
+
+      Hansen 下注 24000，被跟注。河牌他过牌，Negreanu 下注 65000，Hansen 全下 232000。Negreanu 一边念叨一边把 Hansen 可能有的牌数了一遍，也说到了正确答案，最后还是跟了。底池 575700 美元。
+  lesson:
+    en: |
+      This is a [cooler](/glossary/#cooler): two hands so strong that the money was always going in. Negreanu loses only to four fives, nines full and eights full, and beats plenty of hands that Hansen would play the same way. Folding here would be a mistake you'd repeat a hundred times to save yourself once.
+
+      Look at Hansen's river check, though. By then Negreanu was sure to bet, so checking won him more than betting would have.
+    zh: |
+      这叫[冤家牌](/glossary/#cooler)：两边都太强，钱注定要进去。能赢 Negreanu 的只有四条 5、9 的葫芦和 8 的葫芦，而 Hansen 会这么打的牌里，被他打败的还有很多。在这里弃牌，等于为了躲开这一次，另外多错一百次。
+
+      值得学的是 Hansen 河牌的过牌。他知道 Negreanu 一定会下注，所以过牌赢到的比自己下注更多。
+  source: { name: PokerNews, url: "https://www.pokernews.com/news/2017/02/five-most-historic-poker-hands-27011.htm" }
+
+- slug: royal-flush-vs-quad-aces-2008
+  youtube: YfmtSw1xfRU
+  channel: PokerGO
+  uploaded: 2024-12-25
+  updated: 2027-01-01
+  year: 2008
+  event: { en: WSOP Main Event, zh: WSOP 主赛事 }
+  title:
+    en: "Royal flush against four aces"
+    zh: 皇家同花顺撞上四条 A
+  seoTitle:
+    en: "Royal Flush vs Quad Aces: the 2008 WSOP Bad Beat"
+    zh: 皇家同花顺打四条 A：2008 年 WSOP 最惨暴击
+  description:
+    en: "In the 2008 WSOP Main Event, Motoyuki Mabuchi rivered four aces and lost to Justin Phillips's royal flush. The hand, the board and the odds."
+    zh: 2008 年 WSOP 主赛事，Motoyuki Mabuchi 河牌中四条 A，却输给 Justin Phillips 的皇家同花顺。底牌、公共牌，以及为什么不可能弃牌。
+  players:
+    - { name: Justin Phillips, cards: Kd Jd, won: true }
+    - { name: Motoyuki Mabuchi, cards: Ac As }
+  board: Ah 9c Qd Td Ad
+  story:
+    en: |
+      The cameras reached the table just as the river was dealt. Motoyuki Mabuchi had started with aces, flopped a third one and now had all four. He checked, hoping somebody would bet. Justin Phillips did.
+
+      Mabuchi said "gamble!" and pushed his chips in. Phillips called before he'd finished and turned over `Kd Jd`. The same ace that made Mabuchi's four of a kind had given Phillips a royal flush. The actor Ray Romano was sitting at the table and looked as surprised as everyone else.
+    zh: |
+      摄像机赶到的时候，正好发河牌。Motoyuki Mabuchi 起手就是 AA，翻牌又中一张，现在四张 A 全在他手里。他过牌，等别人下注。Justin Phillips 下了。
+
+      Mabuchi 喊了一声“gamble！”，把筹码推了出去。话音没落 Phillips 就跟了，翻出 `Kd Jd`。给 Mabuchi 凑成四条的那张 A，同时给了 Phillips 皇家同花顺。演员 Ray Romano 当时就坐在这一桌，表情和其他人一样震惊。
+  lesson:
+    en: |
+      Only one hand in the whole deck beats four aces on that board, and it's the one Phillips had. Nobody folds there, and nobody should.
+
+      A royal flush turns up in about one in 31,000 hands if you always see the river. See where the rest fall in [poker hand rankings](/learn/hand-rankings/).
+    zh: |
+      在这个牌面上，整副牌里只有一手能赢四条 A，而 Phillips 拿的正是那一手。没人会弃，也没人应该弃。
+
+      如果每手都看到河牌，皇家同花顺大约三万一千手出现一次。其他牌型的概率见[牌型大小](/learn/hand-rankings/)。
+  source: { name: PokerNews, url: "https://www.pokernews.com/news/2025/04/worst-bad-beats-in-wsop-history-48466.htm" }
+
+- slug: ivey-jackson-2005
+  youtube: g4khKhg1Otw
+  channel: Assopoker
+  uploaded: 2011-07-27
+  updated: 2027-01-01
+  year: 2005
+  event: { en: Monte Carlo Millions, zh: 蒙特卡洛百万赛 }
+  title:
+    en: "Phil Ivey and Paul Jackson bluff each other"
+    zh: Phil Ivey 和 Paul Jackson 互相诈唬
+  seoTitle:
+    en: "Phil Ivey vs Paul Jackson: the Bluff vs Bluff Hand"
+    zh: Phil Ivey vs Paul Jackson：诈唬对诈唬的名局
+  description:
+    en: "Heads-up for $1 million in Monte Carlo, neither player had a pair. Phil Ivey stared, waited about seven minutes, and raised all in with queen high."
+    zh: 蒙特卡洛单挑争夺 100 万美元，两个人连一对都没有。Phil Ivey 盯着对手看了约七分钟，然后拿 Q 高牌加注全下。视频和逐步解析。
+  players:
+    - { name: Phil Ivey, cards: Qh 8h, won: true }
+    - { name: Paul Jackson, cards: 6s 5d }
+  story:
+    en: |
+      Phil Ivey and the British player Paul Jackson were the last two in the Monte Carlo Millions, playing for a first prize of $1 million. The flop came jack, jack, seven. Ivey had queen high. Jackson had six high.
+
+      Jackson bet and Ivey raised. Jackson thought, and re-raised by a small amount. That's the kind of raise people make when they want a call, and it nearly always means a real hand.
+
+      Ivey stared at him for about seven minutes, most of which was cut from the broadcast. Then he said he'd put him all in. Jackson folded, and Ivey threw his cards away with a smile.
+    zh: |
+      蒙特卡洛百万赛只剩 Phil Ivey 和英国牌手 Paul Jackson，冠军奖金 100 万美元。翻牌是 J、J、7。Ivey 是 Q 高，Jackson 是 6 高。
+
+      Jackson 下注，Ivey 加注。Jackson 想了想，又加了很小的一注。这种加注一般是希望对方跟的，几乎总是代表真有牌。
+
+      Ivey 盯着他看了大约七分钟，电视播出时大部分被剪掉了。然后他说，让 Jackson 全下。Jackson 弃牌，Ivey 笑着把自己的牌扔进了牌堆。
+  lesson:
+    en: |
+      A pair of jacks on the flop makes it hard for anyone to have something: there are only two jacks left. Both players knew that, which is why both of them bluffed. Ivey noticed that Jackson's small raise told a story about a jack and asked himself how often Jackson could really have one.
+
+      For the rest of us the useful part is the board. Paired flops are good ones to [bluff](/learn/bluffing/), and for the same reason you shouldn't believe every raise on them.
+    zh: |
+      翻牌有一对 J，别人就很难真有牌，因为 J 只剩两张了。两个人都明白这一点，所以两个人都在诈唬。Ivey 看出 Jackson 那个小加注讲的是“我有 J”的故事，于是反过来问自己：他真有 J 的次数能有多少？
+
+      对普通玩家来说，有用的是牌面。带对子的翻牌很适合[诈唬](/learn/bluffing/)，同样的道理，这种牌面上别人加注，你也不必每次都信。
+  source: { name: Card Player, url: "https://www.cardplayer.com/cardplayer-poker-magazines/65641-rolf-slotbloom-3-1/articles/16257-tikay-39-s-table-tales" }
+
+- slug: selbst-baumann-2017
+  youtube: Dd_VJ6l29-k
+  channel: PokerGO
+  uploaded: 2017-07-09
+  updated: 2027-01-01
+  year: 2017
+  event: { en: WSOP Main Event, zh: WSOP 主赛事 }
+  title:
+    en: "Vanessa Selbst out in the first level with aces full"
+    zh: Vanessa Selbst 拿着 A 葫芦，第一级别就出局
+  seoTitle:
+    en: "Selbst vs Baumann 2017: Aces Full Loses to Quad Sevens"
+    zh: Selbst vs Baumann：A 葫芦输给四条 7（2017 年 WSOP）
+  description:
+    en: "Vanessa Selbst flopped three aces in the first level of the 2017 WSOP Main Event and lost her whole stack to Gaelle Baumann's four sevens."
+    zh: 2017 年 WSOP 主赛事第一级别，Vanessa Selbst 翻牌中三条 A，同一手牌就被 Gaelle Baumann 的四条 7 淘汰。完整下注过程和解析。
+  players:
+    - { name: Gaelle Baumann, cards: 7h 7d, won: true }
+    - { name: Vanessa Selbst, cards: As Ad }
+  board: Ac 7c 5c 7s 4d
+  story:
+    en: |
+      The Main Event is supposed to be slow at the start. Everyone has hundreds of big blinds, and nobody wants to go out on the first day.
+
+      Vanessa Selbst raised to 400 with aces and Gaelle Baumann called with sevens. The flop gave both of them three of a kind. Selbst bet 700 and was called. The `7s` on the turn made Selbst a full house, aces over sevens, and made Baumann four of a kind. Selbst checked, Baumann bet 1,700, Selbst raised to 5,800, and Baumann just called.
+
+      Selbst bet 16,200 on the river and Baumann moved all in. Selbst worked out loud that it could be sevens, and called. She was out about an hour into the tournament.
+    zh: |
+      主赛事刚开始的时候，节奏应该很慢。大家都有几百个大盲，谁也不想第一天就走。
+
+      Vanessa Selbst 拿 AA 加注到 400，Gaelle Baumann 拿 77 跟注。翻牌两人都中了三条。Selbst 下注 700，被跟。转牌 `7s`，Selbst 成了 A 带 7 的葫芦，Baumann 成了四条。Selbst 过牌，Baumann 下注 1700，Selbst 加注到 5800，Baumann 只是跟注。
+
+      河牌 Selbst 下注 16200，Baumann 全下。Selbst 说出了对方可能是一对 7，但还是跟了。开赛大约一个小时，她就出局了。
+  lesson:
+    en: |
+      Only one hand beats her. Baumann said afterwards that she didn't think anyone could fold aces full there.
+
+      There's something to learn from Baumann's side. With four sevens on the turn she faced a raise and only called, which kept every hand Selbst could have in the pot. Nothing could overtake her, so there was no hurry.
+    zh: |
+      能赢 Selbst 的只有一手牌。Baumann 事后也说，她不觉得有人能在那里弃掉 A 葫芦。
+
+      值得学的是 Baumann 的打法。转牌拿着四条 7 面对加注，她只是跟注，把 Selbst 所有可能的牌都留在了底池里。没有牌能反超她，所以完全不用着急。
+  source: { name: PokerNews, url: "https://www.pokernews.com/news/2017/07/hand-of-the-week-vanessa-selbst-28457.htm" }
+
+- slug: blumstein-ott-2017
+  youtube: 6OmH6SjKG5o
+  channel: PokerGO
+  uploaded: 2023-02-17
+  updated: 2027-01-01
+  year: 2017
+  event: { en: WSOP Main Event, zh: WSOP 主赛事 }
+  title:
+    en: "A deuce on the river for $8.15 million"
+    zh: 河牌一张 2，价值 815 万美元
+  seoTitle:
+    en: "Blumstein vs Ott: the River Deuce That Won the 2017 WSOP"
+    zh: Blumstein vs Ott：2017 年 WSOP 夺冠的河牌 2
+  description:
+    en: "Scott Blumstein needed one of three cards on the river to win the 2017 WSOP Main Event against Dan Ott. A deuce came. The hand and the odds."
+    zh: 2017 年 WSOP 主赛事最后一手牌，Scott Blumstein 的 A2 落后于 Dan Ott 的 A8，河牌只有三张牌能赢。结果来了一张 2。附概率计算。
+  players:
+    - { name: Scott Blumstein, cards: Ah 2d, won: true }
+    - { name: Dan Ott, cards: Ad 8d }
+  board: Js 6s 5h 7h 2h
+  story:
+    en: |
+      It was the 246th hand of the final table. Scott Blumstein had been ahead for most of it. Dan Ott moved all in with ace-eight, Blumstein called with ace-deuce, and he was behind.
+
+      The flop and the turn missed both of them and gave Ott a straight draw on top of his lead. Blumstein had three cards left in the deck that would win it, the other three deuces. He said later that he was already thinking about how he'd play the next hand.
+
+      The river was the `2h`. First prize was $8,150,000, and Ott received $4.7 million for second.
+    zh: |
+      这是决赛桌的第 246 手牌，Scott Blumstein 大部分时间都领先。Dan Ott 拿 A8 全下，Blumstein 用 A2 跟注，这一刻他是落后的。
+
+      翻牌和转牌谁都没中，Ott 在领先的同时还多了顺子听牌。Blumstein 能赢的牌，整副牌里只剩三张，就是另外三张 2。他事后说，当时已经在想下一手该怎么打了。
+
+      河牌是 `2h`。冠军奖金 815 万美元，Ott 拿到亚军的 470 万美元。
+  lesson:
+    en: |
+      Three outs and one card to come is 6.8%. Calling with ace-deuce was still fine, because with two players left any ace is a strong hand and Ott would have pushed with many worse ones.
+
+      Before the river comes, try counting the outs yourself. [Pot odds and outs](/learn/pot-odds/) explains how.
+    zh: |
+      三个 outs、只剩一张牌，概率是 6.8%。但用 A2 跟注本身没有问题：只剩两个人的时候，任何一张 A 都算强牌，Ott 用更差的牌也会全下。
+
+      河牌出来之前，可以自己先数数 outs。方法见[底池赔率和 outs](/learn/pot-odds/)。
+  source: { name: PokerNews, url: "https://www.pokernews.com/news/2017/07/scott-blumstein-wins-2017-world-series-of-poker-main-event-28597.htm" }
+
+- slug: dwan-wesley-2023
+  youtube: 2UhdlMvQSvg
+  channel: Hustler Casino Live
+  uploaded: 2023-05-31
+  updated: 2027-01-01
+  year: 2023
+  event: { en: Hustler Casino Live, zh: Hustler Casino Live 直播 }
+  pot: { en: "$3,081,000", zh: 308.1 万美元 }
+  title:
+    en: "Tom Dwan calls for a $3.1 million pot"
+    zh: Tom Dwan 跟注，赢下 310 万美元底池
+  seoTitle:
+    en: "Dwan vs Wesley: the $3.1 Million Poker Pot Explained"
+    zh: Tom Dwan vs Wesley：310 万美元底池全过程解析
+  description:
+    en: "Tom Dwan called a $786,000 river bet with pocket queens and won $3,081,000, a record for a live-streamed pot in 2023. The bets and the pot odds."
+    zh: 2023 年 Hustler Casino Live，Tom Dwan 拿 QQ 跟注河牌 78.6 万美元，赢下 308.1 万美元，创下当时直播底池纪录。附下注过程和赔率计算。
+  players:
+    - { name: Tom Dwan, cards: Qs Qc, won: true }
+    - { name: Wesley Fei, cards: Ad Kh }
+  board: 3d 8s 8d 5h 6c
+  story:
+    en: |
+      This was a game with a $1 million buy-in. Wesley Fei re-raised to $30,000 with ace-king, Tom Dwan made it $100,000 with queens, Fei went to $275,000, and Dwan called.
+
+      None of the board helped ace-king. Fei kept betting anyway: $125,000 on the flop, $350,000 on the turn, and his last $786,000 on the river. Dwan checked and called the first two. On the river he took several minutes with a hand that could only beat a bluff, and he called that as well.
+
+      The pot was $3,081,000, the biggest ever seen on a poker live stream at that time.
+    zh: |
+      这是一场买入 100 万美元的现金局。Wesley Fei 拿 AK 再加注到 3 万，Tom Dwan 拿 QQ 加到 10 万，Fei 又加到 27.5 万，Dwan 跟注。
+
+      公共牌没有一张帮到 AK，但 Fei 一直在打：翻牌 12.5 万，转牌 35 万，河牌把剩下的 78.6 万全推了进去。前两条街 Dwan 都是过牌跟注。到了河牌，他手里的牌只能赢诈唬，想了好几分钟，还是跟了。
+
+      底池 308.1 万美元，是当时扑克直播史上最大的一个。
+  lesson:
+    en: |
+      Work out the price. Dwan had to call $786,000 to win a pot of about $3.08 million including his own call. That's 25.5%, so he only needed to be right about one time in four.
+
+      Fei's play makes sense too. With an ace and a king in his hand, Dwan is less likely to have aces or kings. That's a [blocker](/glossary/#blocker). He chose a good hand to bluff with and ran into someone who did the sum.
+    zh: |
+      先算价钱。Dwan 要跟 78.6 万，去赢一个算上自己这一注约 308 万的底池，也就是 25.5%。四次里对一次就够了。
+
+      Fei 的打法其实也说得通。他手里有 A 有 K，Dwan 拿到 AA 或 KK 的可能就小了，这叫[阻断牌](/glossary/#blocker)。诈唬的牌选得不错，只是碰上了一个会算账的人。
+  source: { name: PokerNews, url: "https://www.pokernews.com/news/2023/05/hustler-casino-live-tom-dwan-poker-43657.htm" }

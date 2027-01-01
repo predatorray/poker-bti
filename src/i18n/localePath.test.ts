@@ -22,6 +22,8 @@ describe('localizePath', () => {
     ['/', 'zh-hant', '/zh-hant/'],
     ['/test', 'en', '/test/'],
     ['/result/NSGI/', 'zh', '/zh/result/NSGI/'],
+    ['/glossary/#outs', 'zh', '/zh/glossary/#outs'],
+    ['/glossary#outs', 'en', '/glossary/#outs'],
   ] as const)('%s in %s -> %s', (path, lang, expected) => {
     expect(localizePath(path, lang)).toBe(expected);
   });

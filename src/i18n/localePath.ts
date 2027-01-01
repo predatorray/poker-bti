@@ -27,6 +27,7 @@ export function splitLocalePath(pathname: string): {
  * form, so links, canonicals and the sitemap must all use this one.
  */
 export function localizePath(path: string, lang: SupportedLanguages): string {
-  const normalized = withTrailingSlash(path);
+  const [pathname, hash] = path.split('#');
+  const normalized = withTrailingSlash(pathname) + (hash ? `#${hash}` : '');
   return lang === DEFAULT_LANGUAGE ? normalized : `/${lang}${normalized}`;
 }

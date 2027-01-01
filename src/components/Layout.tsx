@@ -1,7 +1,8 @@
 import React, { ReactNode, useState } from 'react';
-import { AppBar, Box, Button, IconButton, Toolbar, Tooltip, Typography } from '@mui/material';
+import { AppBar, Box, IconButton, Toolbar, Tooltip, Typography } from '@mui/material';
 import ShareIcon from '@mui/icons-material/Share';
 import { Link as RouterLink } from 'react-router-dom';
+import HeaderNav from './HeaderNav';
 import LanguageMenu from '../i18n/LanguageMenu';
 import { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { INK } from '../theme';
@@ -41,6 +42,7 @@ export default function Layout({ children }: LayoutProps) {
               gap: 1.25,
               color: 'inherit',
               textDecoration: 'none',
+              whiteSpace: 'nowrap',
               fontSize: '1.1rem',
             }}
           >
@@ -49,17 +51,7 @@ export default function Layout({ children }: LayoutProps) {
             </PokerChip>
             {t.app_title}
           </Typography>
-          <Button
-            component={RouterLink}
-            to={localized('/types/')}
-            color="inherit"
-            size="small"
-            // No room on phones; the footer has the same link.
-            sx={{ px: 1.5, mr: 0.5, display: { xs: 'none', sm: 'inline-flex' } }}
-            data-testid="header-types-link"
-          >
-            {t.nav_types}
-          </Button>
+          <HeaderNav />
           <Tooltip title={t.share_button}>
             <IconButton
               onClick={() => setShareOpen(true)}

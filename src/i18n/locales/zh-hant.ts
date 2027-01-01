@@ -65,6 +65,102 @@ const zhHant: Translations = {
   nav_home: '首頁',
   nav_types: '牌手類型',
   nav_breadcrumb_label: '導覽路徑',
+  nav_learn: '教學',
+  nav_videos: '經典名局',
+  nav_news: '新聞',
+  nav_glossary: '術語表',
+  nav_community: '社群',
+  nav_menu: '選單',
+  nav_label: '主導覽',
+
+  format_date: (year: number, month: number, day: number) => `${year} 年 ${month} 月 ${day} 日`,
+  content_updated: (date: string) => `更新於 ${date}`,
+  content_sources: '來源：',
+
+  seo_learn_title: '德州撲克教學：規則、起手牌、底池賠率與打法',
+  seo_learn_description:
+    '免費德州撲克教學：規則、牌型大小、位置、起手牌表、底池賠率、詐唬、控制上頭和資金管理。篇幅短，講白話，免註冊。',
+  learn_heading: '德州撲克教學',
+  learn_intro:
+    '都是幾分鐘能看完的短文。沒打過牌的，從基礎篇按順序看。打過的，贏錢靠策略篇，而大部分錢是因為沒看最後兩篇才輸掉的。',
+  learn_start_here: '從這裡開始',
+  learn_categories: {
+    basics: { name: '基礎篇', summary: '規則、牌型、座位，以及怎麼組一個大家下次還想來的局。' },
+    strategy: { name: '策略篇', summary: '玩哪些牌，跟注要花多少代價，什麼時候該下注。' },
+    mindset: { name: '心態和錢包', summary: '手氣不好的晚上，怎麼別輸得更多。' },
+  },
+  guide_minutes: (minutes: number) => `閱讀約 ${minutes} 分鐘`,
+  guide_toc: '本篇目錄',
+  guide_next: '下一篇',
+  guide_more: '更多教學',
+
+  seo_videos_title: (count: number) => `德州撲克經典名局：${count} 手牌影片與逐張解析`,
+  seo_videos_description:
+    'Moneymaker 的世紀詐唬、AA 輸給 AA、皇家同花順撞上四條 A：德州撲克史上最有名的幾手牌，附 YouTube 影片、底牌、每條街的下注和解析。',
+  videos_heading: '德州撲克經典名局',
+  videos_intro:
+    '打牌的人遲早都會看到這幾手。每一頁都有影片、雙方底牌、每條街的下注過程，還有能帶回自己牌桌上的東西。',
+  video_play: (title: string) => `影片：${title}`,
+  video_watch_on: (channel: string) => `在 YouTube 上看（${channel}）`,
+  video_fallback: '影片打不開？下面有整手牌的文字過程。',
+  video_board: '公共牌',
+  video_won: '贏下底池',
+  video_pot: '底池',
+  video_story_heading: '牌局經過',
+  video_lesson_heading: '能學到什麼',
+  video_more: '更多名局',
+
+  seo_news_title: '德州撲克新聞：WSOP、WPT 賽事與圈內大小事',
+  seo_news_description:
+    '德州撲克新聞，不講廢話：WSOP 和 WPT 誰奪冠了，破了什麼紀錄，改了什麼規則，抓到誰作弊。每條一兩段話，附來源連結。',
+  news_heading: '德州撲克新聞',
+  news_intro: '撲克圈發生了什麼，每條一兩段話講完，都附上原始報導的連結。',
+
+  seo_glossary_title: (count: number) => `德州撲克術語大全：中英對照 ${count} 詞`,
+  seo_glossary_description: (count: number) =>
+    `${count} 個德州撲克術語，中英對照，一句話講明白：石佛、跟注站、冤家牌、阻斷牌、3bet、GTO、ICM 等等。`,
+  glossary_heading: '德州撲克術語表',
+  glossary_intro: (count: number) =>
+    `牌桌上和影片裡常聽到的 ${count} 個詞，都附上英文，看國外影片的時候用得著。`,
+  glossary_filter: '搜術語',
+  glossary_no_match: (query: string) => `找不到「${query}」。`,
+
+  seo_community_title: '德州撲克同好社群：論壇、頻道、書籍和電影',
+  seo_community_description:
+    '打德州的人都在哪裡混：論壇、YouTube 頻道、新聞網站、免費課程、書和電影，每個都用一句話說明適合看什麼。',
+  community_heading: '牌友都在哪裡混',
+  community_intro:
+    '打牌還是要有人一起爭論才有意思。這裡列的是我們會推薦給朋友的論壇、頻道、書和電影。沒有人付錢上榜，也沒有真錢平台的連結。',
+  community_suggest_heading: '還缺什麼？',
+  community_suggest_body: '你喜歡的頻道、書或者名局不在這裡？到 GitHub 上開個 issue，說說為什麼值得加。',
+  community_suggest_cta: '我來推薦',
+
+  home_hub_heading: '牌桌周邊',
+  home_hub_intro: '值得反覆看的名局，能讓你打得更好的教學，還有撲克圈最近的新聞。',
+  home_hub_videos: '經典名局',
+  home_hub_guides: '教學',
+  home_hub_news: '最新新聞',
+  home_hub_all_videos: '查看全部名局',
+  home_hub_all_guides: '查看全部教學',
+  home_hub_all_news: '查看全部新聞',
+  home_hub_glossary: (count: number) => `術語表：${count} 個詞，中英對照`,
+  result_read_heading: (name: string) => `推薦給${name}的教學`,
+
+  hand_names: ['皇家同花順', '同花順', '四條', '葫蘆', '同花', '順子', '三條', '兩對', '一對', '高牌'],
+  hands_column_hand: '牌型',
+  hands_column_example: '例子',
+  hands_column_chance: '到河牌的機率',
+  hands_one_in: (n: string) => `${n} 手一次`,
+  chart_caption: '前面沒人入池時可以加注的牌，按座位分',
+  chart_early: '任何位置',
+  chart_cutoff: '關煞位或莊位',
+  chart_button: '只在莊位',
+  chart_fold: '棄牌',
+  chart_share: (percent: string) => `佔全部起手牌的 ${percent}`,
+  seat_early: '行動早：打緊一點',
+  seat_late: '行動晚：可以多玩幾手',
+  seat_blinds: '盲注位：翻牌後最先行動',
+  seat_dealer: '莊家按鈕',
 
   social_card_heading: '德州撲克人格測驗',
   home_how_heading: '德州撲克人格測驗怎麼算',
@@ -107,6 +203,7 @@ const zhHant: Translations = {
   types_intro:
     '撲克書依入池多少和下注凶不凶，把玩家分成四種風格。Poker BTI 又多問了兩個問題：你靠數學還是靠讀人做決定？吃了 bad beat 之後你會怎樣？這樣就有了 16 種類型。在下面找找你自己，或者找找那個老是贏你錢的人。',
   types_cta_heading: '不確定自己是哪一種？',
+  test_cta_heading: '你是哪種牌手？',
 
   type_overline: '德州撲克牌手類型',
   type_style_heading: (style: string) => `打法風格：${style}`,
@@ -164,6 +261,7 @@ const zhHant: Translations = {
 
   footer_author: '作者',
   footer_source: '原始碼',
+  footer_note: '這是一個同好網站，不提供任何賭博或真錢遊戲。在別處打牌請遵守當地法律，只帶輸得起的錢。',
 
   axis_NM: '石佛 — 瘋子',
   axis_SC: '主攻 — 跟注',
