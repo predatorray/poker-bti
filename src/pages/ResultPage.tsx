@@ -370,6 +370,7 @@ export default function ResultPage() {
         open={shareOpen}
         onClose={() => setShareOpen(false)}
         text={t.result_share_text(typeCode, typeInfo.name)}
+        image={typeCode}
       />
       <Footer />
     </Box>

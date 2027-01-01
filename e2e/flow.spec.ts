@@ -91,6 +91,18 @@ test('result page share button opens the same dialog', async ({ page }) => {
   await expect(page.getByTestId('share-qrcode')).toBeVisible();
 });
 
+test('the Chinese share dialog leads with WeChat and Weibo', async ({ page }) => {
+  await page.goto('/zh/result/NSGI/');
+  await page.getByTestId('result-share-button').click();
+  const targets = page.getByTestId('share-targets').locator('[data-testid^="share-target-"]');
+  await expect(targets.nth(0)).toHaveAttribute('data-testid', 'share-target-wechat');
+  await expect(targets.nth(1)).toHaveAttribute('href', /^https:\/\/service\.weibo\.com\/.*NSGI/);
+
+  await page.getByTestId('share-target-wechat').click();
+  await expect(page.getByTestId('share-wechat-hint')).toBeVisible();
+  await expect(page.getByTestId('share-qrcode')).toBeVisible();
+});
+
 test('a character card on the home page opens that type from the top', async ({ page }) => {
   await page.getByTestId('type-tile-NCVT').click();
   await expect(page.getByTestId('result-type-code')).toHaveText('NCVT');
