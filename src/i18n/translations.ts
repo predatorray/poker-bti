@@ -1,4 +1,5 @@
 import {
+  SUPPORTED_LANGUAGES,
   SupportedLanguages,
   Translations,
   supportLanguage,
@@ -6,43 +7,41 @@ import {
 import en from './locales/en';
 import zh from './locales/zh';
 import { getLanguagePreference } from './LocalLanguagePreference';
+import { DEFAULT_LANGUAGE } from './localePath';
 
 const TranslationsPerLang: Record<SupportedLanguages, Translations> = {
   en,
   zh,
 };
 
-export function detectDefaultLocale(): SupportedLanguages {
-  if (typeof window === 'undefined') {
-    return 'en';
-  }
+/**
+ * Picks the language a visitor should see, given the language of the URL they
+ * landed on. A localized URL (/zh/...) is always respected; the unprefixed
+ * default URLs adapt to the saved preference, then to the browser languages.
+ */
+export function detectPreferredLocale(
+  urlLang: SupportedLanguages,
+): SupportedLanguages {
+  const langParam = new URLSearchParams(window.location.search).get('lang');
+  const requested = langParam && supportLanguage(langParam);
+  if (requested) return requested;
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const langParam = urlParams.get('lang');
-  if (langParam) {
-    const matched = supportLanguage(langParam);
-    if (matched) return matched;
-  }
+  if (urlLang !== DEFAULT_LANGUAGE) return urlLang;
 
   const stored = getLanguagePreference();
-  if (stored) {
-    const matched = supportLanguage(stored);
-    if (matched) return matched;
-  }
+  const preferred = stored && supportLanguage(stored);
+  if (preferred) return preferred;
 
   const browserLanguages = navigator.languages || [navigator.language];
   for (const lang of browserLanguages) {
-    const matched = supportLanguage(lang);
+    const matched = supportLanguage(lang) || supportLanguage(lang.split('-')[0]);
     if (matched) return matched;
-    const base = lang.split('-')[0];
-    const matchedBase = supportLanguage(base);
-    if (matchedBase) return matchedBase;
   }
 
-  return 'en';
+  return DEFAULT_LANGUAGE;
 }
 
-export const DEFAULT_LOCALE: SupportedLanguages = detectDefaultLocale();
+export { SUPPORTED_LANGUAGES };
 
 export function getTranslations(locale: SupportedLanguages): Translations {
   return TranslationsPerLang[locale];

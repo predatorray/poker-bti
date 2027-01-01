@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { Box, Button, Container, Stack, Typography } from '@mui/material';
+import React, { useLayoutEffect, useState } from 'react';
+import { Box, Breadcrumbs, Button, Container, Link, Stack, Typography } from '@mui/material';
 import { keyframes } from '@mui/system';
 import ReplayIcon from '@mui/icons-material/Replay';
 import ShareIcon from '@mui/icons-material/Share';
-import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
-import { useT } from '../i18n/useLangContext';
+import { Link as RouterLink, useLocation, useParams } from 'react-router-dom';
+import useLangContext, { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { TYPE_IMAGES } from '../assets/typeImages';
 import { Family, familyOf } from '../bti/families';
 import { ALL_TYPE_CODES, AXES, AXIS_POLES, TypeCode } from '../bti/types';
@@ -13,16 +13,27 @@ import Footer from '../components/Footer';
 import TypeTile from '../components/TypeTile';
 import PokerChip from '../components/poker/PokerChip';
 import Suit from '../components/poker/Suit';
-import { DISPLAY_FONT, INK } from '../theme';
+import Seo from '../seo/Seo';
+import { typeStructuredData } from '../seo/structuredData';
+import { AXIS_COLORS, DISPLAY_FONT, INK } from '../theme';
 
-// One chip colour per axis, used for the code and repeated in the axis list below it.
-const AXIS_COLORS = ['#dd1a3a', '#1479e0', '#8a3ffc', '#0b8f4d'];
+export interface ResultLocationState {
+  /** Set when the visitor just finished the test, as opposed to browsing types. */
+  fromTest?: boolean;
+}
 
 const reveal = keyframes`
   from { transform: rotateY(100deg) rotate(-8deg); }
   60%  { transform: rotateY(-12deg) rotate(-1deg); }
   to   { transform: rotate(-2.5deg); }
 `;
+
+const primaryAction = { variant: 'contained' } as const;
+const secondaryAction = {
+  variant: 'outlined',
+  color: 'inherit',
+  sx: { borderWidth: 3, borderColor: INK },
+} as const;
 
 function isValidTypeCode(code: string | undefined): code is TypeCode {
   return !!code && (ALL_TYPE_CODES as string[]).includes(code);
@@ -50,39 +61,110 @@ function CardPlaceholder({ code, family }: { code: TypeCode; family: Family }) {
   );
 }
 
+function BulletCard({ heading, items, family }: { heading: string; items: readonly string[]; family: Family }) {
+  return (
+    <Box sx={{ bgcolor: '#fff', borderRadius: '24px', p: { xs: 3, sm: 4 }, boxShadow: `0 8px 0 ${family.deep}` }}>
+      <Typography variant="h5" component="h3" sx={{ fontSize: { xs: '1.2rem', md: '1.4rem' } }}>
+        {heading}
+      </Typography>
+      <Box component="ul" sx={{ m: 0, mt: 2, p: 0, listStyle: 'none', display: 'grid', gap: 1.5 }}>
+        {items.map((item) => (
+          <Box component="li" key={item} sx={{ display: 'flex', gap: 1.5, lineHeight: 1.65 }}>
+            <Box component="span" sx={{ mt: '.35em', color: family.deep }}>
+              <Suit suit={family.suit} size=".95em" color="currentColor" />
+            </Box>
+            {item}
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
+function Advice({ heading, body }: { heading: string; body: string }) {
+  return (
+    <Box>
+      <Typography variant="h5" component="h3" sx={{ fontSize: { xs: '1.2rem', md: '1.4rem' } }}>
+        {heading}
+      </Typography>
+      <Typography sx={{ mt: 1.25, lineHeight: 1.75 }}>{body}</Typography>
+    </Box>
+  );
+}
+
 export default function ResultPage() {
   const { typeCode } = useParams<{ typeCode: string }>();
   const t = useT();
-  const navigate = useNavigate();
+  const { lang } = useLangContext();
+  const localized = useLocalizedPath();
+  const location = useLocation();
   const [shareOpen, setShareOpen] = useState(false);
+
+  // The static HTML is written for people arriving from search or a link. The
+  // history state survives a reload, so it can't be read while hydrating.
+  const [fromTest, setFromTest] = useState(false);
+  useLayoutEffect(() => {
+    setFromTest(Boolean((location.state as ResultLocationState | null)?.fromTest));
+  }, [location.state]);
 
   if (!isValidTypeCode(typeCode)) {
     return (
       <Box sx={{ textAlign: 'center', py: 6 }}>
+        <Seo title={t.app_title} description={t.app_description} noindex />
         <Typography variant="h5" gutterBottom>
           Unknown type
         </Typography>
-        <Button component={RouterLink} to="/" variant="contained">
+        <Button component={RouterLink} to={localized('/')} variant="contained">
           {t.result_retake}
         </Button>
       </Box>
     );
   }
 
-  const typeInfo = t.types[typeCode as keyof typeof t.types];
+  const typeInfo = t.types[typeCode];
   const image = TYPE_IMAGES[typeCode];
   const family = familyOf(typeCode);
   const familyCopy = t.families[family.key];
 
-  const pageTitle = `${typeInfo.name} (${typeCode}) — ${t.app_title}`;
-  const pageDescription = `${typeInfo.tagline} ${typeInfo.description}`;
+  const title = t.seo_type_title(typeInfo.name, typeCode, familyCopy.style);
+  const description = t.seo_type_description(typeInfo.name, typeCode, familyCopy.style);
+
+  const shareButton = (
+    <Button
+      key="share"
+      onClick={() => setShareOpen(true)}
+      size="large"
+      startIcon={<ShareIcon />}
+      {...(fromTest ? primaryAction : secondaryAction)}
+      data-testid="result-share-button"
+    >
+      {t.result_share}
+    </Button>
+  );
+  const testButton = (
+    <Button
+      key="test"
+      component={RouterLink}
+      to={localized('/test/')}
+      size="large"
+      startIcon={fromTest ? <ReplayIcon /> : undefined}
+      {...(fromTest ? secondaryAction : primaryAction)}
+      data-testid="result-retake-button"
+    >
+      {fromTest ? t.result_retake : t.home_cta_start}
+    </Button>
+  );
 
   return (
     <Box sx={{ flex: 1, bgcolor: '#fff' }} data-testid="result-page">
-      <title>{pageTitle}</title>
-      <meta name="description" content={pageDescription} />
-      <meta property="og:title" content={pageTitle} />
-      <meta property="og:description" content={pageDescription} />
+      <Seo
+        title={title}
+        description={description}
+        image={typeCode}
+        imageAlt={`${typeInfo.name} (${typeCode})`}
+        type="article"
+        jsonLd={typeStructuredData(t, lang, typeCode, { title, description })}
+      />
 
       <Box
         sx={{
@@ -90,6 +172,23 @@ export default function ResultPage() {
           background: `repeating-conic-gradient(from 3deg at 30% 42%, ${family.bg} 0 10deg, color-mix(in srgb, ${family.bg}, #fff 14%) 10deg 20deg)`,
         }}
       >
+        {!fromTest && (
+          <Container maxWidth="lg" sx={{ pt: 2, mb: { xs: 0, md: -3 } }}>
+            <Breadcrumbs
+              aria-label={t.nav_breadcrumb_label}
+              sx={{ color: family.on, fontSize: '.9rem', fontWeight: 700 }}
+              data-testid="result-breadcrumbs"
+            >
+              <Link component={RouterLink} to={localized('/')} color="inherit" underline="hover">
+                {t.app_title}
+              </Link>
+              <Link component={RouterLink} to={localized('/types/')} color="inherit" underline="hover">
+                {t.nav_types}
+              </Link>
+              <span aria-current="page">{typeInfo.name}</span>
+            </Breadcrumbs>
+          </Container>
+        )}
         <Container
           maxWidth="lg"
           sx={{
@@ -116,9 +215,10 @@ export default function ResultPage() {
                 <Box
                   component="img"
                   src={image}
-                  alt={typeInfo.name}
+                  alt={`${typeInfo.name} (${typeCode})`}
                   width={832}
                   height={1216}
+                  fetchPriority="high"
                   sx={{ width: '100%', height: 'auto', borderRadius: '14px', display: 'block' }}
                   data-testid="result-type-image"
                 />
@@ -129,7 +229,9 @@ export default function ResultPage() {
           </Box>
 
           <Box sx={{ bgcolor: '#fff', borderRadius: '24px', p: { xs: 3, sm: 5 }, boxShadow: `0 10px 0 ${family.deep}` }}>
-            <Typography sx={{ fontWeight: 800, color: family.deep, fontSize: '1.1rem' }}>{t.result_title}</Typography>
+            <Typography sx={{ fontWeight: 800, color: family.deep, fontSize: '1.1rem' }}>
+              {fromTest ? t.result_title : t.type_overline}
+            </Typography>
             <Typography
               variant="h2"
               component="h1"
@@ -160,26 +262,8 @@ export default function ResultPage() {
               </Typography>
             </Stack>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 3.5 }}>
-              <Button
-                onClick={() => setShareOpen(true)}
-                variant="contained"
-                size="large"
-                startIcon={<ShareIcon />}
-                data-testid="result-share-button"
-              >
-                {t.result_share}
-              </Button>
-              <Button
-                onClick={() => navigate('/test')}
-                variant="outlined"
-                size="large"
-                color="inherit"
-                startIcon={<ReplayIcon />}
-                sx={{ borderWidth: 3, borderColor: INK }}
-                data-testid="result-retake-button"
-              >
-                {t.result_retake}
-              </Button>
+              {/* The main action comes first: share a fresh result, or take the test. */}
+              {fromTest ? [shareButton, testButton] : [testButton, shareButton]}
             </Stack>
           </Box>
         </Container>
@@ -187,7 +271,7 @@ export default function ResultPage() {
 
       <Container maxWidth="lg" component="section" sx={{ py: { xs: 5, md: 8 } }}>
         <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' }, mb: { xs: 3, md: 5 } }}>
-          {t.result_axes_heading}
+          {fromTest ? t.result_axes_heading : t.type_axes_heading(typeCode)}
         </Typography>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, columnGap: 7, rowGap: { xs: 4.5, md: 6 } }}>
           {AXES.map((axis, i) => {
@@ -233,14 +317,47 @@ export default function ResultPage() {
         </Box>
       </Container>
 
+      <Box component="section" sx={{ bgcolor: family.light, py: { xs: 5, md: 8 } }}>
+        <Container maxWidth="lg">
+          <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' } }}>
+            {t.type_style_heading(familyCopy.style)}
+          </Typography>
+          <Typography sx={{ mt: 2, lineHeight: 1.75, maxWidth: '68ch' }}>{familyCopy.guide}</Typography>
+          <Box
+            sx={{
+              mt: { xs: 3.5, md: 5 },
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              columnGap: { md: 5 },
+              rowGap: { xs: 3.5, md: 5 },
+            }}
+          >
+            <BulletCard heading={t.type_strengths_heading} items={typeInfo.strengths} family={family} />
+            <BulletCard heading={t.type_leaks_heading} items={typeInfo.leaks} family={family} />
+            <Advice heading={t.type_improve_heading} body={typeInfo.improve} />
+            <Advice heading={t.type_versus_heading(typeInfo.name)} body={typeInfo.versus} />
+          </Box>
+        </Container>
+      </Box>
+
       <Box component="section" sx={{ bgcolor: family.bg, py: { xs: 5, md: 7 } }}>
         <Container
           maxWidth="lg"
           sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '320px 1fr' }, gap: { xs: 3, md: 5 }, alignItems: 'center' }}
         >
-          <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' }, lineHeight: 1.25, color: family.on }}>
-            {t.result_family_heading(familyCopy.name)}
-          </Typography>
+          <Box sx={{ color: family.on }}>
+            <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' }, lineHeight: 1.25 }}>
+              {t.result_family_heading(familyCopy.name)}
+            </Typography>
+            <Link
+              component={RouterLink}
+              to={localized('/types/')}
+              color="inherit"
+              sx={{ display: 'inline-block', mt: 1.5, fontWeight: 800 }}
+            >
+              {t.home_types_cta}
+            </Link>
+          </Box>
           <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: { xs: 1.25, sm: 3 } }}>
             {family.types.filter((c) => c !== typeCode).map((c) => (
               <TypeTile key={c} code={c} />

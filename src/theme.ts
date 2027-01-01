@@ -5,6 +5,9 @@ export const GOLD = '#ffd23f';
 export const FELT = '#0e8a55';
 export const FELT_DEEP = '#07573a';
 
+/** One colour per test dimension, in AXES order. */
+export const AXIS_COLORS = ['#dd1a3a', '#1479e0', '#8a3ffc', '#0b8f4d'];
+
 // Latin display letters come from Dela Gothic One, which ships one (very heavy) weight.
 // Chinese falls through to Noto Sans SC Black, which App loads only for the zh locale.
 export const DISPLAY_FONT =

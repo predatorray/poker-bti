@@ -4,17 +4,23 @@ import { Link as RouterLink } from 'react-router-dom';
 import { TYPE_THUMBS } from '../assets/typeImages';
 import { familyOf } from '../bti/families';
 import { TypeCode } from '../bti/types';
-import { useT } from '../i18n/useLangContext';
+import { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { INK } from '../theme';
 
+interface TypeTileProps {
+  code: TypeCode;
+  showTagline?: boolean;
+}
+
 /** A small character card that opens the type's page. */
-export default function TypeTile({ code }: { code: TypeCode }) {
+export default function TypeTile({ code, showTagline = false }: TypeTileProps) {
   const t = useT();
+  const localized = useLocalizedPath();
   const family = familyOf(code);
   return (
     <Box
       component={RouterLink}
-      to={`/result/${code}`}
+      to={localized(`/result/${code}/`)}
       data-testid={`type-tile-${code}`}
       sx={{
         display: 'block',
@@ -42,6 +48,11 @@ export default function TypeTile({ code }: { code: TypeCode }) {
         {t.types[code].name}
       </Typography>
       <Typography sx={{ px: 0.5, fontWeight: 700, fontSize: '.85rem', color: family.deep }}>{code}</Typography>
+      {showTagline && (
+        <Typography sx={{ mt: 0.5, px: 0.5, fontSize: '.85rem', lineHeight: 1.45, color: 'text.secondary' }}>
+          {t.types[code].tagline}
+        </Typography>
+      )}
     </Box>
   );
 }

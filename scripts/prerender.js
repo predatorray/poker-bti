@@ -1,99 +1,80 @@
 /* eslint-disable */
-// Build-time SEO prerender. For each known route, writes a static
-// <route>/index.html with route-specific <title>, meta description, canonical,
-// Open Graph, and Twitter Card tags injected into <head>. Also emits sitemap.xml.
-//
-// The body is unchanged — React hydrates as usual. The goal here is real URLs
-// on GitHub Pages (no SPA-404 fallback hack) plus per-route head metadata so
-// crawlers and social previews see the right thing.
+// Runs after `react-scripts build`. Renders every indexable route to a static
+// <route>/index.html with its full markup, styles and head tags, so crawlers
+// that don't run JavaScript still get the content; the browser then hydrates it.
+// Also writes sitemap.xml and 404.html.
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const bundle = require('./bundle');
 
-const pkg = require('../package.json');
 const BUILD_DIR = path.resolve(__dirname, '..', 'build');
-const HOMEPAGE = (pkg.homepage || '').replace(/\/$/, '');
 
-const TYPES = {
-  NSGI: { name: 'The Cyborg', tagline: 'Tight, aggressive, solver-pilled, dead inside.' },
-  NSGT: { name: 'The Cracked Quant', tagline: 'Plays GTO until KK loses to AA. Then prints flames.' },
-  NSVI: { name: 'The Sniper', tagline: 'One orbit. One read. One trigger pull.' },
-  NSVT: { name: 'The Hero-Caller', tagline: 'He just knew. (Narrator: he did not.)' },
-  NCGI: { name: 'The Calculator', tagline: 'Folds correctly. Loses correctly. Files taxes correctly.' },
-  NCGT: { name: 'The Sad Solver', tagline: 'Right fold. Wrong vibes.' },
-  NCVI: { name: 'The Monk', tagline: 'Has not blinked since 2019.' },
-  NCVT: { name: 'The Whiner', tagline: 'The bad-beat story is already drafted.' },
-  MSGI: { name: 'The Crusher', tagline: 'Modern LAG. HUD on. Brain on. Soul intact.' },
-  MSGT: { name: 'The Heater Demon', tagline: '+12 buy-ins, -15 buy-ins, +0 regrets.' },
-  MSVI: { name: 'The Gunslinger', tagline: 'Stares down the river card before it lands.' },
-  MSVT: { name: 'The Maniac', tagline: 'Shoves dark. Apologizes never.' },
-  MCGI: { name: 'The Station Professor', tagline: 'Calls everything. Can explain every call. Still down.' },
-  MCGT: { name: 'The Galaxy-Brain Donk', tagline: 'Had a blocker. To the wrong hand.' },
-  MCVI: { name: 'The Zen Fish', tagline: 'Smiles, calls, tips the dealer.' },
-  MCVT: { name: 'The Action Junkie', tagline: 'Came to gamble. Is gambling. Will keep gambling.' },
-};
-
-const SITE_NAME = 'Poker BTI';
-const SITE_DESC =
-  "Sixteen Texas Hold'em personalities. Twelve quick questions. Discover the poker player you really are.";
-
-const routes = [
-  { path: '/', title: `${SITE_NAME} — Poker Behavior Type Indicator`, description: SITE_DESC },
-  { path: '/test', title: `Take the Test — ${SITE_NAME}`, description: "Answer 12 quick questions to discover your Texas Hold'em player archetype." },
-  ...Object.keys(TYPES).map((code) => ({
-    path: `/result/${code}`,
-    title: `${TYPES[code].name} (${code}) — ${SITE_NAME}`,
-    description: `${TYPES[code].tagline} Discover the poker player archetype ${code}.`,
-  })),
-];
-
-function escapeAttr(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function injectMeta(html, { title, description, url }) {
-  const t = escapeAttr(title);
-  const d = escapeAttr(description);
-  let out = html.replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`);
-  if (/<meta\s+name="description"[^>]*>/.test(out)) {
-    out = out.replace(/<meta\s+name="description"[^>]*>/, `<meta name="description" content="${d}" />`);
+function replaceOnce(html, pattern, replacement) {
+  if (!pattern.test(html)) {
+    throw new Error(`prerender: ${pattern} not found in build/index.html`);
   }
-  const block = [
-    `<link rel="canonical" href="${escapeAttr(url)}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta property="og:url" content="${escapeAttr(url)}" />`,
-    `<meta property="og:title" content="${t}" />`,
-    `<meta property="og:description" content="${d}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${t}" />`,
-    `<meta name="twitter:description" content="${d}" />`,
-  ].map((line) => `    ${line}`).join('\n');
-  return out.replace('</head>', `${block}\n  </head>`);
+  return html.replace(pattern, () => replacement);
 }
 
-const indexHtml = fs.readFileSync(path.join(BUILD_DIR, 'index.html'), 'utf8');
-
-for (const route of routes) {
-  const url = HOMEPAGE + route.path;
-  const html = injectMeta(indexHtml, { ...route, url });
-  const outPath =
-    route.path === '/'
-      ? path.join(BUILD_DIR, 'index.html')
-      : path.join(BUILD_DIR, route.path, 'index.html');
-  fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, html);
+/**
+ * Maps source images to their hashed URLs by content. asset-manifest.json can't do
+ * it: its keys are bare filenames, and hero/, types/ and types/thumbs/ share them.
+ */
+function assetResolver(publicUrl) {
+  const digest = (file) =>
+    crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const mediaDir = path.join(BUILD_DIR, 'static/media');
+  const urls = new Map(
+    fs
+      .readdirSync(mediaDir)
+      .map((name) => [digest(path.join(mediaDir, name)), `${publicUrl}/static/media/${name}`]),
+  );
+  return (file) => {
+    const url = urls.get(digest(file));
+    if (!url) throw new Error(`prerender: ${file} is missing from build/static/media`);
+    return url;
+  };
 }
 
-const sitemap =
-  `<?xml version="1.0" encoding="UTF-8"?>\n` +
-  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  routes.map((r) => `  <url><loc>${HOMEPAGE + r.path}</loc></url>`).join('\n') +
-  `\n</urlset>\n`;
-fs.writeFileSync(path.join(BUILD_DIR, 'sitemap.xml'), sitemap);
+async function main() {
+  const template = fs.readFileSync(path.join(BUILD_DIR, 'index.html'), 'utf8');
+  if (!template.includes('<div id="root"></div>')) {
+    throw new Error('prerender: build/index.html is already prerendered; rebuild first');
+  }
 
-console.log(`prerender: wrote ${routes.length} HTML files + sitemap.xml`);
+  const { files } = JSON.parse(
+    fs.readFileSync(path.join(BUILD_DIR, 'asset-manifest.json'), 'utf8'),
+  );
+  const publicUrl = files['main.js'].slice(0, files['main.js'].indexOf('/static/'));
+
+  const { renderPages, renderSitemap } = await bundle('src/prerender.tsx', {
+    publicUrl,
+    resolveAsset: assetResolver(publicUrl),
+  });
+
+  // GitHub Pages serves this for paths without a file, such as a reload on
+  // /loading/<code>/. The app boots from the empty root and routes as usual.
+  fs.writeFileSync(path.join(BUILD_DIR, '404.html'), template);
+
+  const pages = renderPages();
+  for (const page of pages) {
+    let html = replaceOnce(template, /<html lang="[^"]*"/, `<html lang="${page.htmlLang}"`);
+    html = replaceOnce(html, /<\/head>/, `${page.head}</head>`);
+    html = replaceOnce(html, /<div id="root"><\/div>/, `<div id="root">${page.body}</div>`);
+
+    const dir = path.join(BUILD_DIR, page.path);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), html);
+  }
+
+  fs.writeFileSync(path.join(BUILD_DIR, 'sitemap.xml'), renderSitemap());
+
+  console.log(`prerender: wrote ${pages.length} pages, 404.html and sitemap.xml`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

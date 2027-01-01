@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { keyframes } from '@mui/system';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useT } from '../i18n/useLangContext';
+import { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { TYPE_IMAGES } from '../assets/typeImages';
 import { ALL_TYPE_CODES, TypeCode } from '../bti/types';
 import PokerChip from '../components/poker/PokerChip';
 import Suit from '../components/poker/Suit';
 import { FELT, FELT_DEEP, GOLD, INK } from '../theme';
+import Seo from '../seo/Seo';
+import { ResultLocationState } from './ResultPage';
 
 const MIN_DURATION_MS = 1800;
 const MESSAGE_INTERVAL_MS = 600;
@@ -55,6 +57,7 @@ function isValidTypeCode(code: string | undefined): code is TypeCode {
 export default function LoadingPage() {
   const { typeCode } = useParams<{ typeCode: string }>();
   const t = useT();
+  const localized = useLocalizedPath();
   const navigate = useNavigate();
   const [messageIndex, setMessageIndex] = useState(0);
 
@@ -64,7 +67,7 @@ export default function LoadingPage() {
 
   useEffect(() => {
     if (!isValidTypeCode(typeCode)) {
-      navigate('/', { replace: true });
+      navigate(localized('/'), { replace: true });
       return;
     }
 
@@ -93,13 +96,15 @@ export default function LoadingPage() {
 
     let cancelled = false;
     Promise.all([imageReady, minDelay]).then(() => {
-      if (!cancelled) navigate(`/result/${typeCode}`, { replace: true });
+      if (cancelled) return;
+      const state: ResultLocationState = { fromTest: true };
+      navigate(localized(`/result/${typeCode}/`), { replace: true, state });
     });
 
     return () => {
       cancelled = true;
     };
-  }, [typeCode, navigate]);
+  }, [typeCode, navigate, localized]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -122,6 +127,7 @@ export default function LoadingPage() {
       }}
       data-testid="loading-page"
     >
+      <Seo title={t.app_title} description={t.app_description} noindex />
       <Stack spacing={5} alignItems="center">
         <ShufflingDeck />
         <Typography

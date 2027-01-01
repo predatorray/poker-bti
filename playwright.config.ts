@@ -26,7 +26,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `PUBLIC_URL=/ npm run build && npx serve -s build -l ${PORT}`,
+    // Without -s, `serve` answers unknown paths with 404.html like GitHub Pages.
+    command: `PUBLIC_URL=/ npm run build && npx serve build -l ${PORT}`,
     url: `http://127.0.0.1:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

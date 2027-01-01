@@ -1,6 +1,7 @@
-import { createContext, useContext } from 'react';
+import { createContext, useCallback, useContext } from 'react';
 import { SupportedLanguages, Translations } from './translations.type';
 import { getTranslations } from './translations';
+import { localizePath } from './localePath';
 
 export interface LangContextType {
   lang: SupportedLanguages;
@@ -20,4 +21,10 @@ export default function useLangContext(): LangContextType {
 export function useT(): Translations {
   const { lang } = useLangContext();
   return getTranslations(lang);
+}
+
+/** Returns a function that turns '/test/' into the URL for the current language. */
+export function useLocalizedPath(): (path: string) => string {
+  const { lang } = useLangContext();
+  return useCallback((path: string) => localizePath(path, lang), [lang]);
 }

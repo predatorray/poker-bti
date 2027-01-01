@@ -2,13 +2,16 @@ import React from 'react';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { keyframes } from '@mui/system';
 import { Link as RouterLink } from 'react-router-dom';
-import { useT } from '../i18n/useLangContext';
+import useLangContext, { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { FAMILIES } from '../bti/families';
+import { AXES, AXIS_POLES } from '../bti/types';
 import Footer from '../components/Footer';
 import TypeTile from '../components/TypeTile';
 import PokerChip from '../components/poker/PokerChip';
 import Suit from '../components/poker/Suit';
-import { FELT, FELT_DEEP, GOLD, INK } from '../theme';
+import Seo from '../seo/Seo';
+import { homeStructuredData } from '../seo/structuredData';
+import { AXIS_COLORS, DISPLAY_FONT, FELT, FELT_DEEP, GOLD, INK } from '../theme';
 import NSGI from '../assets/hero/NSGI.webp';
 import NSGT from '../assets/hero/NSGT.webp';
 import MSGT from '../assets/hero/MSGT.webp';
@@ -33,15 +36,20 @@ const sitDown = keyframes`
 const OUTLINE =
   'saturate(1.28) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 5px 0 rgba(27,18,64,.25))';
 
+const sectionHeadingSx = { fontSize: { xs: '1.7rem', md: '2.6rem' } };
+
 export default function HomePage() {
   const t = useT();
+  const { lang } = useLangContext();
+  const localized = useLocalizedPath();
 
   return (
     <>
-      <title>{`${t.app_title} — ${t.app_subtitle}`}</title>
-      <meta name="description" content={t.app_description} />
-      <meta property="og:title" content={`${t.app_title} — ${t.app_subtitle}`} />
-      <meta property="og:description" content={t.app_description} />
+      <Seo
+        title={t.seo_home_title}
+        description={t.seo_home_description}
+        jsonLd={homeStructuredData(t, lang)}
+      />
 
       <Box
         component="section"
@@ -108,10 +116,12 @@ export default function HomePage() {
           }}
         >
           <Stack alignItems="center" spacing={2.25} sx={{ maxWidth: 620, mx: 'auto' }}>
-            <Box>
+            <Box component="h1" sx={{ m: 0 }}>
               <Typography
+                component="span"
                 variant="h2"
                 sx={{
+                  display: 'block',
                   fontSize: 'clamp(2.9rem, 11vw, 5.25rem)',
                   lineHeight: 1,
                   textShadow: `0 6px 0 ${INK}`,
@@ -120,8 +130,8 @@ export default function HomePage() {
                 }}
               >
                 {t.app_title}
-              </Typography>
-              <Typography sx={{ mt: 1.75, fontWeight: 800, fontSize: { xs: '1rem', sm: '1.2rem' }, color: GOLD }}>
+              </Typography>{' '}
+              <Typography component="span" sx={{ display: 'block', mt: 1.75, fontWeight: 800, fontSize: { xs: '1rem', sm: '1.2rem' }, color: GOLD }}>
                 {t.app_subtitle}
               </Typography>
             </Box>
@@ -130,7 +140,7 @@ export default function HomePage() {
             </Typography>
             <Button
               component={RouterLink}
-              to="/test"
+              to={localized('/test/')}
               variant="contained"
               size="large"
               sx={{ px: 6, py: 1.75, fontSize: '1.25rem' }}
@@ -145,7 +155,7 @@ export default function HomePage() {
 
       <Box component="section" sx={{ bgcolor: '#fff', pt: { xs: 6, md: 9 } }}>
         <Container maxWidth="lg">
-          <Typography variant="h3" component="h3" sx={{ fontSize: { xs: '1.7rem', md: '2.6rem' } }}>
+          <Typography variant="h3" component="h2" sx={sectionHeadingSx}>
             {t.home_gallery_heading}
           </Typography>
           <Typography sx={{ mt: 1.5, mb: { xs: 4, md: 6 }, maxWidth: 560, color: 'text.secondary', fontSize: '1.05rem' }}>
@@ -170,7 +180,7 @@ export default function HomePage() {
                     <PokerChip color={family.deep} size={{ xs: 56, md: 84 }}>
                       <Suit suit={family.suit} size={26} />
                     </PokerChip>
-                    <Typography variant="h4" sx={{ fontSize: { xs: '1.5rem', md: '1.75rem' } }}>
+                    <Typography variant="h4" component="h3" sx={{ fontSize: { xs: '1.5rem', md: '1.75rem' } }}>
                       {copy.name}
                     </Typography>
                   </Stack>
@@ -186,6 +196,79 @@ export default function HomePage() {
             </Box>
           );
         })}
+      </Box>
+
+      <Box sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
+        <Container maxWidth="lg" component="section">
+          <Typography variant="h3" component="h2" sx={sectionHeadingSx}>
+            {t.home_how_heading}
+          </Typography>
+          <Typography sx={{ mt: 2, maxWidth: '68ch', lineHeight: 1.75, fontSize: '1.05rem' }}>
+            {t.home_how_body}
+          </Typography>
+          <Box
+            sx={{
+              mt: { xs: 3.5, md: 5 },
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              columnGap: 7,
+              rowGap: { xs: 3.5, md: 4.5 },
+            }}
+          >
+            {AXES.map((axis, i) => (
+              <Box key={axis}>
+                <Typography component="h3" sx={{ display: 'flex', alignItems: 'center', gap: 1.5, fontWeight: 800, fontSize: '1.1rem' }}>
+                  {AXIS_POLES[axis].map((pole) => (
+                    <PokerChip key={pole} color={AXIS_COLORS[i]} size={44}>
+                      <Box component="span" sx={{ fontFamily: DISPLAY_FONT, fontSize: '1rem' }}>{pole}</Box>
+                    </PokerChip>
+                  ))}
+                  <span>{t[`axis_${axis}`]}</span>
+                </Typography>
+                <Typography sx={{ mt: 1.25, color: 'text.secondary', lineHeight: 1.7 }}>
+                  {t[`axis_${axis}_tagline`]}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+          <Button
+            component={RouterLink}
+            to={localized('/types/')}
+            variant="outlined"
+            size="large"
+            color="inherit"
+            sx={{ mt: { xs: 4, md: 5 }, borderWidth: 3, borderColor: INK }}
+            data-testid="all-types-button"
+          >
+            {t.home_types_cta}
+          </Button>
+        </Container>
+      </Box>
+
+      <Box sx={{ bgcolor: GOLD, py: { xs: 6, md: 9 } }}>
+        <Container maxWidth="lg" component="section">
+          <Typography variant="h3" component="h2" sx={sectionHeadingSx}>
+            {t.home_faq_heading}
+          </Typography>
+          <Box
+            sx={{
+              mt: { xs: 3.5, md: 5 },
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              columnGap: 7,
+              rowGap: { xs: 3.5, md: 4.5 },
+            }}
+          >
+            {t.faq.map(({ question, answer }) => (
+              <Box key={question}>
+                <Typography component="h3" sx={{ fontWeight: 800, fontSize: '1.15rem' }}>
+                  {question}
+                </Typography>
+                <Typography sx={{ mt: 1, lineHeight: 1.75 }}>{answer}</Typography>
+              </Box>
+            ))}
+          </Box>
+        </Container>
       </Box>
       <Footer />
     </>

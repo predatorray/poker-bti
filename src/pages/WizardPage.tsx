@@ -4,10 +4,11 @@ import { keyframes } from '@mui/system';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useNavigate } from 'react-router-dom';
-import { useT } from '../i18n/useLangContext';
+import { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { QUESTIONS, NUM_QUESTIONS } from '../bti/questions';
 import { Answers, scoreAnswers } from '../bti/scoring';
 import { Card, DEALS } from '../bti/deals';
+import Seo from '../seo/Seo';
 import PokerChip from '../components/poker/PokerChip';
 import Suit, { SUIT_COLORS } from '../components/poker/Suit';
 import { DISPLAY_FONT, FELT, FELT_DEEP, GOLD, INK } from '../theme';
@@ -47,6 +48,7 @@ function CardIndex({ card, flip }: { card: Card; flip?: boolean }) {
 
 export default function WizardPage() {
   const t = useT();
+  const localized = useLocalizedPath();
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -68,7 +70,7 @@ export default function WizardPage() {
     if (selected === undefined) return;
     if (isLast) {
       const code = scoreAnswers({ ...answers, [question.id]: selected });
-      navigate(`/loading/${code}`);
+      navigate(localized(`/loading/${code}/`));
     } else {
       setIndex(index + 1);
     }
@@ -85,8 +87,7 @@ export default function WizardPage() {
         background: `radial-gradient(ellipse at 50% 30%, #16a567, ${FELT} 45%, ${FELT_DEEP})`,
       }}
     >
-      <title>{`${t.home_cta_start} — ${t.app_title}`}</title>
-      <meta name="description" content={t.app_description} />
+      <Seo title={t.seo_test_title} description={t.seo_test_description} />
       <Box
         sx={{
           flex: 1,

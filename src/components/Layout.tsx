@@ -1,9 +1,9 @@
-import React, { ReactNode, useEffect, useState } from 'react';
-import { AppBar, Box, IconButton, Toolbar, Tooltip, Typography } from '@mui/material';
+import React, { ReactNode, useState } from 'react';
+import { AppBar, Box, Button, IconButton, Toolbar, Tooltip, Typography } from '@mui/material';
 import ShareIcon from '@mui/icons-material/Share';
-import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 import LanguageMenu from '../i18n/LanguageMenu';
-import { useT } from '../i18n/useLangContext';
+import { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { INK } from '../theme';
 import PokerChip from './poker/PokerChip';
 import Suit from './poker/Suit';
@@ -16,13 +16,8 @@ interface LayoutProps {
 // Pages are full-bleed and bring their own colour, so there is no container here.
 export default function Layout({ children }: LayoutProps) {
   const t = useT();
+  const localized = useLocalizedPath();
   const [shareOpen, setShareOpen] = useState(false);
-  const { pathname } = useLocation();
-
-  // Type tiles sit far down the page, so a new page must not inherit their scroll position.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <Box
@@ -38,7 +33,7 @@ export default function Layout({ children }: LayoutProps) {
           <Typography
             variant="h6"
             component={RouterLink}
-            to="/"
+            to={localized('/')}
             sx={{
               mr: 'auto',
               display: 'flex',
@@ -54,6 +49,17 @@ export default function Layout({ children }: LayoutProps) {
             </PokerChip>
             {t.app_title}
           </Typography>
+          <Button
+            component={RouterLink}
+            to={localized('/types/')}
+            color="inherit"
+            size="small"
+            // No room on phones; the footer has the same link.
+            sx={{ px: 1.5, mr: 0.5, display: { xs: 'none', sm: 'inline-flex' } }}
+            data-testid="header-types-link"
+          >
+            {t.nav_types}
+          </Button>
           <Tooltip title={t.share_button}>
             <IconButton
               onClick={() => setShareOpen(true)}
