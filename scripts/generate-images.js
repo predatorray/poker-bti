@@ -1,8 +1,10 @@
 /* eslint-disable */
 // Regenerates the committed images that derive from other files:
-//   - social cards (public/og/<lang>/*.jpg), from the artwork and type names
+//   - social cards (public/og/<lang>/*.jpg), from the artwork, type names, and the
+//     titles in content/learn
 //   - PNG/ICO icons, from public/favicon.svg
-// Run it by hand after changing any of those: `npm run images`. Needs Playwright's
+// Run it by hand after changing any of those: `npm run images`, or only the cards whose
+// name starts with something: `npm run images -- learn-pot-odds`. Needs Playwright's
 // Chromium. The artwork itself is drawn by scripts/art.
 
 const fs = require('fs');
@@ -96,6 +98,41 @@ function homeCard({ theme, t }) {
   );
 }
 
+const SUITS = { s: ['spade', '♠'], h: ['heart', '♥'], d: ['diamond', '♦'], c: ['club', '♣'] };
+const SUIT_COLORS = { s: '#1b1240', h: '#e8203f', d: '#1479e0', c: '#0b8f4d' };
+
+// Decoration for guides and sections: a good hand in the section's own suit.
+const FAN = { spade: 'As Ks Qs', heart: 'Ah Kh Qh', diamond: 'Ad Kd Qd', club: 'Ac Kc Qc', none: 'As Kh Qd' };
+
+/** Guides and section pages: the title beside three fanned cards. */
+function sectionCard({ theme, t, section, title, note }) {
+  const cards = FAN[section.suit || 'none'].split(' ').map((card, i) => {
+    const suit = card.slice(-1);
+    return `<div class="playing" style="color:${SUIT_COLORS[suit]}; transform: rotate(${(i - 1) * 14}deg); z-index:${i}">
+      <b>${card.slice(0, -1)}</b><i>${SUITS[suit][1]}</i></div>`;
+  });
+  return page(
+    theme,
+    `body { background: repeating-conic-gradient(from 3deg at 84% 60%, ${section.bg} 0 10deg, color-mix(in srgb, ${section.bg}, #fff 14%) 10deg 20deg); }
+     .text { position: absolute; left: 64px; width: 670px; top: 50%; transform: translateY(-50%); padding: 46px 50px 50px;
+             background: #fff; border-radius: 28px; box-shadow: 0 12px 0 ${section.deep}; }
+     .brand { font-size: 26px; font-weight: 800; color: ${section.deep}; }
+     h1 { margin-top: 14px; font-size: 70px; text-wrap: balance; }
+     p { margin-top: 20px; font-size: 27px; }
+     .fan { position: absolute; right: 92px; top: 150px; width: 260px; height: 340px; transform: scale(.86); }
+     .playing { position: absolute; left: 20px; top: 0; width: 220px; height: 308px; border-radius: 26px; background: #fff; transform-origin: 50% 150%;
+                box-shadow: 0 0 0 4px ${theme.INK}, 0 12px 0 4px ${section.deep}; padding: 18px 20px; }
+     .playing b { display: block; width: 52px; text-align: center; font: 900 54px/1 ${theme.DISPLAY_FONT}; }
+     .playing i { display: block; width: 52px; text-align: center; font: normal 54px/1.05 "DejaVu Sans", sans-serif; }`,
+    `<div class="text">
+       <div class="brand">${escape(`${t.app_title} · ${t[`nav_${section.key}`]}`)}</div>
+       <h1>${escape(title)}</h1>
+       ${note ? `<p>${escape(note)}</p>` : ''}
+     </div>
+     <div class="fan">${cards.join('')}</div>`,
+  );
+}
+
 /** An ICO file is a small directory followed by the PNG data. */
 function pngToIco(png, size) {
   const header = Buffer.alloc(22);
@@ -111,11 +148,14 @@ function pngToIco(png, size) {
 }
 
 async function main() {
-  const [{ SUPPORTED_LANGUAGES, getTranslations }, { FAMILIES }, theme] = await Promise.all([
+  const only = process.argv[2] || '';
+  const [{ SUPPORTED_LANGUAGES, getTranslations }, { FAMILIES }, theme, { SECTIONS }] = await Promise.all([
     bundle('src/i18n/translations.ts'),
     bundle('src/bti/families.ts'),
     bundle('src/theme.ts'),
+    bundle('src/content/sections.ts'),
   ]);
+  const contentIndex = require('../src/content/generated/index.json');
   const browser = await chromium.launch();
 
   // A page loaded from disk may use the fonts and artwork on disk; setContent may not.
@@ -129,12 +169,24 @@ async function main() {
     for (const family of FAMILIES) {
       for (const code of family.types) jobs.push([code, typeCard({ theme, t, code, family })]);
     }
-    for (const [name, html] of jobs) {
+    for (const section of SECTIONS) {
+      jobs.push([section.key, sectionCard({ theme, t, section, title: t[`${section.key}_heading`] })]);
+    }
+    for (const { slug, title } of contentIndex[lang].guides) {
+      const section = SECTIONS.find((s) => s.key === 'learn');
+      jobs.push([`learn-${slug}`, sectionCard({ theme, t, section, title })]);
+    }
+    for (const [name, html] of jobs.filter(([name]) => name.startsWith(only))) {
       fs.writeFileSync(htmlFile, html);
       await cards.goto(pathToFileURL(htmlFile).href, { waitUntil: 'load' });
       await cards.evaluate(() => document.fonts.ready);
       await cards.screenshot({ path: path.join(dir, `${name}.jpg`), type: 'jpeg', quality: 80 });
     }
+  }
+
+  if (only) {
+    await browser.close();
+    return;
   }
 
   const svg = fs.readFileSync(path.join(PUBLIC_DIR, 'favicon.svg'), 'utf8');

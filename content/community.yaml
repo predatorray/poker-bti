@@ -1,0 +1,179 @@
+# Places to read, watch and talk about poker, shown on /community/.
+# No links to sites where you play for real money.
+
+- id: forums
+  name: { en: Forums and communities, zh: 论坛和社区 }
+  intro:
+    en: Post a hand you weren't sure about. Give the stakes, the stacks, the positions and every bet, and leave out the result until people have answered.
+    zh: 拿不准的牌，发出来问。写清级别、筹码量、位置和每一次下注，等大家讲完再公布结果。
+  items:
+    - name: r/poker
+      url: https://www.reddit.com/r/poker/
+      note:
+        en: Reddit's main poker community. Home-game stories, hand questions and a lot of jokes.
+        zh: Reddit 上的扑克主版块（英文）。有家庭局故事、牌局讨论，还有很多段子。
+    - name: Two Plus Two
+      url: https://forumserver.twoplustwo.com/
+      note:
+        en: One of the oldest poker forums. Quieter than it was, but the archive is a good place to search for strategy arguments.
+        zh: 最老牌的扑克论坛之一。现在冷清了一些，但旧帖依然适合翻策略讨论。
+    - name: Poker Stack Exchange
+      url: https://poker.stackexchange.com/
+      note:
+        en: Questions and answers. Good for rules disputes and odds, where there is one right answer.
+        zh: 问答网站。适合查规则纠纷和概率这类有标准答案的问题。
+    - name: { en: Poker BTI on GitHub, zh: Poker BTI 的 GitHub }
+      url: https://github.com/predatorray/poker-bti/issues
+      note:
+        en: This site is open source. Suggest a hand, a term or a correction by opening an issue.
+        zh: 本站是开源的。想推荐一手牌、补充一个术语或者纠错，开个 issue 就行。
+
+- id: youtube
+  name: { en: YouTube channels, zh: YouTube 频道 }
+  intro:
+    en: Start with one tournament channel and one vlog. Pausing before each decision and guessing what happens next teaches more than letting it play.
+    zh: 先挑一个赛事频道和一个 vlog。每到决策点暂停一下，猜猜接下来怎么打，比一直放着看学得多。
+  items:
+    - name: PokerGO
+      url: https://www.youtube.com/@PokerGO
+      note:
+        en: High Stakes Poker and WSOP clips, old and new.
+        zh: High Stakes Poker 和 WSOP 的新旧片段。
+    - name: WSOP
+      url: https://www.youtube.com/@WSOP
+      note:
+        en: The official World Series of Poker channel.
+        zh: 世界扑克系列赛官方频道。
+    - name: Triton Poker
+      url: https://www.youtube.com/@TritonPoker
+      note:
+        en: The most expensive tournaments in the world, with all hole cards shown.
+        zh: 全世界买入最贵的比赛，底牌全程公开。
+    - name: World Poker Tour
+      url: https://www.youtube.com/@WorldPokerTour
+      note:
+        en: Final tables from the tour, old and new.
+        zh: WPT 巡回赛的决赛桌，新旧都有。
+    - name: Hustler Casino Live
+      url: https://www.youtube.com/@HustlerCasinoLive
+      note:
+        en: Live-streamed cash games from Los Angeles, including the [$3.1 million pot](/videos/dwan-wesley-2023/).
+        zh: 洛杉矶的现金局直播，[310 万美元底池](/videos/dwan-wesley-2023/)就出自这里。
+    - name: Jonathan Little
+      url: https://www.youtube.com/@PokerCoaching
+      note:
+        en: Hand reviews and lessons aimed at beginners and low-stakes players.
+        zh: 面向新手和低级别玩家的牌局讲解和课程。
+    - name: Doug Polk
+      url: https://www.youtube.com/@DougPolkPoker
+      note:
+        en: Analysis of famous and strange hands from a former heads-up specialist.
+        zh: 前单挑高手，专门分析名局和怪局。
+    - name: Daniel Negreanu
+      url: https://www.youtube.com/@DNegsPoker
+      note:
+        en: His WSOP vlogs follow one player through a whole summer, losses included.
+        zh: 他的 WSOP vlog 跟拍一整个夏天，输了也照样拍。
+    - name: Brad Owen
+      url: https://www.youtube.com/@BradOwenPoker
+      note:
+        en: Cash-game vlogs, with each hand explained street by street.
+        zh: 现金局 vlog，每手牌一条街一条街地讲。
+    - name: Andrew Neeme
+      url: https://www.youtube.com/@AndrewNeeme
+      note:
+        en: One of the first poker vloggers. A good look at what live poker days are like.
+        zh: 最早做扑克 vlog 的人之一，能看到打现场扑克的一天是什么样。
+
+- id: news
+  name: { en: News and results, zh: 新闻和战绩 }
+  intro:
+    en: Where most of the items on our [news page](/news/) come from.
+    zh: 本站[新闻页](/news/)的内容大多来自这里。
+  items:
+    - name: PokerNews
+      url: https://www.pokernews.com/
+      note:
+        en: Daily news and live updates from the big tournaments.
+        zh: 每日新闻，大赛有文字直播。
+    - name: Card Player
+      url: https://www.cardplayer.com/
+      note:
+        en: A magazine since 1988, with its archive online.
+        zh: 1988 年创刊的杂志，往期文章可以在线看。
+    - name: The Hendon Mob
+      url: https://www.thehendonmob.com/
+      note:
+        en: A database of live tournament results. Look up anyone who has ever cashed.
+        zh: 现场锦标赛成绩数据库，只要拿过奖金的人都能查到。
+
+- id: learning
+  name: { en: Courses, tools and rules, zh: 课程、工具和规则 }
+  intro:
+    en: All free. Read our [guides](/learn/) first if you're new.
+    zh: 全部免费。新手建议先看本站的[教程](/learn/)。
+  items:
+    - name: "MIT 15.S50: Poker Theory and Analytics"
+      url: https://ocw.mit.edu/courses/15-s50-poker-theory-and-analytics-january-iap-2015/
+      note:
+        en: A short university course with lecture videos and slides. Comfortable with math? Start here.
+        zh: 麻省理工的短期课程，有视频和讲义。数学还行的话，可以从这里开始。
+    - name: GTO Wizard blog
+      url: https://blog.gtowizard.com/
+      note:
+        en: Solver-based articles for when the basics feel easy.
+        zh: 基于求解器的文章，适合基础已经扎实的人。
+    - name: Upswing Poker blog
+      url: https://upswingpoker.com/blog/
+      note:
+        en: Strategy articles on specific spots, such as 3-bet pots and paired boards.
+        zh: 讲具体场景的策略文章，比如 3bet 底池、带对子的牌面。
+    - name: Wizard of Odds
+      url: https://wizardofodds.com/games/texas-hold-em/
+      note:
+        en: Probability tables for almost any hold'em question.
+        zh: 德州扑克的各种概率表，几乎什么都查得到。
+    - name: Poker Tournament Directors Association
+      url: https://www.pokertda.com/
+      note:
+        en: The rulebook most tournaments use. Useful when a home game can't agree.
+        zh: 大多数锦标赛采用的规则手册。家庭局吵起来的时候很有用。
+
+- id: books
+  name: { en: Books, zh: 书 }
+  intro:
+    en: Three to start with. Any library or bookstore can order them.
+    zh: 先从这三本看起，图书馆或书店都能找到。
+  items:
+    - name: { en: "The Theory of Poker, David Sklansky", zh: 《扑克理论》（The Theory of Poker），David Sklansky }
+      note:
+        en: First published in the 1980s. The explanation of why deception and odds work hasn't aged.
+        zh: 上世纪八十年代出版。讲欺骗和赔率为什么有用，到今天也没过时。
+    - name: { en: "The Mental Game of Poker, Jared Tendler", zh: "《The Mental Game of Poker》，Jared Tendler" }
+      note:
+        en: A mental-game coach on [tilt](/learn/tilt-control/), fear and motivation.
+        zh: 心理教练写的书，讲[上头](/learn/tilt-control/)、恐惧和动力。
+    - name: { en: "The Biggest Bluff, Maria Konnikova", zh: "《The Biggest Bluff》，Maria Konnikova" }
+      note:
+        en: A psychologist who had never played learns from Erik Seidel and ends up winning tournaments. Readable even if you don't play.
+        zh: 一位从没打过牌的心理学博士，跟着 Erik Seidel 学牌，最后真的拿了冠军。不会打牌也读得下去。
+
+- id: films
+  name: { en: Films, zh: 电影 }
+  intro:
+    en: Hollywood poker hands are usually nonsense. These are fun anyway.
+    zh: 好莱坞电影里的牌局大多不靠谱，但不妨碍好看。
+  items:
+    - name: { en: Rounders (1998), zh: 《赌王之王》（Rounders，1998） }
+      url: https://en.wikipedia.org/wiki/Rounders_(film)
+      note:
+        en: The one every poker player has seen. It replays [Chan against Seidel](/videos/chan-seidel-1988/).
+        zh: 打牌的人几乎都看过，片中引用了[陈金海对 Seidel](/videos/chan-seidel-1988/) 那手牌。
+    - name: { en: "Molly's Game (2017)", zh: 《茉莉牌局》（Molly's Game，2017） }
+      note:
+        en: The true story of a former skier who ran private games for celebrities.
+        zh: 真人真事改编，一个前滑雪运动员给明星组私人牌局。
+    - name: { en: Casino Royale (2006), zh: 《007：大战皇家赌场》（2006） }
+      note:
+        en: Four all-in players, four monster hands. Count how unlikely it is with our [hand rankings](/learn/hand-rankings/).
+        zh: 四个人全下，四手大牌。对照[牌型大小](/learn/hand-rankings/)算算这有多离谱。

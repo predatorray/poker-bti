@@ -1,0 +1,8 @@
+# The order here is the order on the site, and "next guide" follows it.
+# Each guide needs <slug>.en.md and <slug>.zh.md in this folder.
+- category: basics
+  guides: [how-to-play, hand-rankings, table-positions, home-game, etiquette]
+- category: strategy
+  guides: [starting-hands, pot-odds, value-betting, bluffing, beat-player-types, gto-vs-exploitative]
+- category: mindset
+  guides: [tilt-control, bankroll-management]

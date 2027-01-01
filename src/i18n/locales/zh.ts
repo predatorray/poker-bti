@@ -63,6 +63,102 @@ const zh: Translations = {
   nav_home: '首页',
   nav_types: '牌手类型',
   nav_breadcrumb_label: '面包屑导航',
+  nav_learn: '教程',
+  nav_videos: '经典名局',
+  nav_news: '新闻',
+  nav_glossary: '术语表',
+  nav_community: '社区',
+  nav_menu: '菜单',
+  nav_label: '主导航',
+
+  format_date: (year: number, month: number, day: number) => `${year} 年 ${month} 月 ${day} 日`,
+  content_updated: (date: string) => `更新于 ${date}`,
+  content_sources: '来源：',
+
+  seo_learn_title: '德州扑克教程：规则、起手牌、底池赔率与打法',
+  seo_learn_description:
+    '免费德州扑克教程：规则、牌型大小、位置、起手牌表、底池赔率、诈唬、控制上头和资金管理。篇幅短，说人话，不用注册。',
+  learn_heading: '德州扑克教程',
+  learn_intro:
+    '都是几分钟能看完的短文。没打过牌的，从基础篇按顺序看。打过的，赢钱靠策略篇，而大部分钱是因为没看最后两篇才输掉的。',
+  learn_start_here: '从这里开始',
+  learn_categories: {
+    basics: { name: '基础篇', summary: '规则、牌型、座位，以及怎么组一个大家下次还想来的局。' },
+    strategy: { name: '策略篇', summary: '玩哪些牌，跟注要花多少代价，什么时候该下注。' },
+    mindset: { name: '心态和钱包', summary: '手气不好的晚上，怎么别输得更多。' },
+  },
+  guide_minutes: (minutes: number) => `阅读约 ${minutes} 分钟`,
+  guide_toc: '本篇目录',
+  guide_next: '下一篇',
+  guide_more: '更多教程',
+
+  seo_videos_title: (count: number) => `德州扑克经典名局：${count} 手牌视频与逐张解析`,
+  seo_videos_description:
+    'Moneymaker 的世纪诈唬、AA 输给 AA、皇家同花顺撞上四条 A：德州扑克史上最有名的几手牌，附 YouTube 视频、底牌、每条街的下注和解析。',
+  videos_heading: '德州扑克经典名局',
+  videos_intro:
+    '打牌的人迟早都会看到这几手。每一页都有视频、双方底牌、每条街的下注过程，还有能带回自己牌桌上的东西。',
+  video_play: (title: string) => `视频：${title}`,
+  video_watch_on: (channel: string) => `在 YouTube 上看（${channel}）`,
+  video_fallback: '视频打不开？下面有整手牌的文字过程。',
+  video_board: '公共牌',
+  video_won: '赢下底池',
+  video_pot: '底池',
+  video_story_heading: '牌局经过',
+  video_lesson_heading: '能学到什么',
+  video_more: '更多名局',
+
+  seo_news_title: '德州扑克新闻：WSOP、WPT 赛事与圈内大事',
+  seo_news_description:
+    '德州扑克新闻，不灌水：WSOP 和 WPT 谁夺冠了，破了什么纪录，改了什么规则，抓到谁作弊。每条一两段话，附来源链接。',
+  news_heading: '德州扑克新闻',
+  news_intro: '扑克圈发生了什么，每条一两段话讲完，都附上原始报道的链接。',
+
+  seo_glossary_title: (count: number) => `德州扑克术语大全：中英对照 ${count} 词`,
+  seo_glossary_description: (count: number) =>
+    `${count} 个德州扑克术语，中英对照，一句话讲明白：石佛、跟注站、冤家牌、阻断牌、3bet、GTO、ICM 等等。`,
+  glossary_heading: '德州扑克术语表',
+  glossary_intro: (count: number) =>
+    `牌桌上和视频里常听到的 ${count} 个词，都附上英文，看国外视频的时候用得着。`,
+  glossary_filter: '搜术语',
+  glossary_no_match: (query: string) => `没有找到“${query}”。`,
+
+  seo_community_title: '德州扑克爱好者社区：论坛、频道、书籍和电影',
+  seo_community_description:
+    '打德州的人都在哪里混：论坛、YouTube 频道、新闻网站、免费课程、书和电影，每个都用一句话说明适合看什么。',
+  community_heading: '牌友都在哪里混',
+  community_intro:
+    '打牌还是要有人一起争论才有意思。这里列的是我们会推荐给朋友的论坛、频道、书和电影。没有人付钱上榜，也没有真钱平台的链接。',
+  community_suggest_heading: '还缺什么？',
+  community_suggest_body: '你喜欢的频道、书或者名局不在这里？到 GitHub 上开个 issue，说说为什么值得加。',
+  community_suggest_cta: '我来推荐',
+
+  home_hub_heading: '牌桌周边',
+  home_hub_intro: '值得反复看的名局，能让你打得更好的教程，还有扑克圈最近的新闻。',
+  home_hub_videos: '经典名局',
+  home_hub_guides: '教程',
+  home_hub_news: '最新新闻',
+  home_hub_all_videos: '查看全部名局',
+  home_hub_all_guides: '查看全部教程',
+  home_hub_all_news: '查看全部新闻',
+  home_hub_glossary: (count: number) => `术语表：${count} 个词，中英对照`,
+  result_read_heading: (name: string) => `推荐给${name}的教程`,
+
+  hand_names: ['皇家同花顺', '同花顺', '四条', '葫芦', '同花', '顺子', '三条', '两对', '一对', '高牌'],
+  hands_column_hand: '牌型',
+  hands_column_example: '例子',
+  hands_column_chance: '到河牌的概率',
+  hands_one_in: (n: string) => `${n} 手一次`,
+  chart_caption: '前面没人入池时可以加注的牌，按座位分',
+  chart_early: '任何位置',
+  chart_cutoff: '关煞位或庄位',
+  chart_button: '只在庄位',
+  chart_fold: '弃牌',
+  chart_share: (percent: string) => `占全部起手牌的 ${percent}`,
+  seat_early: '行动早：打紧一点',
+  seat_late: '行动晚：可以多玩几手',
+  seat_blinds: '盲注位：翻牌后最先行动',
+  seat_dealer: '庄家按钮',
 
   social_card_heading: '德州扑克人格测试',
   home_how_heading: '德州扑克人格测试怎么算',
@@ -105,6 +201,7 @@ const zh: Translations = {
   types_intro:
     '扑克书按入池多少和下注凶不凶，把玩家分成四种风格。Poker BTI 又多问了两个问题：你靠数学还是靠读人做决定？被暴击之后你会怎样？这样就有了 16 种类型。在下面找找你自己，或者找找那个老赢你钱的人。',
   types_cta_heading: '不确定自己是哪一种？',
+  test_cta_heading: '你是哪种牌手？',
 
   type_overline: '德州扑克牌手类型',
   type_style_heading: (style: string) => `打法风格：${style}`,
@@ -152,6 +249,7 @@ const zh: Translations = {
 
   footer_author: '作者',
   footer_source: '源码',
+  footer_note: '这是一个爱好者网站，不提供任何赌博或真钱游戏。在别处打牌请遵守当地法律，只带输得起的钱。',
 
   axis_NM: '石佛 — 疯子',
   axis_SC: '主攻 — 跟注',

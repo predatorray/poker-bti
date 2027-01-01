@@ -8,8 +8,11 @@ import useLangContext, { useLocalizedPath, useT } from '../i18n/useLangContext';
 import { TYPE_IMAGES } from '../assets/typeImages';
 import { Family, familyOf } from '../bti/families';
 import { ALL_TYPE_CODES, AXES, AXIS_POLES, TypeCode } from '../bti/types';
+import { recommendedGuides } from '../content/recommendedGuides';
+import { useContentIndex } from '../content/store';
 import ShareDialog from '../components/ShareDialog';
 import Footer from '../components/Footer';
+import GuideTile from '../components/content/GuideTile';
 import TypeTile from '../components/TypeTile';
 import PokerChip from '../components/poker/PokerChip';
 import Suit from '../components/poker/Suit';
@@ -98,6 +101,7 @@ export default function ResultPage() {
   const { lang } = useLangContext();
   const localized = useLocalizedPath();
   const location = useLocation();
+  const { guides } = useContentIndex();
   const [shareOpen, setShareOpen] = useState(false);
 
   // The static HTML is written for people arriving from search or a link. The
@@ -339,6 +343,25 @@ export default function ResultPage() {
           </Box>
         </Container>
       </Box>
+
+      <Container maxWidth="lg" component="section" sx={{ py: { xs: 5, md: 8 } }} data-testid="result-guides">
+        <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' } }}>
+          {t.result_read_heading(typeInfo.name)}
+        </Typography>
+        <Box
+          sx={{
+            mt: { xs: 3, md: 4 },
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' },
+            gap: { xs: 2.5, md: 3 },
+            '& > a': { outline: `2px solid ${family.light}` },
+          }}
+        >
+          {recommendedGuides(typeCode).map((slug) => (
+            <GuideTile key={slug} guide={guides.find((g) => g.slug === slug)!} />
+          ))}
+        </Box>
+      </Container>
 
       <Box component="section" sx={{ bgcolor: family.bg, py: { xs: 5, md: 7 } }}>
         <Container

@@ -10,6 +10,7 @@ import {
 } from 'react-router-dom';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import theme from './theme';
+import { FollowedLinkContext } from './content/useScrollToHash';
 import { LangContext } from './i18n/useLangContext';
 import { detectPreferredLocale } from './i18n/translations';
 import { SupportedLanguages } from './i18n/translations.type';
@@ -21,12 +22,19 @@ import WizardPage from './pages/WizardPage';
 import LoadingPage from './pages/LoadingPage';
 import ResultPage from './pages/ResultPage';
 import TypesPage from './pages/TypesPage';
+import LearnPage from './pages/LearnPage';
+import GuidePage from './pages/GuidePage';
+import VideosPage from './pages/VideosPage';
+import VideoPage from './pages/VideoPage';
+import NewsPage from './pages/NewsPage';
+import GlossaryPage from './pages/GlossaryPage';
+import CommunityPage from './pages/CommunityPage';
 
 /** Must be rendered inside a router: BrowserRouter here, StaticRouter at build time. */
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
-  const navigationType = useNavigationType();
+  const followedLink = useNavigationType() !== NavigationType.Pop;
   const { lang, path } = splitLocalePath(location.pathname);
 
   const setLang = useCallback(
@@ -60,9 +68,10 @@ export default function App() {
   }, [lang]);
 
   // Type tiles sit far down the page, so a new page must not inherit their scroll
-  // position. Going back, or changing language, keeps it.
+  // position. Going back, or changing language, keeps it. Pages with anchors scroll
+  // to them on their own, once their content is there.
   useEffect(() => {
-    if (navigationType !== NavigationType.Pop) window.scrollTo(0, 0);
+    if (followedLink && !location.hash) window.scrollTo(0, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
 
@@ -71,19 +80,28 @@ export default function App() {
       <CssBaseline />
       <LangContext.Provider value={langContextValue}>
         <Layout>
-          {/* Matching the language-neutral path keeps one route table, and keeps
-              page state (e.g. quiz answers) when the language changes. */}
-          <Routes location={{ ...location, pathname: path }}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/test" element={<WizardPage />} />
-            <Route path="/types" element={<TypesPage />} />
-            <Route path="/loading/:typeCode" element={<LoadingPage />} />
-            <Route path="/result/:typeCode" element={<ResultPage />} />
-            <Route
-              path="*"
-              element={<Navigate to={localizePath('/', lang)} replace />}
-            />
-          </Routes>
+          <FollowedLinkContext.Provider value={followedLink}>
+            {/* Matching the language-neutral path keeps one route table, and keeps
+                page state (e.g. quiz answers) when the language changes. */}
+            <Routes location={{ ...location, pathname: path }}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/test" element={<WizardPage />} />
+              <Route path="/types" element={<TypesPage />} />
+              <Route path="/loading/:typeCode" element={<LoadingPage />} />
+              <Route path="/result/:typeCode" element={<ResultPage />} />
+              <Route path="/learn" element={<LearnPage />} />
+              <Route path="/learn/:slug" element={<GuidePage />} />
+              <Route path="/videos" element={<VideosPage />} />
+              <Route path="/videos/:slug" element={<VideoPage />} />
+              <Route path="/news" element={<NewsPage />} />
+              <Route path="/glossary" element={<GlossaryPage />} />
+              <Route path="/community" element={<CommunityPage />} />
+              <Route
+                path="*"
+                element={<Navigate to={localizePath('/', lang)} replace />}
+              />
+            </Routes>
+          </FollowedLinkContext.Provider>
         </Layout>
       </LangContext.Provider>
     </ThemeProvider>

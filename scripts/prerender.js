@@ -58,7 +58,7 @@ async function main() {
   // /loading/<code>/. The app boots from the empty root and routes as usual.
   fs.writeFileSync(path.join(BUILD_DIR, '404.html'), template);
 
-  const pages = renderPages();
+  const pages = await renderPages();
   for (const page of pages) {
     let html = replaceOnce(template, /<html lang="[^"]*"/, `<html lang="${page.htmlLang}"`);
     html = replaceOnce(html, /<\/head>/, `${page.head}</head>`);

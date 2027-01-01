@@ -1,0 +1,616 @@
+# Poker glossary, grouped as on /glossary/. Each term is an anchor: /glossary/#<id>.
+#
+# Every term shows its name in both languages, whichever language the page is in.
+# Definitions are one Markdown paragraph.
+
+- id: players
+  name: { en: "Player types", zh: "玩家类型" }
+  terms:
+    - id: nit
+      en: "nit"
+      zh: "石佛（Nit）"
+      def:
+        en: "A player who waits for very strong hands and folds almost everything else. When a nit raises, believe it. See how to play against one in [beating each player type](/learn/beat-player-types/)."
+        zh: "只等超强牌、其他几乎全弃的玩家。石佛一加注，基本可以信。应对方法见[不同类型的对手怎么打](/learn/beat-player-types/)。"
+    - id: tag
+      en: "TAG (tight-aggressive)"
+      zh: "紧凶（TAG）"
+      def:
+        en: "Plays few hands and bets or raises with the ones they do play. Most winning beginners start here."
+        zh: "入池少，但只要入池就主动下注和加注。新手想赢钱，大多从这种打法开始。"
+    - id: lag
+      en: "LAG (loose-aggressive)"
+      zh: "松凶（LAG）"
+      def:
+        en: "Plays many hands and keeps raising with them. Hard to play against, and harder to play well."
+        zh: "入池多，还不停加注。很难对付，自己打好更难。"
+    - id: maniac
+      en: "maniac"
+      zh: "疯子"
+      def:
+        en: "Bets and raises with nearly anything. Let a maniac bet into your good hands instead of trying to outbluff them."
+        zh: "几乎什么牌都下注、加注。对付疯子，别去比谁更能诈，等好牌让对方自己打过来就行。"
+    - id: calling-station
+      en: "calling station"
+      zh: "跟注站"
+      def:
+        en: "Calls with any pair and rarely folds or raises. Don't bluff one. Bet your good hands bigger."
+        zh: "有一对就跟，很少弃牌，也很少加注。别诈唬跟注站，有好牌就打大一点。"
+    - id: fish
+      en: "fish"
+      zh: "鱼"
+      def:
+        en: "A weak player who loses over time. Nobody enjoys hearing it, so keep it for after the game."
+        zh: "水平不高、长期在输的玩家。没人爱听这个词，别在牌桌上说。"
+    - id: shark
+      en: "shark"
+      zh: "鲨鱼"
+      def:
+        en: "A strong player who picks games with weaker players in them."
+        zh: "专挑有弱手的牌局下手的强手。"
+    - id: whale
+      en: "whale"
+      zh: "鲸鱼"
+      def:
+        en: "A rich player who plays for very high stakes and doesn't mind losing."
+        zh: "打得很大、输了也不心疼的有钱玩家。"
+    - id: reg
+      en: "reg"
+      zh: "常客（Reg）"
+      def:
+        en: "Short for regular. Someone who plays the same game most days, usually reasonably well."
+        zh: "regular 的缩写，指几乎天天来、水平通常还可以的玩家。"
+    - id: rock
+      en: "rock"
+      zh: "岩石"
+      def:
+        en: "Another name for a very tight player. Close to a nit, and usually said with more respect."
+        zh: "也是指打得非常紧的玩家，和石佛差不多，语气上更客气一点。"
+
+- id: actions
+  name: { en: "Actions and plays", zh: "动作和打法" }
+  terms:
+    - id: check
+      en: "check"
+      zh: "过牌"
+      def:
+        en: "To pass the action on without betting. You can only check if nobody has bet yet on this street."
+        zh: "不下注，把行动交给下家。这条街还没人下注时才能过牌。"
+    - id: call
+      en: "call"
+      zh: "跟注"
+      def:
+        en: "To match the current bet and stay in the hand."
+        zh: "补齐当前的下注，继续留在牌局里。"
+    - id: raise
+      en: "raise"
+      zh: "加注"
+      def:
+        en: "To increase the current bet. Anyone who wants to stay in has to match the new amount."
+        zh: "把当前的下注加大。其他人想留下，就得补到新的数额。"
+    - id: fold
+      en: "fold"
+      zh: "弃牌"
+      def:
+        en: "To give up your cards and any claim to the pot."
+        zh: "放弃手牌，也放弃底池。"
+    - id: all-in
+      en: "all-in"
+      zh: "全下"
+      def:
+        en: "Betting every chip you have. You can only win from each opponent as much as you put in yourself."
+        zh: "把所有筹码都押上。你最多只能从每个对手那里赢到和自己投入相同的数额。"
+    - id: limp
+      en: "limp"
+      zh: "平跟入池（Limp）"
+      def:
+        en: "To enter the pot before the flop by calling the big blind instead of raising. Usually a weaker choice than raising or folding."
+        zh: "翻牌前只跟大盲入池，不加注。通常不如加注，或者干脆弃掉。"
+    - id: three-bet
+      en: "3-bet"
+      zh: "3bet（再加注）"
+      def:
+        en: "The second raise before the flop. The big blind counts as the first bet, the opening raise as the second, and the re-raise as the third."
+        zh: "翻牌前的第二次加注。大盲算第一次下注，首次加注算第二次，再加注就是第三次。"
+    - id: squeeze
+      en: "squeeze"
+      zh: "挤压（Squeeze）"
+      def:
+        en: "A 3-bet after one player has raised and at least one other has called. It works because the caller usually has a hand that isn't strong enough to raise."
+        zh: "有人加注、又有人跟注之后的 3bet。跟注的人手里通常不是强牌，所以容易奏效。"
+    - id: c-bet
+      en: "c-bet (continuation bet)"
+      zh: "持续下注（C-bet）"
+      def:
+        en: "A bet on the flop from whoever raised before it, with or without a good hand."
+        zh: "翻牌前加注的人，翻牌后继续下注，不管中没中。"
+    - id: check-raise
+      en: "check-raise"
+      zh: "过牌加注"
+      def:
+        en: "To check, wait for someone to bet, then raise. It shows strength and is allowed almost everywhere."
+        zh: "先过牌，等别人下注后再加注。代表很强的牌，几乎所有地方都允许。"
+    - id: donk-bet
+      en: "donk bet"
+      zh: "反主动下注（Donk bet）"
+      def:
+        en: "Betting first into the player who raised on the previous street, when most people would check to them. The name is rude, but the play is sometimes correct."
+        zh: "上一条街是别人主动，这条街你却抢先朝对方下注。donk 本来是骂人的词，但这种打法有时候是对的。"
+    - id: bluff
+      en: "bluff"
+      zh: "诈唬"
+      def:
+        en: "A bet with a hand that's probably losing, made so that better hands fold. See [how to bluff](/learn/bluffing/)."
+        zh: "牌大概率不如人，靠下注让更好的牌弃掉。见[怎么诈唬](/learn/bluffing/)。"
+    - id: semi-bluff
+      en: "semi-bluff"
+      zh: "半诈唬"
+      def:
+        en: "A bluff with a hand that can still improve, such as a flush draw. You can win because they fold or because you get there."
+        zh: "用还有机会变强的牌诈唬，比如同花听牌。对手弃牌你赢，中了牌你也赢。"
+    - id: value-bet
+      en: "value bet"
+      zh: "价值下注"
+      def:
+        en: "A bet you hope a worse hand will call. Most of the money in low-stakes poker is won this way. See [value betting](/learn/value-betting/)."
+        zh: "希望更差的牌来跟的下注。低级别赢的钱大部分来自这里。见[价值下注](/learn/value-betting/)。"
+    - id: slow-play
+      en: "slow play"
+      zh: "慢打"
+      def:
+        en: "Checking or calling with a very strong hand to hide it. It costs you more often than it pays."
+        zh: "拿着大牌只过牌或跟注，隐藏实力。多数时候亏的比赚的多。"
+    - id: hero-call
+      en: "hero call"
+      zh: "英雄跟注"
+      def:
+        en: "Calling a big bet with a weak hand because you think the other player is bluffing."
+        zh: "牌不强，但认定对手在诈唬，硬跟一个大注。"
+    - id: muck
+      en: "muck"
+      zh: "盖牌（Muck）"
+      def:
+        en: "To throw your cards away face down. Also the name for the pile of discarded cards."
+        zh: "把牌面朝下丢掉。弃牌堆本身也叫 muck。"
+    - id: showdown
+      en: "showdown"
+      zh: "摊牌"
+      def:
+        en: "When the last bet is called, the remaining players show their cards and the best hand wins."
+        zh: "最后一注有人跟之后，剩下的玩家亮牌比大小。"
+
+- id: cards
+  name: { en: "Cards, hands and draws", zh: "牌型和听牌" }
+  terms:
+    - id: hole-cards
+      en: "hole cards"
+      zh: "底牌"
+      def:
+        en: "The two cards dealt to you face down. Only you can see them."
+        zh: "发给你的两张暗牌，只有你能看。"
+    - id: flop
+      en: "flop"
+      zh: "翻牌"
+      def:
+        en: "The first three community cards, dealt together."
+        zh: "最先发出的三张公共牌，一次发出。"
+    - id: turn
+      en: "turn"
+      zh: "转牌"
+      def:
+        en: "The fourth community card."
+        zh: "第四张公共牌。"
+    - id: river
+      en: "river"
+      zh: "河牌"
+      def:
+        en: "The fifth and last community card. There is one more round of betting after it."
+        zh: "第五张，也是最后一张公共牌。之后还有最后一轮下注。"
+    - id: board
+      en: "board"
+      zh: "公共牌（牌面）"
+      def:
+        en: "All the community cards on the table. Everyone uses them."
+        zh: "桌上所有的公共牌，大家共用。"
+    - id: suited
+      en: "suited"
+      zh: "同花色"
+      def:
+        en: "Two hole cards of the same suit, written with an s, as in AKs. Different suits are offsuit, written AKo."
+        zh: "两张底牌花色相同，写作 AKs。花色不同叫非同花（offsuit），写作 AKo。"
+    - id: connectors
+      en: "suited connectors"
+      zh: "同花连牌"
+      def:
+        en: "Two cards next to each other in the same suit, such as `8h 7h`. They make straights and flushes that are hard for others to see."
+        zh: "花色相同、点数相邻的两张牌，比如 `8h 7h`。能成顺子和同花，而且不容易被看出来。"
+    - id: pocket-pair
+      en: "pocket pair"
+      zh: "口袋对子"
+      def:
+        en: "Two hole cards of the same rank. You get one about once every 17 hands."
+        zh: "两张底牌点数相同。大约每 17 手能拿到一次。"
+    - id: kicker
+      en: "kicker"
+      zh: "踢脚"
+      def:
+        en: "The side card that decides between two hands of the same kind. With a king on the board, `As Kd` beats `Kh Qh` because the ace kicker is higher."
+        zh: "牌型相同时，用来分胜负的那张旁牌。公共牌有 K 的时候，`As Kd` 赢 `Kh Qh`，因为 A 踢脚更大。"
+    - id: top-pair
+      en: "top pair"
+      zh: "顶对"
+      def:
+        en: "A pair made with the highest card on the board."
+        zh: "和公共牌里最大的那张配成的对子。"
+    - id: overpair
+      en: "overpair"
+      zh: "超对"
+      def:
+        en: "A pocket pair higher than every card on the board, such as `Qs Qd` on `9h 6c 2s`."
+        zh: "比所有公共牌都大的口袋对子，比如牌面 `9h 6c 2s`，你拿 `Qs Qd`。"
+    - id: set
+      en: "set"
+      zh: "暗三条（Set）"
+      def:
+        en: "Three of a kind made with a pocket pair. It's well hidden, and you flop one about 12% of the time when you hold a pair."
+        zh: "口袋对子在公共牌上再中一张。藏得很深，拿着对子时翻牌中暗三条的概率约 12%。"
+    - id: trips
+      en: "trips"
+      zh: "明三条（Trips）"
+      def:
+        en: "Three of a kind with two of them on the board and one in your hand. Easier for others to see than a set."
+        zh: "三条里有两张在公共牌上，一张在你手里。比暗三条容易被看出来。"
+    - id: nuts
+      en: "the nuts"
+      zh: "坚果"
+      def:
+        en: "The best possible hand on the current board. If you have the nuts, nobody can be ahead of you."
+        zh: "当前牌面下可能的最大牌。拿着坚果，没有人能领先你。"
+    - id: draw
+      en: "draw"
+      zh: "听牌"
+      def:
+        en: "A hand that needs one more card to become strong."
+        zh: "还差一张牌才能变强的牌。"
+    - id: flush-draw
+      en: "flush draw"
+      zh: "同花听牌"
+      def:
+        en: "Four cards of one suit with one to come. After the flop it gets there by the river about 35% of the time."
+        zh: "已经有四张同花色，再来一张就是同花。从翻牌到河牌，成的概率约 35%。"
+    - id: open-ended
+      en: "open-ended straight draw"
+      zh: "两头顺听牌"
+      def:
+        en: "Four cards in a row that can be completed at either end, which gives you eight outs."
+        zh: "四张连续的牌，两头来哪张都成顺子，共八个 outs。"
+    - id: gutshot
+      en: "gutshot"
+      zh: "卡顺听牌"
+      def:
+        en: "A straight draw missing one card in the middle. Four outs, about 9% on the next card."
+        zh: "中间缺一张的顺子听牌。只有四个 outs，下一张中的概率约 9%。"
+    - id: backdoor
+      en: "backdoor draw"
+      zh: "后门听牌"
+      def:
+        en: "A draw that needs both the turn and the river. A backdoor flush draw gets there about 4% of the time."
+        zh: "转牌和河牌都要中才能成的听牌。后门同花成的概率约 4%。"
+    - id: rainbow
+      en: "rainbow"
+      zh: "彩虹面"
+      def:
+        en: "A flop with three different suits, so nobody has a flush draw yet."
+        zh: "翻牌三张花色都不同，暂时没人有同花听牌。"
+    - id: wet-board
+      en: "wet board / dry board"
+      zh: "湿润面 / 干燥面"
+      def:
+        en: "A wet board has many possible draws, like `Jh Th 8c`. A dry one has few, like `Kd 7s 2c`."
+        zh: "湿润面上可能的听牌很多，比如 `Jh Th 8c`。干燥面上很少，比如 `Kd 7s 2c`。"
+
+- id: strategy
+  name: { en: "Math and strategy", zh: "数学和策略" }
+  terms:
+    - id: outs
+      en: "outs"
+      zh: "补牌（Outs）"
+      def:
+        en: "The cards left in the deck that would give you the winning hand. Count them, then use the rule of 2 and 4 from [pot odds and outs](/learn/pot-odds/)."
+        zh: "牌堆里能让你反超的牌。数出张数，再用[底池赔率和 outs](/learn/pot-odds/) 里的二四法则估算。"
+    - id: pot-odds
+      en: "pot odds"
+      zh: "底池赔率"
+      def:
+        en: "What you have to call compared with what you can win. Calling $10 to win a final pot of $40 needs 25% equity."
+        zh: "需要跟的钱，和能赢到的钱之比。跟 10 块去赢一个最终 40 块的底池，需要 25% 的胜率。"
+    - id: implied-odds
+      en: "implied odds"
+      zh: "隐含赔率"
+      def:
+        en: "Pot odds plus the money you expect to win on later streets if you hit."
+        zh: "在底池赔率的基础上，再算上中牌后还能从对手那里赢到的钱。"
+    - id: equity
+      en: "equity"
+      zh: "胜率（Equity）"
+      def:
+        en: "Your share of the pot if all the cards were dealt now with no more betting. Aces have about 83% equity against kings."
+        zh: "如果现在直接发完所有牌、不再下注，你平均能分到底池的比例。AA 对 KK 约有 83%。"
+    - id: fold-equity
+      en: "fold equity"
+      zh: "弃牌率收益"
+      def:
+        en: "The value a bet has because the other player might fold."
+        zh: "因为对手可能弃牌，下注额外得到的价值。"
+    - id: ev
+      en: "EV (expected value)"
+      zh: "期望值（EV）"
+      def:
+        en: "What a decision earns or costs on average if you could repeat it many times."
+        zh: "同一个决定重复很多次，平均下来是赚还是亏、赚亏多少。"
+    - id: range
+      en: "range"
+      zh: "范围"
+      def:
+        en: "All the hands a player could have here, taken together. Good players think about ranges and not about one exact hand."
+        zh: "一个玩家此刻可能拿着的所有牌的集合。高手考虑的是范围，不会只猜某一手牌。"
+    - id: blocker
+      en: "blocker"
+      zh: "阻断牌"
+      def:
+        en: "A card in your hand that makes some of your opponent's hands less likely. Holding the `As` means nobody else can have the ace-high spade flush."
+        zh: "你手里的某张牌，让对手拿到某些牌的可能变小。你有 `As`，别人就不可能有 A 高的黑桃同花。"
+    - id: gto
+      en: "GTO"
+      zh: "GTO（博弈论最优）"
+      def:
+        en: "Game theory optimal. A strategy that nobody can take advantage of, whatever they do. See [GTO and exploitative play](/learn/gto-vs-exploitative/)."
+        zh: "Game theory optimal，不管对手怎么打都占不到你便宜的策略。见 [GTO 和剥削打法](/learn/gto-vs-exploitative/)。"
+    - id: exploit
+      en: "exploitative play"
+      zh: "剥削打法"
+      def:
+        en: "Changing your strategy to attack a mistake the other player keeps making."
+        zh: "发现对手反复犯某个错误，就针对它调整自己的打法。"
+    - id: position
+      en: "position"
+      zh: "位置"
+      def:
+        en: "When you act compared with the others. Acting last is an advantage because you've already seen what they did. See [table positions](/learn/table-positions/)."
+        zh: "你行动的先后。最后行动有优势，因为别人做了什么你都看到了。见[牌桌位置](/learn/table-positions/)。"
+    - id: spr
+      en: "SPR (stack-to-pot ratio)"
+      zh: "筹码底池比（SPR）"
+      def:
+        en: "The shortest stack divided by the pot on the flop. When it's low, one pair is often enough to go all in with."
+        zh: "翻牌时，较短的筹码量除以底池。数值低的时候，一对往往就够全下了。"
+    - id: bb-100
+      en: "bb/100"
+      zh: "bb/100（每百手大盲）"
+      def:
+        en: "Big blinds won per 100 hands, the usual way to measure a win rate in cash games."
+        zh: "每 100 手赢多少个大盲，现金局衡量赢率的常用单位。"
+    - id: variance
+      en: "variance"
+      zh: "方差（波动）"
+      def:
+        en: "How far your results swing around your average. It's why good players have losing months. See [bankroll management](/learn/bankroll-management/)."
+        zh: "实际结果围绕平均值上下波动的幅度。高手也会有输钱的月份，原因就是它。见[资金管理](/learn/bankroll-management/)。"
+    - id: vpip
+      en: "VPIP"
+      zh: "入池率（VPIP）"
+      def:
+        en: "The share of hands in which a player chooses to put money in before the flop. About 20–25% is normal at a six-player table, and 50% is very loose."
+        zh: "翻牌前主动往底池投钱的比例。六人桌上 20–25% 比较正常，50% 就非常松了。"
+    - id: solver
+      en: "solver"
+      zh: "求解器（Solver）"
+      def:
+        en: "Software that calculates near-optimal strategy for a given situation. Used for studying, and banned during play by online sites."
+        zh: "能算出某个局面下接近最优打法的软件。用来学习，线上平台禁止打牌时使用。"
+
+- id: table
+  name: { en: "At the table and in tournaments", zh: "牌桌和锦标赛" }
+  terms:
+    - id: button
+      en: "button"
+      zh: "庄位（按钮位）"
+      def:
+        en: "The seat that acts last after the flop, marked with a plastic disc that moves one place each hand. It's the most profitable seat."
+        zh: "翻牌后最后行动的座位，用一个圆牌标记，每手顺移一位。是最赚钱的位置。"
+    - id: blinds
+      en: "blinds"
+      zh: "盲注"
+      def:
+        en: "Forced bets from the two players left of the button, so there's always something to play for. The big blind is usually twice the small one."
+        zh: "庄位左边两位玩家必须先下的注，保证底池里总有东西可争。大盲通常是小盲的两倍。"
+    - id: ante
+      en: "ante"
+      zh: "前注（Ante）"
+      def:
+        en: "A small forced bet on top of the blinds. In most tournaments the big blind now pays it for the whole table."
+        zh: "盲注之外的小额强制下注。现在多数锦标赛由大盲替全桌一起交。"
+    - id: utg
+      en: "UTG (under the gun)"
+      zh: "枪口位（UTG）"
+      def:
+        en: "The seat to the left of the big blind, which acts first before the flop. Play your strongest hands only."
+        zh: "大盲左边的座位，翻牌前最先行动。这里只玩最强的牌。"
+    - id: cutoff
+      en: "cutoff"
+      zh: "关煞位（CO）"
+      def:
+        en: "The seat just before the button, and the second-best one at the table."
+        zh: "庄位前一个座位，全桌第二好的位置。"
+    - id: hijack
+      en: "hijack"
+      zh: "劫持位（HJ）"
+      def:
+        en: "The seat before the cutoff, two before the button."
+        zh: "关煞位前一个座位，离庄位两个位置。"
+    - id: straddle
+      en: "straddle"
+      zh: "抓头（Straddle）"
+      def:
+        en: "An optional blind bet before the cards are dealt, usually twice the big blind. It doubles the size of the game."
+        zh: "发牌前自愿多下的一个盲注，通常是大盲的两倍，相当于把牌局变大一倍。"
+    - id: rake
+      en: "rake"
+      zh: "抽水"
+      def:
+        en: "The fee the house takes from each pot or charges for your seat."
+        zh: "场地方从每个底池里抽的钱，或者按座位收的费用。"
+    - id: side-pot
+      en: "side pot"
+      zh: "边池"
+      def:
+        en: "A separate pot for the players who still have chips after someone is all in for less."
+        zh: "有人筹码较少、已经全下时，其他人继续下注的部分另算一个池。"
+    - id: buy-in
+      en: "buy-in"
+      zh: "买入"
+      def:
+        en: "What you pay to sit down or enter a tournament. In cash games 100 big blinds is the standard amount."
+        zh: "坐下来打牌或报名锦标赛要交的钱。现金局一般是 100 个大盲。"
+    - id: string-bet
+      en: "string bet"
+      zh: "分段下注（String bet）"
+      def:
+        en: "Putting chips in with several movements without saying the amount first. It isn't allowed. Say \"raise\" and the number before you move."
+        zh: "没先报数额，就分几次把筹码推出去。这是违规的。先说“加注”和数额，再动筹码。"
+    - id: slow-roll
+      en: "slow roll"
+      zh: "慢亮牌（Slow roll）"
+      def:
+        en: "Taking your time to show a winning hand so the other player thinks they've won. Legal, and the rudest thing you can do. See [etiquette](/learn/etiquette/)."
+        zh: "明知自己赢了，故意慢吞吞地亮牌，让对方以为赢的是他。不违规，但最招人烦。见[牌桌礼仪](/learn/etiquette/)。"
+    - id: cash-game
+      en: "cash game"
+      zh: "现金局"
+      def:
+        en: "Chips are worth real money and you can leave whenever you like."
+        zh: "筹码直接等于钱，随时可以走。"
+    - id: freezeout
+      en: "freezeout"
+      zh: "一次性买入赛（Freezeout）"
+      def:
+        en: "A tournament with no second chance. When your chips are gone, you're out."
+        zh: "只能买入一次的锦标赛，筹码输光就出局。"
+    - id: satellite
+      en: "satellite"
+      zh: "卫星赛"
+      def:
+        en: "A cheap tournament whose prize is a seat in a bigger one. [Chris Moneymaker](/videos/moneymaker-farha-2003/) got to the 2003 Main Event this way."
+        zh: "报名费较低、奖品是更大赛事参赛资格的比赛。[Chris Moneymaker](/videos/moneymaker-farha-2003/) 就是这样进入 2003 年主赛事的。"
+    - id: bubble
+      en: "bubble"
+      zh: "泡沫期"
+      def:
+        en: "The stage just before the prizes start. The last player to win nothing \"bursts\" it."
+        zh: "即将进入奖励圈的阶段。最后一个空手出局的人，就是“泡沫”。"
+    - id: itm
+      en: "ITM (in the money)"
+      zh: "钱圈（ITM）"
+      def:
+        en: "Having lasted long enough in a tournament to win a prize."
+        zh: "在锦标赛里撑到了有奖金的名次。"
+    - id: icm
+      en: "ICM"
+      zh: "ICM（独立筹码模型）"
+      def:
+        en: "A way to turn tournament chips into prize money. It shows why chips you lose near the prizes hurt more than chips you win help."
+        zh: "把锦标赛筹码折算成奖金的方法。它说明了为什么临近钱圈时，输掉的筹码比赢来的更“值钱”。"
+    - id: bracelet
+      en: "bracelet"
+      zh: "金手链"
+      def:
+        en: "The prize for winning a World Series of Poker event. Phil Hellmuth has the most, with 17."
+        zh: "赢得世界扑克系列赛单项冠军的奖品。最多的是 Phil Hellmuth，有 17 条。"
+
+- id: slang
+  name: { en: "Slang and table talk", zh: "俚语和桌边黑话" }
+  terms:
+    - id: tilt
+      en: "tilt"
+      zh: "上头（Tilt）"
+      def:
+        en: "Playing badly because you're angry or upset. See [how to stop tilting](/learn/tilt-control/)."
+        zh: "因为生气或难过，打得越来越差。见[怎么控制上头](/learn/tilt-control/)。"
+    - id: bad-beat
+      en: "bad beat"
+      zh: "暴击（Bad beat）"
+      def:
+        en: "Losing with a hand that was a big favorite when the money went in. Everyone has a story, and nobody wants to hear it."
+        zh: "钱进底池时自己遥遥领先，最后却输了。人人都有一个这样的故事，但没人想听。"
+    - id: cooler
+      en: "cooler"
+      zh: "冤家牌（Cooler）"
+      def:
+        en: "Two very strong hands meet and the loser couldn't reasonably have folded. [Hansen against Negreanu](/videos/hansen-negreanu-quads/) is a famous one."
+        zh: "两手大牌撞在一起，输的一方按道理也弃不掉。[Hansen 对 Negreanu](/videos/hansen-negreanu-quads/) 就是著名的一手。"
+    - id: suckout
+      en: "suckout"
+      zh: "反超（Suckout）"
+      def:
+        en: "Winning with a hand that was behind because a lucky card came."
+        zh: "本来落后，靠运气来了一张牌反超获胜。"
+    - id: coin-flip
+      en: "coin flip"
+      zh: "五五开（Coin flip）"
+      def:
+        en: "An all-in where both hands have about the same chance, like queens against ace-king (57% to 43%)."
+        zh: "两边胜率差不多的全下，比如 QQ 对 AK（57% 比 43%）。"
+    - id: runner-runner
+      en: "runner-runner"
+      zh: "连中两张（Runner-runner）"
+      def:
+        en: "Getting exactly the turn and river cards you needed. [Drinan against Katz](/videos/drinan-katz-aces/) ended this way."
+        zh: "转牌和河牌连着都是你要的牌。[Drinan 对 Katz](/videos/drinan-katz-aces/) 就是这样结束的。"
+    - id: run-it-twice
+      en: "run it twice"
+      zh: "发两次"
+      def:
+        en: "After an all-in, dealing the rest of the board twice and giving half the pot to each result. The average stays the same and the swings get smaller."
+        zh: "全下之后，把剩下的公共牌发两遍，各决定半个底池。平均结果不变，波动变小。"
+    - id: tell
+      en: "tell"
+      zh: "马脚（Tell）"
+      def:
+        en: "Something in a player's behavior that gives away the strength of their hand."
+        zh: "玩家无意中暴露手牌强弱的小动作或习惯。"
+    - id: poker-face
+      en: "poker face"
+      zh: "扑克脸"
+      def:
+        en: "An expression that gives nothing away."
+        zh: "看不出任何情绪的表情。"
+    - id: angle-shooting
+      en: "angle shooting"
+      zh: "钻空子（Angle shooting）"
+      def:
+        en: "Using tricks that are within the rules but meant to mislead, such as pretending to fold."
+        zh: "不明着违规，但故意误导别人的小动作，比如假装要弃牌。"
+    - id: grinder
+      en: "grinder"
+      zh: "苦磨型牌手（Grinder）"
+      def:
+        en: "Someone who plays long hours for a small, steady profit."
+        zh: "长时间打牌、靠一点点积累赚钱的人。"
+    - id: railbird
+      en: "railbird / the rail"
+      zh: "围观者（Rail）"
+      def:
+        en: "People watching from the side. Players who have lost everything are \"on the rail\"."
+        zh: "在场边看牌的人。英文里说一个人 on the rail，也可以指已经输光出局。"
+    - id: bullets
+      en: "bullets, cowboys, ladies, hooks"
+      zh: "AA、KK、QQ、JJ 的外号"
+      def:
+        en: "Nicknames for pocket aces, kings, queens and jacks. In Chinese, jacks are often called hooks too, because of the shape of the letter."
+        zh: "英文里 AA 叫 bullets（子弹），KK 叫 cowboys（牛仔），QQ 叫 ladies（女士），JJ 叫 hooks（鱼钩）。中文牌友也常把 J 叫“钩子”。"
+    - id: big-slick
+      en: "big slick"
+      zh: "大滑头（AK）"
+      def:
+        en: "Ace-king. It looks beautiful, and before the flop it's still only ace high."
+        zh: "指 AK。看着漂亮，翻牌前其实也只是 A 高。"

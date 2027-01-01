@@ -26,6 +26,8 @@ export default function LanguageMenu() {
         aria-label="Change language"
         aria-haspopup="menu"
         color="inherit"
+        // The theme's wide button padding doesn't fit beside the menu on phones.
+        sx={{ px: { xs: 1, md: 2 } }}
         data-testid="language-menu-button"
       >
         {getTranslations(lang).lang}

@@ -1,0 +1,186 @@
+# Poker news, newest first. Each item is an anchor on /news/#<id>.
+#
+# To add one, copy an entry to the top, give it a new id, write both languages
+# and name at least one source. `npm run content` checks it.
+
+- id: kenney-90-million
+  date: 2026-12-30
+  title:
+    en: Bryn Kenney is the first player past $90 million
+    zh: Bryn Kenney 成为第一个累计奖金破 9000 万美元的牌手
+  body:
+    en: |
+      Bryn Kenney ended 2026 with $90.8 million in recorded live tournament winnings, the most of anyone. Stephen Chidwick is second with $82.7 million, then Jason Koon with $77 million and Alex Foxen with $72 million.
+
+      These lists count prizes, not profit. Entry fees aren't subtracted, and at this level a single entry often costs $100,000 or more.
+    zh: |
+      2026 年结束时，Bryn Kenney 有记录的现场锦标赛总奖金达到 9080 万美元，排名第一。第二是 Stephen Chidwick，8270 万；接着是 Jason Koon 的 7700 万和 Alex Foxen 的 7200 万。
+
+      这种榜单算的是奖金，不是利润。报名费没有扣掉，而在这个级别，一次买入经常就要 10 万美元以上。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/bryn-kenney-poker-all-time-leader-53078.htm" }
+
+- id: miao-wpt-world-championship
+  date: 2026-12-20
+  title:
+    en: Chenxiang Miao of China wins the WPT World Championship
+    zh: 中国牌手 Chenxiang Miao 拿下 WPT 世界冠军赛
+  body:
+    en: |
+      Chenxiang Miao won the WPT World Championship at Wynn Las Vegas and $2,018,000. The $10,400 tournament drew 1,710 entries and the prize pool was $17,758,000.
+
+      Miao and Jesse McVicker agreed a deal when they were the last two left, which gave McVicker $1,952,400 for second.
+    zh: |
+      Chenxiang Miao 在拉斯维加斯永利赢得 WPT 世界冠军赛，奖金 201.8 万美元。这项赛事买入 10400 美元，共 1710 人次参赛，总奖池 1775.8 万美元。
+
+      只剩两人时，Miao 和 Jesse McVicker 协商分了奖金，McVicker 以亚军拿到 195.24 万美元。
+  sources:
+    - { name: World Poker Tour, url: "https://www.worldpokertour.com/article/chenxiang-miao-wins-wpt-world-championship-at-wynn-las-vegas-totaling-2018000" }
+    - { name: Card Player, url: "https://www.cardplayer.com/poker-news/1805438-chenxiang-miao-wins-wpt-world-championship-for-2-million" }
+
+- id: foxen-wsop-paradise
+  date: 2026-12-17
+  title:
+    en: Alex Foxen wins $8 million at WSOP Paradise
+    zh: Alex Foxen 在 WSOP 天堂岛赛赢得 800 万美元
+  body:
+    en: |
+      Alex Foxen beat Ben Lamb heads-up in the $26,000 Super Main Event in the Bahamas. There were 2,033 entrants and a prize pool of $50,825,000.
+
+      It was his fifth bracelet, and it also made him WSOP Player of the Year.
+    zh: |
+      在巴哈马举行的 26000 美元超级主赛事里，Alex Foxen 单挑击败 Ben Lamb 夺冠。比赛共 2033 人参赛，总奖池 5082.5 万美元。
+
+      这是他的第五条金手链，他也因此成为 WSOP 年度最佳牌手。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/alex-foxen-wins-wsop-paradise-super-main-53054.htm" }
+
+- id: new-york-city-poker-room
+  date: 2026-12-17
+  title:
+    en: New York City gets its first legal poker room
+    zh: 纽约市第一家合法扑克室开业
+  body:
+    en: |
+      Resorts World in Queens opened a 40-table poker room, the first legal one in the city. The lowest game at opening was $2/$5, and tournaments are expected from February 2027.
+
+      New York had well-known underground clubs for decades. One of them, the Mayfair, is where [Erik Seidel](/videos/chan-seidel-1988/) learned the game.
+    zh: |
+      皇后区的名胜世界赌场（Resorts World）开了一间有 40 张牌桌的扑克室，这是纽约市第一家合法的。开业时最低级别是 2/5 美元，锦标赛预计从 2027 年 2 月开始。
+
+      几十年来，纽约一直有名声在外的地下牌会。[Erik Seidel](/videos/chan-seidel-1988/) 就是在其中一家 Mayfair Club 学会打牌的。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/first-new-york-city-poker-room-grand-opening-53045.htm" }
+
+- id: online-hole-card-hack
+  date: 2026-09-29
+  title:
+    en: Tampered software showed a cheater other players' cards
+    zh: 辅助软件被动手脚，作弊者能看到别人的底牌
+  body:
+    en: |
+      A security researcher described how two add-on programs for online poker, Jurojin Poker and IntuitiveTables, had been altered so that an attacker could see the hole cards of people who used them. Jurojin confirmed it had been attacked and put the dates at June 2025 to June 2026. About 30 players were first thought to have been affected.
+
+      If you play online, install as few poker tools as you can, and only from the maker's own site. A program that can read your screen can send it to someone else.
+    zh: |
+      一位安全研究者披露，两款线上扑克辅助软件 Jurojin Poker 和 IntuitiveTables 被人动了手脚，攻击者能看到使用者的底牌。Jurojin 承认遭到攻击，时间是 2025 年 6 月到 2026 年 6 月。最初估计受影响的牌手约 30 人。
+
+      在线上打牌的话，辅助软件装得越少越好，而且只从官方网站下载。能读取你屏幕的程序，也能把画面发给别人。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/top-stories-of-2026-3-superuser-controversy-rocks-online-pok-52948.htm" }
+
+- id: jumalon-main-event
+  date: 2026-08-05
+  title:
+    en: Lucas Jumalon, 22, wins the WSOP Main Event
+    zh: 22 岁的 Lucas Jumalon 赢得 WSOP 主赛事
+  body:
+    en: |
+      Lucas Jumalon from Spokane, Washington won $10 million and the 2026 Main Event. He beat Lauri Saaskilahti, who received $6 million.
+
+      The tournament had 9,208 entries, the fourth-largest Main Event so far. Only Joe Cada, who won in 2009 at 21, was younger.
+    zh: |
+      来自华盛顿州斯波坎的 Lucas Jumalon 拿下 2026 年主赛事冠军和 1000 万美元。亚军 Lauri Saaskilahti 得到 600 万美元。
+
+      本届共 9208 人次参赛，是历史第四大规模的主赛事。比他更年轻的冠军只有 Joe Cada，2009 年夺冠时 21 岁。
+  sources:
+    - { name: Card Player, url: "https://www.cardplayer.com/poker-news/1732666-wire-to-wire-wsop-main-event-win-for-22-year-old-lucas-jumalon" }
+    - { name: Casino.org, url: "https://casino.org/news/lucas-jumalon-wins-2026-world-series-of-poker-main-event" }
+
+- id: koon-hall-of-fame
+  date: 2026-08-03
+  title:
+    en: Jason Koon is the only 2026 Hall of Fame inductee
+    zh: 2026 年扑克名人堂只有 Jason Koon 一人入选
+  body:
+    en: |
+      The Poker Hall of Fame changed how it votes in 2026. The 33 living members now get four votes each, and anyone named by at least 22 of them is in. Several players could have made it. Only Jason Koon did, in his first year of eligibility at age 40.
+    zh: |
+      扑克名人堂 2026 年改了投票规则：33 位在世成员每人四票，拿到至少 22 票就能入选。本来可以同时进好几个人，结果只有 Jason Koon 达标。他今年 40 岁，第一年符合参选资格。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/top-stories-of-2026-4-poker-hall-of-fame-inducts-single-play-52883.htm" }
+
+- id: negreanu-eighth-bracelet
+  date: 2026-07-02
+  title:
+    en: Daniel Negreanu wins his eighth bracelet
+    zh: Daniel Negreanu 拿到第八条金手链
+  body:
+    en: |
+      Daniel Negreanu beat Artur Martirosian heads-up in the $100,000 pot-limit Omaha high roller at the summer WSOP. There were 83 entries and first prize was $2,257,718.
+
+      Nick Schulman also won his eighth that summer, in the $1,500 H.O.R.S.E. event. Shaun Deeb and Benny Glaser each got to nine.
+    zh: |
+      夏天的 WSOP 上，Daniel Negreanu 在 10 万美元底池限注奥马哈豪客赛单挑击败 Artur Martirosian。比赛共 83 人次参赛，冠军奖金 2257718 美元。
+
+      同一个夏天，Nick Schulman 在 1500 美元 H.O.R.S.E. 混合赛拿到了自己的第八条，Shaun Deeb 和 Benny Glaser 都到了九条。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/top-stories-of-2026-2-legends-show-they-ve-still-got-it-52947.htm" }
+    - { name: PokerNews event page, url: "https://www.pokernews.com/tours/wsop/2026-wsop/event-76-high-roller-plo/" }
+
+- id: triton-montenegro
+  date: 2026-05-23
+  title:
+    en: Danny Tang wins the Triton main event in Montenegro
+    zh: Danny Tang 赢得 Triton 黑山站主赛事
+  body:
+    en: |
+      Danny Tang of Hong Kong won the $100,000 main event in Budva and $3,522,000. At the same stop, Adrian Mateos won the first $200,000 Triton Invitational for $6,370,000 against 136 other players.
+
+      Across all of 2026 Triton paid out more than $473 million in 97 tournaments.
+    zh: |
+      香港牌手 Danny Tang 在布德瓦赢得 10 万美元主赛事，奖金 352.2 万美元。同一站，Adrian Mateos 在 137 人参加的首届 20 万美元 Triton 邀请赛夺冠，奖金 637 万美元。
+
+      2026 年全年，Triton 共举办 97 场比赛，发出超过 4.73 亿美元奖金。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/triton-poker-2026-in-review-more-than-473-million-awarded-53048.htm" }
+
+- id: lodge-raid
+  date: 2026-04-28
+  title:
+    en: Texas grand jury brings no charges over the Lodge raid
+    zh: 得州大陪审团决定不起诉 The Lodge 扑克俱乐部
+  body:
+    en: |
+      State alcohol agents raided the Lodge Card Club in Round Rock, Texas on March 10 and it closed. On April 28 a grand jury declined to indict anyone, and the club reopened about a month later.
+
+      Texas card rooms charge for seats and time and take nothing from the pot. Whether that is legal is still argued about in the state.
+    zh: |
+      3 月 10 日，得州酒精饮料委员会的执法人员突查了朗德罗克的 The Lodge 扑克俱乐部，俱乐部随即停业。4 月 28 日，大陪审团决定不起诉任何人，大约一个月后俱乐部重新开门。
+
+      得州的扑克室按座位和时间收费，不从底池抽水。这种做法到底合不合法，当地至今还有争议。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/top-stories-of-2026-1-lodge-poker-raid-52946.htm" }
+
+- id: wsop-back-on-espn
+  date: 2026-03-26
+  title:
+    en: The WSOP goes back to ESPN
+    zh: WSOP 重回 ESPN
+  body:
+    en: |
+      The World Series of Poker signed a multi-year deal with ESPN. The network last showed the Main Event in 2020, and its 2003 broadcasts are how many people first saw [Chris Moneymaker's bluff](/videos/moneymaker-farha-2003/).
+    zh: |
+      世界扑克系列赛和 ESPN 签了多年转播合同。ESPN 上一次转播主赛事是 2020 年。很多人第一次看到 [Chris Moneymaker 的诈唬](/videos/moneymaker-farha-2003/)，就是在它 2003 年的节目里。
+  sources:
+    - { name: PokerNews, url: "https://www.pokernews.com/news/2026/12/top-stories-of-2026-8-wsop-overhaul-welcomed-main-event-espn-52884.htm" }
