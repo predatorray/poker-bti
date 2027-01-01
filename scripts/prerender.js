@@ -4,6 +4,7 @@
 // that don't run JavaScript still get the content; the browser then hydrates it.
 // Also writes sitemap.xml and 404.html.
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const bundle = require('./bundle');
@@ -15,6 +16,26 @@ function replaceOnce(html, pattern, replacement) {
     throw new Error(`prerender: ${pattern} not found in build/index.html`);
   }
   return html.replace(pattern, () => replacement);
+}
+
+/**
+ * Maps source images to their hashed URLs by content. asset-manifest.json can't do
+ * it: its keys are bare filenames, and hero/, types/ and types/thumbs/ share them.
+ */
+function assetResolver(publicUrl) {
+  const digest = (file) =>
+    crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const mediaDir = path.join(BUILD_DIR, 'static/media');
+  const urls = new Map(
+    fs
+      .readdirSync(mediaDir)
+      .map((name) => [digest(path.join(mediaDir, name)), `${publicUrl}/static/media/${name}`]),
+  );
+  return (file) => {
+    const url = urls.get(digest(file));
+    if (!url) throw new Error(`prerender: ${file} is missing from build/static/media`);
+    return url;
+  };
 }
 
 async function main() {
@@ -30,11 +51,7 @@ async function main() {
 
   const { renderPages, renderSitemap } = await bundle('src/prerender.tsx', {
     publicUrl,
-    resolveAsset(file) {
-      const url = files[`static/media/${file}`];
-      if (!url) throw new Error(`prerender: ${file} is missing from asset-manifest.json`);
-      return url;
-    },
+    resolveAsset: assetResolver(publicUrl),
   });
 
   // GitHub Pages serves this for paths without a file, such as a reload on

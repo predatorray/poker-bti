@@ -127,7 +127,7 @@ test('head tags follow client-side navigation', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('all-types-button').click();
   await expect(page).toHaveTitle(/^16 Types of Poker Players/);
-  await page.getByTestId('type-card-MSVT').click();
+  await page.getByTestId('type-tile-MSVT').click();
   await expect(page).toHaveTitle(/^The Maniac \(MSVT\)/);
 
   const head = await readHead(page);

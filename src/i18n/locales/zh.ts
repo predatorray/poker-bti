@@ -8,6 +8,43 @@ const zh: Translations = {
     '十六种德州扑克人格，十二道快问快答，看看牌桌上的你到底是哪一型。',
   home_cta_start: '开始测试',
   home_footnote: '约 2 分钟 · 12 道题',
+  home_gallery_heading: '这张桌上都坐着谁？',
+  home_gallery_hint: '类型的前两个字母决定花色：你玩多少手牌，以及你是下注还是跟注。',
+
+  families: {
+    NS: {
+      name: '鲨鱼',
+      style: '紧凶',
+      summary: '出手少，下注狠。',
+      guide_heading: '紧凶玩家（TAG）',
+      guide:
+        '紧凶（TAG）玩家大约五手牌弃四手，剩下的多半会下注或加注。教练通常先教这种打法，因为它能让你避开边缘局面，又能赢下大家都没什么牌的底池。缺点是，留心观察的对手会学会在你下注时弃牌。',
+    },
+    MS: {
+      name: '炮仗',
+      style: '松凶',
+      summary: '什么牌都敢重注。',
+      guide_heading: '松凶玩家（LAG）',
+      guide:
+        '松凶（LAG）玩家入池很多，而且在大多数底池里主动进攻。对手三次里有两次翻牌什么都没中，所以松凶玩家能赢下很多本来不该赢的牌。打得好，这是最难对付的风格；打得不好，就是一个筹码快见底的疯子。',
+    },
+    MC: {
+      name: '跟注站',
+      style: '松弱',
+      summary: '什么牌都玩，问就是跟。',
+      guide_heading: '松弱玩家（跟注站）',
+      guide:
+        '松弱玩家看很多翻牌，也跟很多注。这就是跟注站：很难诈唬，很容易对他做价值。大多数家庭局里至少坐着两位，这也是家庭局好玩的原因。',
+    },
+    NC: {
+      name: '磐石',
+      style: '紧弱',
+      summary: '出手少，底池小。',
+      guide_heading: '紧弱玩家（Nit / 岩石）',
+      guide:
+        '紧弱玩家等来超强牌，然后只是过牌、跟注。牌桌上管他们叫 Nit 或者岩石。他们很少输大底池，也很少赢大底池，因为他们一加注，所有人就都弃了。',
+    },
+  },
 
   seo_home_title: '德州扑克人格测试：测测你是哪种牌手',
   seo_home_description:
@@ -27,13 +64,10 @@ const zh: Translations = {
   nav_types: '牌手类型',
   nav_breadcrumb_label: '面包屑导航',
 
-  home_heading: '德州扑克人格测试',
-  home_how_heading: '测试怎么算',
+  social_card_heading: '德州扑克人格测试',
+  home_how_heading: '德州扑克人格测试怎么算',
   home_how_body:
     '每道题都问你在牌桌上会怎么做：一般的牌是弃掉还是看翻牌，下注还是过牌，数 outs 还是盯着对方的脸。四个维度各三道题，你偏向哪一边就得到哪个字母，四个字母拼成一种类型。比如 NSGI 是石佛、主攻、GTO党、淡定，也就是“赛博杀手”。',
-  home_types_heading: '16 种德州扑克牌手类型',
-  home_types_body:
-    '前两个字母是你的打法风格：紧还是松，凶还是弱。后两个字母是你怎么做决定，以及被暴击之后会怎样。',
   home_types_cta: '查看全部 16 种类型',
   home_faq_heading: '常见问题',
   faq: [
@@ -72,23 +106,6 @@ const zh: Translations = {
     '扑克书按入池多少和下注凶不凶，把玩家分成四种风格。Poker BTI 又多问了两个问题：你靠数学还是靠读人做决定？被暴击之后你会怎样？这样就有了 16 种类型。在下面找找你自己，或者找找那个老赢你钱的人。',
   types_cta_heading: '不确定自己是哪一种？',
 
-  style_NS: '紧凶',
-  style_MS: '松凶',
-  style_NC: '紧弱',
-  style_MC: '松弱',
-  style_NS_heading: '紧凶玩家（TAG）',
-  style_MS_heading: '松凶玩家（LAG）',
-  style_NC_heading: '紧弱玩家（Nit / 岩石）',
-  style_MC_heading: '松弱玩家（跟注站）',
-  style_NS_description:
-    '紧凶（TAG）玩家大约五手牌弃四手，剩下的多半会下注或加注。教练通常先教这种打法，因为它能让你避开边缘局面，又能赢下大家都没什么牌的底池。缺点是，留心观察的对手会学会在你下注时弃牌。',
-  style_MS_description:
-    '松凶（LAG）玩家入池很多，而且在大多数底池里主动进攻。对手三次里有两次翻牌什么都没中，所以松凶玩家能赢下很多本来不该赢的牌。打得好，这是最难对付的风格；打得不好，就是一个筹码快见底的疯子。',
-  style_NC_description:
-    '紧弱玩家等来超强牌，然后只是过牌、跟注。牌桌上管他们叫 Nit 或者岩石。他们很少输大底池，也很少赢大底池，因为他们一加注，所有人就都弃了。',
-  style_MC_description:
-    '松弱玩家看很多翻牌，也跟很多注。这就是跟注站：很难诈唬，很容易对他做价值。大多数家庭局里至少坐着两位，这也是家庭局好玩的原因。',
-
   type_overline: '德州扑克牌手类型',
   type_style_heading: (style: string) => `打法风格：${style}`,
   type_strengths_heading: '优点',
@@ -96,8 +113,6 @@ const zh: Translations = {
   type_improve_heading: '怎么改进',
   type_versus_heading: (name: string) => `碰上「${name}」怎么打`,
   type_axes_heading: (code: string) => `${code} 四个字母的含义`,
-  type_related_heading: (style: string) => `其他${style}类型`,
-  type_cta_heading: '这是你吗？',
 
   wizard_progress: (current: number, total: number) =>
     `第 ${current} 题 / 共 ${total} 题`,
@@ -121,6 +136,7 @@ const zh: Translations = {
   result_share_text: (code: string, name: string) =>
     `我是 ${code} —— ${name}。你的扑克人格是？`,
   result_axes_heading: '你的四个维度',
+  result_family_heading: (family: string) => `同桌的其他${family}`,
 
   share_button: '分享',
   share_title: '分享 Poker BTI',
@@ -274,7 +290,7 @@ const zh: Translations = {
       leaks: [
         '对手漏洞大得能开卡车，你还在打平衡策略。',
         '在很软的线下局里弃得太多，少赢了不少钱。',
-        '常客一看到耳机和帽衫，就不给你动作了。',
+        '常客一看到耳机，就不给你动作了。',
       ],
       improve:
         '每场给每个对手记一条调整：谁河牌爱放弃，谁顶对死也不弃。Solver 的策略假设对手完美无缺，而你桌上很少坐着这样的人。',

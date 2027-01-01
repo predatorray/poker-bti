@@ -55,8 +55,12 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = HTML_LANG[lang];
+    // ~100 KB of @font-face rules, so English visitors never download them.
+    if (lang === 'zh') import('@fontsource/noto-sans-sc/900.css');
   }, [lang]);
 
+  // Type tiles sit far down the page, so a new page must not inherit their scroll
+  // position. Going back, or changing language, keeps it.
   useEffect(() => {
     if (navigationType !== NavigationType.Pop) window.scrollTo(0, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps

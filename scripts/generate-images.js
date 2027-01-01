@@ -1,67 +1,99 @@
 /* eslint-disable */
 // Regenerates the committed images that derive from other files:
-//   - WebP artwork and 420x560 thumbnails, from src/assets/types/*.jpg
 //   - social cards (public/og/<lang>/*.jpg), from the artwork and type names
 //   - PNG/ICO icons, from public/favicon.svg
 // Run it by hand after changing any of those: `npm run images`. Needs Playwright's
-// Chromium and, for the Chinese cards, a CJK font.
+// Chromium. The artwork itself is drawn by scripts/art.
 
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const { chromium } = require('@playwright/test');
 const bundle = require('./bundle');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const ART_DIR = path.join(ROOT, 'src/assets/types');
+const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/poker-bti');
 
-const HOME_ART = ['NSGI', 'MSVT', 'NCVI', 'MCVI'];
+const HERO = ['NCVI', 'NSGI', 'MSGT', 'MCVI', 'NSGT'];
 
+const fileUrl = (relative) => pathToFileURL(path.join(ROOT, relative)).href;
 const escape = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const artUrl = (code) =>
-  `data:image/jpeg;base64,${fs.readFileSync(path.join(ART_DIR, `${code}.jpg`), 'base64')}`;
+const FONTS = [
+  'dela-gothic-one/latin.css',
+  'm-plus-rounded-1c/latin-700.css',
+  'm-plus-rounded-1c/latin-800.css',
+  'noto-sans-sc/700.css',
+  'noto-sans-sc/900.css',
+];
 
-const CSS = `
+const page = (theme, css, inner) => `<!doctype html><meta charset="utf-8">
+${FONTS.map((f) => `<link rel="stylesheet" href="${fileUrl(`node_modules/@fontsource/${f}`)}">`).join('\n')}
+<style>
   * { box-sizing: border-box; margin: 0; }
   body {
-    width: 1200px; height: 630px; display: flex; overflow: hidden; color: #fff;
-    background: linear-gradient(150deg, #0a6b3d 0%, #06532f 60%, #043b22 100%);
-    font-family: Inter, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    width: 1200px; height: 630px; position: relative; overflow: hidden; color: ${theme.INK};
+    font: 700 30px/1.45 "M PLUS Rounded 1c", "Noto Sans SC", sans-serif; font-synthesis: none;
   }
-  .text { flex: 1; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; }
-  .brand { font-size: 28px; font-weight: 600; opacity: .8; }
-  .code { font: 700 104px/1 ui-monospace, Menlo, 'DejaVu Sans Mono', monospace; letter-spacing: .06em; margin-top: 28px; }
-  h1 { font-size: 60px; line-height: 1.15; font-weight: 700; margin-top: 20px; }
-  p { font-size: 32px; line-height: 1.45; opacity: .9; margin-top: 24px; }
-  .art { height: 630px; width: 420px; object-fit: cover; }
-  .strip { display: grid; grid-template-columns: 250px 250px; grid-template-rows: 315px 315px; }
-  .strip img { width: 250px; height: 315px; object-fit: cover; object-position: 50% 20%; }
-`;
+  h1 { font: 900 64px/1.15 ${theme.DISPLAY_FONT}; }
+  ${css}
+</style><body>${inner}</body>`;
 
-const page = (inner) => `<!doctype html><style>${CSS}</style><body>${inner}</body>`;
-
-function typeCard(t, code) {
+function typeCard({ theme, t, code, family }) {
   const { name, tagline } = t.types[code];
-  return page(`
-    <div class="text">
-      <div class="brand">${escape(`${t.app_title} · ${t.home_heading}`)}</div>
-      <div class="code">${code}</div>
-      <h1>${escape(name)}</h1>
-      <p>${escape(tagline)}</p>
-    </div>
-    <img class="art" src="${artUrl(code)}">`);
+  const chips = code
+    .split('')
+    .map((letter, i) => `<span style="background:${theme.AXIS_COLORS[i]}"><b>${letter}</b></span>`)
+    .join('');
+  return page(
+    theme,
+    `body { background: repeating-conic-gradient(from 3deg at 22% 46%, ${family.bg} 0 10deg, color-mix(in srgb, ${family.bg}, #fff 14%) 10deg 20deg); }
+     .card { position: absolute; left: 64px; top: 38px; width: 378px; padding: 11px; background: #fff; border-radius: 24px;
+             box-shadow: 0 12px 0 ${family.deep}; transform: rotate(-2.5deg); }
+     .card img { display: block; width: 100%; border-radius: 14px; }
+     .text { position: absolute; left: 500px; right: 52px; top: 50%; transform: translateY(-50%); padding: 44px 48px 48px;
+             background: #fff; border-radius: 28px; box-shadow: 0 12px 0 ${family.deep}; }
+     .brand { font-size: 24px; font-weight: 800; color: ${family.deep}; }
+     h1 { margin-top: 10px; }
+     .chips { display: flex; gap: 12px; margin-top: 24px; }
+     .chips span { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; border: 4px solid ${theme.INK}; }
+     .chips b { width: 52px; height: 52px; border-radius: 50%; background: #fff; display: grid; place-items: center; font: 900 26px/1 ${theme.DISPLAY_FONT}; }
+     p { margin-top: 24px; }`,
+    `<div class="card"><img src="${fileUrl(`src/assets/types/${code}.webp`)}"></div>
+     <div class="text">
+       <div class="brand">${escape(`${t.app_title} · ${t.social_card_heading}`)}</div>
+       <h1>${escape(name)}</h1>
+       <div class="chips">${chips}</div>
+       <p>${escape(tagline)}</p>
+     </div>`,
+  );
 }
 
-function homeCard(t) {
-  return page(`
-    <div class="text">
-      <div class="brand">${escape(t.app_title)}</div>
-      <h1>${escape(t.home_heading)}</h1>
-      <p>${escape(t.app_description)}</p>
-    </div>
-    <div class="strip">${HOME_ART.map((c) => `<img src="${artUrl(c)}">`).join('')}</div>`);
+function homeCard({ theme, t }) {
+  return page(
+    theme,
+    `body { background: repeating-conic-gradient(from 4deg at 50% 46%, ${theme.GOLD} 0 10deg, #ffe078 10deg 20deg); }
+     .players { position: absolute; inset: 24px 0 auto; display: flex; justify-content: center; align-items: flex-end; height: 370px; }
+     .players img { height: 350px; margin: 0 -6px; position: relative;
+                    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff); }
+     .players img:nth-child(3) { height: 380px; z-index: 1; }
+     .table { position: absolute; z-index: 2; left: 50%; top: 318px; width: 1500px; height: 1300px; transform: translateX(-50%);
+              border-radius: 50% / 24%; border: 5px solid ${theme.INK}; background: radial-gradient(ellipse at 50% 8%, #16a567, ${theme.FELT} 30%, ${theme.FELT_DEEP} 75%);
+              box-shadow: inset 0 0 0 18px #8a3f22, inset 0 0 0 23px ${theme.INK}; }
+     .text { position: absolute; z-index: 3; left: 0; right: 0; top: 376px; text-align: center; color: #fff; }
+     h1 { font-size: 104px; line-height: 1; text-shadow: 0 7px 0 ${theme.INK}; -webkit-text-stroke: 3px ${theme.INK}; paint-order: stroke fill; }
+     .sub { margin-top: 20px; font-size: 38px; font-weight: 800; color: ${theme.GOLD}; }
+     .note { margin-top: 2px; font-size: 26px; }`,
+    `<div class="players">${HERO.map((c) => `<img src="${fileUrl(`src/assets/hero/${c}.webp`)}">`).join('')}</div>
+     <div class="table"></div>
+     <div class="text">
+       <h1>${escape(t.app_title)}</h1>
+       <div class="sub">${escape(t.social_card_heading)}</div>
+       <div class="note">${escape(t.home_footnote)}</div>
+     </div>`,
+  );
 }
 
 /** An ICO file is a small directory followed by the PNG data. */
@@ -78,69 +110,38 @@ function pngToIco(png, size) {
   return Buffer.concat([header, png]);
 }
 
-/** Center-crops the artwork to 3:4 when `crop` is set, then encodes it as WebP. */
-async function encodeWebp(tab, code, { width, crop, quality }) {
-  const base64 = await tab.evaluate(
-    async ({ src, width, crop, quality }) => {
-      const img = new Image();
-      img.src = src;
-      await img.decode();
-      const sourceHeight = crop ? (img.width * 4) / 3 : img.height;
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = Math.round((width * sourceHeight) / img.width);
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(
-        img,
-        0, (img.height - sourceHeight) / 2, img.width, sourceHeight,
-        0, 0, canvas.width, canvas.height,
-      );
-      return canvas.toDataURL('image/webp', quality).split(',')[1];
-    },
-    { src: artUrl(code), width, crop, quality },
-  );
-  return Buffer.from(base64, 'base64');
-}
-
 async function main() {
-  const { SUPPORTED_LANGUAGES, getTranslations } = await bundle('src/i18n/translations.ts');
+  const [{ SUPPORTED_LANGUAGES, getTranslations }, { FAMILIES }, theme] = await Promise.all([
+    bundle('src/i18n/translations.ts'),
+    bundle('src/bti/families.ts'),
+    bundle('src/theme.ts'),
+  ]);
   const browser = await chromium.launch();
 
-  const codes = Object.keys(getTranslations('en').types);
-  const encoder = await browser.newPage();
-  fs.mkdirSync(path.join(ART_DIR, 'thumbs'), { recursive: true });
-  for (const code of codes) {
-    fs.writeFileSync(
-      path.join(ART_DIR, `${code}.webp`),
-      await encodeWebp(encoder, code, { width: 832, crop: false, quality: 0.8 }),
-    );
-    fs.writeFileSync(
-      path.join(ART_DIR, 'thumbs', `${code}-thumb.webp`),
-      await encodeWebp(encoder, code, { width: 420, crop: true, quality: 0.76 }),
-    );
-  }
-
+  // A page loaded from disk may use the fonts and artwork on disk; setContent may not.
   const cards = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const htmlFile = path.join(CACHE_DIR, 'card.html');
   for (const lang of SUPPORTED_LANGUAGES) {
     const t = getTranslations(lang);
     const dir = path.join(PUBLIC_DIR, 'og', lang);
     fs.mkdirSync(dir, { recursive: true });
-    const jobs = [['home', homeCard(t)]].concat(
-      codes.map((code) => [code, typeCard(t, code)]),
-    );
+    const jobs = [['home', homeCard({ theme, t })]];
+    for (const family of FAMILIES) {
+      for (const code of family.types) jobs.push([code, typeCard({ theme, t, code, family })]);
+    }
     for (const [name, html] of jobs) {
-      await cards.setContent(html, { waitUntil: 'load' });
+      fs.writeFileSync(htmlFile, html);
+      await cards.goto(pathToFileURL(htmlFile).href, { waitUntil: 'load' });
+      await cards.evaluate(() => document.fonts.ready);
       await cards.screenshot({ path: path.join(dir, `${name}.jpg`), type: 'jpeg', quality: 80 });
     }
   }
 
   const svg = fs.readFileSync(path.join(PUBLIC_DIR, 'favicon.svg'), 'utf8');
-  const renderIcon = async (size, { square = false } = {}) => {
+  const renderIcon = async (size, { background = 'transparent', padding = 0 } = {}) => {
     const icon = await browser.newPage({ viewport: { width: size, height: size } });
-    const source = square ? svg.replace(/ rx="\d+"/, '') : svg;
     await icon.setContent(
-      `<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${source}`,
+      `<style>body{margin:0;padding:${padding}px;background:${background}}svg{display:block}</style>${svg}`,
     );
     const png = await icon.screenshot({ omitBackground: true });
     await icon.close();
@@ -150,8 +151,8 @@ async function main() {
   write('favicon.ico', pngToIco(await renderIcon(48), 48));
   write('icon-192.png', await renderIcon(192));
   write('icon-512.png', await renderIcon(512));
-  // iOS rounds the corners itself and shows transparency as black.
-  write('apple-touch-icon.png', await renderIcon(180, { square: true }));
+  // iOS shows transparency as black and rounds the corners itself.
+  write('apple-touch-icon.png', await renderIcon(180, { background: theme.GOLD, padding: 16 }));
 
   await browser.close();
 }

@@ -6,7 +6,15 @@ the table.
 
 👉 **Try it online: <https://www.predatorray.me/poker-bti/>**
 
-![Result page screenshot](https://raw.githubusercontent.com/predatorray/poker-bti/assets/screenshot-result.png)
+![Home page: five players behind a poker table](docs/screenshot-home.png)
+
+| A question, dealt as two hole cards | A result |
+|---|---|
+| ![Question page](docs/screenshot-question.png) | ![Result page](docs/screenshot-result.png) |
+
+### The sixteen players
+
+![All sixteen character cards, one row per family](docs/characters.jpg)
 
 Built as a React + MUI single-page application, designed to be hosted on
 GitHub Pages.
@@ -32,6 +40,16 @@ GitHub Pages.
 
 Sixteen possible codes — e.g. `NSGI` (The Cyborg), `MCVT` (The Action Junkie).
 
+The first two letters give the four classic table styles, and each one gets a
+suit and a colour on the site:
+
+| Suit | Codes | Family | Style |
+|------|-------|--------|-------|
+| ♠ | `NS··` | Sharks | Tight-aggressive |
+| ♥ | `MS··` | Firecrackers | Loose-aggressive |
+| ♦ | `MC··` | Stations | Loose-passive |
+| ♣ | `NC··` | Rocks | Tight-passive |
+
 ## Local development
 
 ```bash
@@ -45,6 +63,14 @@ npm run e2e          # run end-to-end tests
 npm run images       # regenerate social cards and icons in public/
 ```
 
+## Artwork
+
+The characters are AI-generated, with a soft Kyoto Animation-like look, using
+[Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0). The
+table, chips and hole cards are vector graphics added afterwards, so every player
+holds exactly two different cards. [`scripts/art`](scripts/art/README.md) has the
+prompts and the steps to redraw them.
+
 ## Pages and search
 
 `npm run build` ends with `scripts/prerender.js`, which renders these routes to
@@ -54,7 +80,7 @@ HTML in both languages and writes `sitemap.xml` and `404.html`:
 |-------|------|
 | `/` | Home, FAQ |
 | `/test/` | The test |
-| `/types/` | All 16 types, grouped by playing style |
+| `/types/` | All 16 types, with a guide to each family's style |
 | `/result/<CODE>/` | One type's profile; also where the test ends |
 
 Chinese pages have the same paths under `/zh/`. Visitors with a Chinese browser,

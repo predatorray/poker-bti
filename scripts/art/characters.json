@@ -1,0 +1,23 @@
+{
+  "style": "kyoto animation, anime screencap, clean lineart, bright, soft shading, white background, simple background, masterpiece, high score, great score, absurdres",
+  "framing": "solo, original, cowboy shot, straight-on, looking at viewer",
+  "negative": {"quality": "lowres, bad anatomy, bad hands, extra digits, text, watermark, signature, worst quality, low quality, low score, bad score, close-up, foreshortening, from above, head out of frame, backlighting, dark, multiple views", "content": "abstract background, colorful background, aura, energy, magic, petals, splash, floating hair, floating clothes, wind, playing card, poker chip, food, cleavage, midriff, navel, no pants, nsfw, child"},
+  "characters": {
+    "NSGI": {"seed": 11, "who": "1girl, android, cyborg", "look": "short silver blue hair, bob cut, cyan eyes, expressionless, headphones, black hooded jacket, zipped jacket, cyan glowing lines on jacket, black pants, mechanical hands, joints"},
+    "NSGT": {"seed": 11, "who": "1boy, adult", "look": "short messy blonde hair, round glasses, wide orange eyes, crazy smile, sweatdrop, loose necktie, white dress shirt, grey vest, black pants, hand in own hair"},
+    "NSVI": {"seed": 11, "who": "1girl, adult", "look": "long black hair, high ponytail, yellow eyes, serious, dark green military coat, black scarf, crossed arms"},
+    "NSVT": {"seed": 14, "who": "1boy, adult", "look": "short purple hair, swept back hair, purple eyes, determined, v-shaped eyebrows, open mouth, clenched hand, hand up, navy blue jacket, closed jacket, long red scarf, black pants"},
+    "NCGI": {"seed": 14, "who": "1girl, mature female, office lady", "look": "brown hair, hair bun, glasses, green eyes, light smile, calm, closed mouth, beige cardigan, white turtleneck, long brown trousers, holding pen, hand up"},
+    "NCGT": {"seed": 11, "who": "1boy, adult", "look": "dark teal hair, messy hair, teal eyes, sad, tears, frown, bags under eyes, oversized teal hoodie, black pants, hand on own cheek"},
+    "NCVI": {"seed": 11, "who": "1boy, old man, monk", "look": "bald, long white beard, thick white eyebrows, closed eyes, gentle smile, orange robe, prayer beads, own hands together"},
+    "NCVT": {"seed": 11, "who": "1girl, adult", "look": "long messy lavender hair, purple eyes, crying, streaming tears, wavy mouth, hands on own head, oversized dark green sweater, black pants"},
+    "MSGI": {"seed": 11, "who": "1boy, adult", "look": "short navy blue hair, blue eyes, smirk, confident, black suit, open jacket, red collared shirt, black pants, wireless earphones, crossed arms"},
+    "MSGT": {"seed": 11, "who": "1girl, adult, demon girl", "look": "long crimson hair, red eyes, black demon horns, fang, grin, open mouth, black and red leather jacket, closed jacket, red scarf, black pants, hand on own hip"},
+    "MSVI": {"seed": 11, "who": "1boy, mature male, cowboy", "look": "short brown hair, stubble, narrowed brown eyes, serious, brown cowboy hat, red bandana around neck, brown duster coat, white shirt, belt, brown pants"},
+    "MSVT": {"seed": 12, "who": "1boy, mature male, muscular", "look": "spiky orange hair, laughing, open mouth, sharp teeth, sunglasses on head, yellow eyes, pink floral shirt, gold chain necklace, white pants, spread arms"},
+    "MCGI": {"seed": 11, "who": "1boy, mature male, professor", "look": "grey hair, neat hair, round glasses, mustache, smug, brown tweed jacket, green bowtie, brown vest, brown pants, index finger raised"},
+    "MCGT": {"seed": 11, "who": "1girl, adult", "look": "long hair, purple and blue gradient hair, purple eyes, star-shaped pupils, smug, pointing at own head, purple jacket, black pants, star hair ornament"},
+    "MCVI": {"seed": 11, "who": "1girl, adult", "look": "short orange hair, straw hat, closed eyes, happy, open mouth, blue hawaiian shirt, goldfish hair ornament, white shorts, v"},
+    "MCVT": {"seed": 11, "who": "1boy, adult", "look": "messy red brown hair, backwards baseball cap, amber eyes, happy, grin, yellow bomber jacket, black shirt, jeans, fist pump"}
+  }
+}

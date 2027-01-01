@@ -90,3 +90,15 @@ test('result page share button opens the same dialog', async ({ page }) => {
   await expect(page.getByTestId('share-dialog')).toBeVisible();
   await expect(page.getByTestId('share-qrcode')).toBeVisible();
 });
+
+test('a character card on the home page opens that type from the top', async ({ page }) => {
+  await page.getByTestId('type-tile-NCVT').click();
+  await expect(page.getByTestId('result-type-code')).toHaveText('NCVT');
+  await expect(page.getByTestId('result-type-image')).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+  // The result page links to the other three types of the same family.
+  await page.getByTestId('type-tile-NCVI').click();
+  await expect(page.getByTestId('result-type-code')).toHaveText('NCVI');
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});

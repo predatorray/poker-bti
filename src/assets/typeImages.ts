@@ -1,5 +1,6 @@
 import { TypeCode } from '../bti/types';
 
+// Drawn by scripts/art (see its README). Full cards are 832×1216, thumbs 416×608.
 import MCGI from './types/MCGI.webp';
 import MCGT from './types/MCGT.webp';
 import MCVI from './types/MCVI.webp';
@@ -16,26 +17,22 @@ import NSGI from './types/NSGI.webp';
 import NSGT from './types/NSGT.webp';
 import NSVI from './types/NSVI.webp';
 import NSVT from './types/NSVT.webp';
-
-import MCGI_THUMB from './types/thumbs/MCGI-thumb.webp';
-import MCGT_THUMB from './types/thumbs/MCGT-thumb.webp';
-import MCVI_THUMB from './types/thumbs/MCVI-thumb.webp';
-import MCVT_THUMB from './types/thumbs/MCVT-thumb.webp';
-import MSGI_THUMB from './types/thumbs/MSGI-thumb.webp';
-import MSGT_THUMB from './types/thumbs/MSGT-thumb.webp';
-import MSVI_THUMB from './types/thumbs/MSVI-thumb.webp';
-import MSVT_THUMB from './types/thumbs/MSVT-thumb.webp';
-import NCGI_THUMB from './types/thumbs/NCGI-thumb.webp';
-import NCGT_THUMB from './types/thumbs/NCGT-thumb.webp';
-import NCVI_THUMB from './types/thumbs/NCVI-thumb.webp';
-import NCVT_THUMB from './types/thumbs/NCVT-thumb.webp';
-import NSGI_THUMB from './types/thumbs/NSGI-thumb.webp';
-import NSGT_THUMB from './types/thumbs/NSGT-thumb.webp';
-import NSVI_THUMB from './types/thumbs/NSVI-thumb.webp';
-import NSVT_THUMB from './types/thumbs/NSVT-thumb.webp';
-
-export const TYPE_IMAGE_WIDTH = 832;
-export const TYPE_IMAGE_HEIGHT = 1248;
+import MCGI_thumb from './types/thumbs/MCGI.webp';
+import MCGT_thumb from './types/thumbs/MCGT.webp';
+import MCVI_thumb from './types/thumbs/MCVI.webp';
+import MCVT_thumb from './types/thumbs/MCVT.webp';
+import MSGI_thumb from './types/thumbs/MSGI.webp';
+import MSGT_thumb from './types/thumbs/MSGT.webp';
+import MSVI_thumb from './types/thumbs/MSVI.webp';
+import MSVT_thumb from './types/thumbs/MSVT.webp';
+import NCGI_thumb from './types/thumbs/NCGI.webp';
+import NCGT_thumb from './types/thumbs/NCGT.webp';
+import NCVI_thumb from './types/thumbs/NCVI.webp';
+import NCVT_thumb from './types/thumbs/NCVT.webp';
+import NSGI_thumb from './types/thumbs/NSGI.webp';
+import NSGT_thumb from './types/thumbs/NSGT.webp';
+import NSVI_thumb from './types/thumbs/NSVI.webp';
+import NSVT_thumb from './types/thumbs/NSVT.webp';
 
 export const TYPE_IMAGES: Partial<Record<TypeCode, string>> = {
   MCGI,
@@ -56,25 +53,21 @@ export const TYPE_IMAGES: Partial<Record<TypeCode, string>> = {
   NSVT,
 };
 
-/** 420x560 crops for grids; the full-size artwork is several times heavier. */
-export const TYPE_THUMBNAIL_WIDTH = 420;
-export const TYPE_THUMBNAIL_HEIGHT = 560;
-
-export const TYPE_THUMBNAILS: Record<TypeCode, string> = {
-  MCGI: MCGI_THUMB,
-  MCGT: MCGT_THUMB,
-  MCVI: MCVI_THUMB,
-  MCVT: MCVT_THUMB,
-  MSGI: MSGI_THUMB,
-  MSGT: MSGT_THUMB,
-  MSVI: MSVI_THUMB,
-  MSVT: MSVT_THUMB,
-  NCGI: NCGI_THUMB,
-  NCGT: NCGT_THUMB,
-  NCVI: NCVI_THUMB,
-  NCVT: NCVT_THUMB,
-  NSGI: NSGI_THUMB,
-  NSGT: NSGT_THUMB,
-  NSVI: NSVI_THUMB,
-  NSVT: NSVT_THUMB,
+export const TYPE_THUMBS: Partial<Record<TypeCode, string>> = {
+  MCGI: MCGI_thumb,
+  MCGT: MCGT_thumb,
+  MCVI: MCVI_thumb,
+  MCVT: MCVT_thumb,
+  MSGI: MSGI_thumb,
+  MSGT: MSGT_thumb,
+  MSVI: MSVI_thumb,
+  MSVT: MSVT_thumb,
+  NCGI: NCGI_thumb,
+  NCGT: NCGT_thumb,
+  NCVI: NCVI_thumb,
+  NCVT: NCVT_thumb,
+  NSGI: NSGI_thumb,
+  NSGT: NSGT_thumb,
+  NSVI: NSVI_thumb,
+  NSVT: NSVT_thumb,
 };

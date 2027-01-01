@@ -2,7 +2,7 @@ import en from './locales/en';
 import zh from './locales/zh';
 import { ALL_TYPE_CODES } from '../bti/types';
 import { QUESTIONS } from '../bti/questions';
-import { PLAY_STYLES, playStyleOf } from '../bti/playStyles';
+import { familyOf } from '../bti/families';
 
 const LOCALES = { en, zh };
 
@@ -19,12 +19,6 @@ describe('translations', () => {
     }
   });
 
-  test('every type belongs to one of the four play styles', () => {
-    for (const code of ALL_TYPE_CODES) {
-      expect(PLAY_STYLES).toContain(playStyleOf(code));
-    }
-  });
-
   // Longer ones get cut off in search results.
   test('English titles and descriptions fit a search snippet', () => {
     const titles: string[] = [en.seo_home_title, en.seo_test_title, en.seo_types_title];
@@ -35,7 +29,7 @@ describe('translations', () => {
     ];
     for (const code of ALL_TYPE_CODES) {
       const { name } = en.types[code];
-      const style = en[`style_${playStyleOf(code)}` as const];
+      const { style } = en.families[familyOf(code).key];
       titles.push(en.seo_type_title(name, code, style));
       descriptions.push(en.seo_type_description(name, code, style));
     }

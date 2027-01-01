@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 /**
  * @param {string} entry path relative to the repo root
  * @param {{ publicUrl?: string, resolveAsset?: (file: string) => string }} options
- *   resolveAsset maps an image filename to the URL it is served from.
+ *   resolveAsset maps an image's absolute path to the URL it is served from.
  */
 module.exports = function bundle(entry, { publicUrl = '', resolveAsset = (f) => f } = {}) {
   const outfile = path.join(
@@ -28,6 +28,8 @@ module.exports = function bundle(entry, { publicUrl = '', resolveAsset = (f) => 
       format: 'cjs',
       jsx: 'automatic',
       logLevel: 'warning',
+      // Stylesheets that App imports in an effect, which never runs here.
+      external: ['@fontsource/*'],
       define: {
         'process.env.NODE_ENV': '"production"',
         'process.env.PUBLIC_URL': JSON.stringify(publicUrl),
@@ -36,19 +38,10 @@ module.exports = function bundle(entry, { publicUrl = '', resolveAsset = (f) => 
         {
           name: 'assets',
           setup(build) {
-            // asset-manifest.json is keyed by filename alone.
-            const seen = new Map();
-            build.onLoad({ filter: /\.(jpe?g|png|webp)$/ }, ({ path: file }) => {
-              const name = path.basename(file);
-              if (seen.has(name) && seen.get(name) !== file) {
-                throw new Error(`${file} and ${seen.get(name)} need distinct filenames`);
-              }
-              seen.set(name, file);
-              return {
-                contents: `export default ${JSON.stringify(resolveAsset(name))}`,
-                loader: 'js',
-              };
-            });
+            build.onLoad({ filter: /\.(jpe?g|png|webp)$/ }, (args) => ({
+              contents: `export default ${JSON.stringify(resolveAsset(args.path))}`,
+              loader: 'js',
+            }));
           },
         },
       ],

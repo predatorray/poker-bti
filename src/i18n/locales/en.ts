@@ -6,6 +6,44 @@ const en = {
     "Sixteen Texas Hold'em personalities. Twelve quick questions. Discover the poker player you really are.",
   home_cta_start: 'Take the Test',
   home_footnote: 'About 2 minutes · 12 questions',
+  home_gallery_heading: 'Who sits at this table?',
+  home_gallery_hint:
+    'The first two letters of a type pick its suit: how many hands you play, and whether you bet or call.',
+
+  families: {
+    NS: {
+      name: 'Sharks',
+      style: 'Tight-aggressive',
+      summary: 'Few hands, big bets.',
+      guide_heading: 'Tight-aggressive players (TAG)',
+      guide:
+        "A tight-aggressive (TAG) player folds roughly four out of five starting hands and bets or raises with most of the rest. Coaches teach this style first because it keeps you out of marginal spots and still wins the pots where nobody has much. The weakness is that observant opponents learn to fold when a TAG bets.",
+    },
+    MS: {
+      name: 'Firecrackers',
+      style: 'Loose-aggressive',
+      summary: 'Any hand, big bets.',
+      guide_heading: 'Loose-aggressive players (LAG)',
+      guide:
+        "A loose-aggressive (LAG) player enters a lot of pots and attacks in most of them. LAGs win hands they have no business winning because their opponents miss the flop two times out of three. Played well, it's the hardest style to sit across from. Played badly, it's a maniac with a short stack.",
+    },
+    MC: {
+      name: 'Stations',
+      style: 'Loose-passive',
+      summary: 'Any hand, and the answer is call.',
+      guide_heading: 'Loose-passive players (calling stations)',
+      guide:
+        "A loose-passive player sees a lot of flops and calls a lot of bets. This is the calling station: hard to bluff, easy to bet for value. Most home games have at least two of them, which is why home games are fun.",
+    },
+    NC: {
+      name: 'Rocks',
+      style: 'Tight-passive',
+      summary: 'Few hands, small pots.',
+      guide_heading: 'Tight-passive players (nits and rocks)',
+      guide:
+        'A tight-passive player waits for premium cards, then checks and calls with them. At the table they are called nits or rocks. They rarely lose a big pot and rarely win one, because everyone folds the moment they put in a raise.',
+    },
+  },
 
   seo_home_title: 'Poker Personality Test: What Type of Player Are You?',
   seo_home_description:
@@ -17,7 +55,7 @@ const en = {
   seo_types_description:
     'A guide to 16 poker player types across the four classic styles: tight-aggressive, loose-aggressive, tight-passive and loose-passive.',
   seo_type_title: (name: string, code: string, style: string) =>
-    `${name} (${code}): ${style} Poker Player Type`,
+    `${name} (${code}): ${style} poker player type`,
   seo_type_description: (name: string, code: string, style: string) =>
     `${name} (${code}) is a ${style.toLowerCase()} poker player. See the strengths, the leaks, how to improve, and how to play against one.`,
 
@@ -25,13 +63,10 @@ const en = {
   nav_types: 'Player types',
   nav_breadcrumb_label: 'Breadcrumb',
 
-  home_heading: 'The poker personality test',
-  home_how_heading: 'How the test works',
+  social_card_heading: 'The poker personality test',
+  home_how_heading: 'How the poker personality test works',
   home_how_body:
     "Each question asks what you'd do at the table: fold a mediocre hand or see a flop, bet or check, count outs or study a face. There are three questions for each of four dimensions, and the side you land on gives you a letter. Four letters make a type. NSGI, for example, is a Nit, a Shover, a GTO Gremlin and Ice, better known as The Cyborg.",
-  home_types_heading: 'The 16 poker player types',
-  home_types_body:
-    'The first two letters are your playing style: tight or loose, aggressive or passive. The last two are how you make decisions and how you take a bad beat.',
   home_types_cta: 'Compare all 16 types',
   home_faq_heading: 'Common questions',
   faq: [
@@ -72,23 +107,6 @@ const en = {
     'Poker books sort players into four styles by how many hands they play and how hard they bet them. Poker BTI asks two more questions: do you decide with math or with reads, and what happens to you after a bad beat? That makes 16 types. Find yours below, or find the person who keeps taking your money.',
   types_cta_heading: 'Not sure which one you are?',
 
-  style_NS: 'Tight-Aggressive',
-  style_MS: 'Loose-Aggressive',
-  style_NC: 'Tight-Passive',
-  style_MC: 'Loose-Passive',
-  style_NS_heading: 'Tight-aggressive players (TAG)',
-  style_MS_heading: 'Loose-aggressive players (LAG)',
-  style_NC_heading: 'Tight-passive players (nits and rocks)',
-  style_MC_heading: 'Loose-passive players (calling stations)',
-  style_NS_description:
-    "A tight-aggressive (TAG) player folds roughly four out of five starting hands and bets or raises with most of the rest. Coaches teach this style first because it keeps you out of marginal spots and still wins the pots where nobody has much. The weakness is that observant opponents learn to fold when a TAG bets.",
-  style_MS_description:
-    "A loose-aggressive (LAG) player enters a lot of pots and attacks in most of them. LAGs win hands they have no business winning because their opponents miss the flop two times out of three. Played well, it's the hardest style to sit across from. Played badly, it's a maniac with a short stack.",
-  style_NC_description:
-    'A tight-passive player waits for premium cards, then checks and calls with them. At the table they are called nits or rocks. They rarely lose a big pot and rarely win one, because everyone folds the moment they put in a raise.',
-  style_MC_description:
-    "A loose-passive player sees a lot of flops and calls a lot of bets. This is the calling station: hard to bluff, easy to bet for value. Most home games have at least two of them, which is why home games are fun.",
-
   type_overline: 'Poker player type',
   type_style_heading: (style: string) => `Playing style: ${style.toLowerCase()}`,
   type_strengths_heading: 'Strengths',
@@ -96,8 +114,6 @@ const en = {
   type_improve_heading: 'How to improve',
   type_versus_heading: (name: string) => `How to play against ${name}`,
   type_axes_heading: (code: string) => `What ${code} stands for`,
-  type_related_heading: (style: string) => `Other ${style.toLowerCase()} types`,
-  type_cta_heading: 'Is this you?',
 
   wizard_progress: (current: number, total: number) =>
     `Question ${current} of ${total}`,
@@ -137,6 +153,7 @@ const en = {
   footer_author: 'AUTHOR',
   footer_source: 'SOURCE',
   result_axes_heading: 'Your dimensions',
+  result_family_heading: (family: string) => `More ${family} at the table`,
 
   axis_NM: 'Nit — Maniac',
   axis_SC: 'Shover — Caller',

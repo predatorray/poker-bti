@@ -1,12 +1,15 @@
 import React from 'react';
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import useLangContext, { useLocalizedPath, useT } from '../i18n/useLangContext';
-import { PLAY_STYLES, typesInStyle } from '../bti/playStyles';
+import { FAMILIES } from '../bti/families';
 import Footer from '../components/Footer';
-import TypeGrid from '../components/TypeGrid';
+import TypeTile from '../components/TypeTile';
+import PokerChip from '../components/poker/PokerChip';
+import Suit from '../components/poker/Suit';
 import Seo from '../seo/Seo';
 import { typesStructuredData } from '../seo/structuredData';
+import { GOLD } from '../theme';
 
 export default function TypesPage() {
   const t = useT();
@@ -20,41 +23,54 @@ export default function TypesPage() {
         description={t.seo_types_description}
         jsonLd={typesStructuredData(t, lang)}
       />
-      <Typography
-        component="h1"
-        variant="h3"
-        sx={{ fontSize: { xs: '1.9rem', sm: '2.5rem' } }}
-      >
-        {t.types_heading}
-      </Typography>
-      <Typography
-        variant="body1"
-        sx={{ mt: 2, color: 'text.secondary', lineHeight: 1.7, maxWidth: 680 }}
-      >
-        {t.types_intro}
-      </Typography>
-
-      {PLAY_STYLES.map((style) => (
-        <Box component="section" key={style} sx={{ mt: { xs: 5, sm: 7 } }}>
-          <Typography
-            component="h2"
-            variant="h4"
-            sx={{ fontSize: { xs: '1.4rem', sm: '1.75rem' } }}
-          >
-            {t[`style_${style}_heading`]}
+      <Box sx={{ bgcolor: '#fff', py: { xs: 5, md: 8 } }}>
+        <Container maxWidth="lg">
+          <Typography variant="h2" component="h1" sx={{ fontSize: 'clamp(2rem, 5vw, 3.4rem)', lineHeight: 1.12 }}>
+            {t.types_heading}
           </Typography>
-          <Typography
-            variant="body1"
-            sx={{ mt: 1, mb: 3, lineHeight: 1.7, maxWidth: 680 }}
-          >
-            {t[`style_${style}_description`]}
+          <Typography sx={{ mt: 2.5, maxWidth: '68ch', lineHeight: 1.75, fontSize: '1.05rem' }}>
+            {t.types_intro}
           </Typography>
-          <TypeGrid codes={typesInStyle(style)} showTaglines />
-        </Box>
-      ))}
+        </Container>
+      </Box>
 
-      <Stack spacing={2} alignItems="center" sx={{ mt: { xs: 6, sm: 8 } }}>
-        <Typography component="h2" variant="h5" textAlign="center">
+      {FAMILIES.map((family) => {
+        const copy = t.families[family.key];
+        return (
+          <Box component="section" key={family.key} sx={{ bgcolor: family.bg, py: { xs: 5, md: 7 } }}>
+            <Container maxWidth="lg">
+              <Box sx={{ color: family.on }}>
+                <Stack direction="row" spacing={2} alignItems="center">
+                  <PokerChip color={family.deep} size={{ xs: 56, md: 72 }}>
+                    <Suit suit={family.suit} size={24} />
+                  </PokerChip>
+                  <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.5rem', md: '2.2rem' }, lineHeight: 1.25 }}>
+                    {copy.guide_heading}
+                  </Typography>
+                </Stack>
+                <Typography sx={{ mt: 2, maxWidth: '68ch', lineHeight: 1.75, fontWeight: 700 }}>
+                  {copy.guide}
+                </Typography>
+              </Box>
+              <Box
+                sx={{
+                  mt: { xs: 3, md: 4 },
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)' },
+                  gap: { xs: 1.5, md: 2.5 },
+                }}
+              >
+                {family.types.map((code) => (
+                  <TypeTile key={code} code={code} showTagline />
+                ))}
+              </Box>
+            </Container>
+          </Box>
+        );
+      })}
+
+      <Box sx={{ bgcolor: GOLD, py: { xs: 6, md: 8 }, px: 2, textAlign: 'center' }}>
+        <Typography variant="h3" component="h2" sx={{ fontSize: { xs: '1.6rem', md: '2.2rem' } }}>
           {t.types_cta_heading}
         </Typography>
         <Button
@@ -62,10 +78,11 @@ export default function TypesPage() {
           to={localized('/test/')}
           variant="contained"
           size="large"
+          sx={{ mt: 3, px: 6, py: 1.75, fontSize: '1.25rem' }}
         >
           {t.home_cta_start}
         </Button>
-      </Stack>
+      </Box>
       <Footer />
     </Box>
   );
