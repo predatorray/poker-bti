@@ -1,4 +1,7 @@
 # https://www.robotstxt.org/robotstxt.html
+# Crawlers only read robots.txt from the root of a host. While the site is served
+# from /poker-bti/, the file that counts is https://www.predatorray.me/robots.txt,
+# in the predatorray.github.io repository.
 User-agent: *
 Disallow:
 
