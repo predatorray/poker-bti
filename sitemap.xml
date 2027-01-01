@@ -5,228 +5,399 @@
     <loc>https://www.predatorray.me/poker-bti/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/test/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/test/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/test/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/test/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/test/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/types/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/types/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/types/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/types/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/types/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NSGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NSGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NSVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NSVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSVT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NCGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NCGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NCVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/NCVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCVT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MSGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MSGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MSVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MSVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSVT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MCGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MCGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MCVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/result/MCVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCVT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/test/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/test/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/test/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/test/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/test/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/types/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/types/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/types/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/types/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/types/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NSGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NSGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NSVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NSVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSVT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NCGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NCGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NCVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/NCVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCVT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MSGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MSGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MSVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MSVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSVT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MCGI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCGI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCGI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCGI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MCGT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCGT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCGT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCGT/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MCVI/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCVI/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCVI/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCVI/"/>
   </url>
   <url>
     <loc>https://www.predatorray.me/poker-bti/zh/result/MCVT/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCVT/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCVT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCVT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/test/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/test/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/test/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/types/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/types/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/types/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/types/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/types/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NSGI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSGI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSGI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NSGT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSGT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSGT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NSVI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSVI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSVI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NSVT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NSVT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NSVT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NCGI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCGI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCGI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NCGT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCGT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCGT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NCVI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCVI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCVI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/NCVT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/NCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/NCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/NCVT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/NCVT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MSGI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSGI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSGI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MSGT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSGT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSGT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MSVI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSVI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSVI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MSVT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MSVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MSVT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MSVT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MCGI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCGI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCGI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCGI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MCGT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCGT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCGT/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCGT/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MCVI/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCVI/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCVI/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCVI/"/>
+  </url>
+  <url>
+    <loc>https://www.predatorray.me/poker-bti/zh-hant/result/MCVT/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.predatorray.me/poker-bti/result/MCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.predatorray.me/poker-bti/zh/result/MCVT/"/>
+    <xhtml:link rel="alternate" hreflang="zh-hant" href="https://www.predatorray.me/poker-bti/zh-hant/result/MCVT/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.predatorray.me/poker-bti/result/MCVT/"/>
   </url>
 </urlset>
