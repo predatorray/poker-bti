@@ -261,6 +261,18 @@ const en = {
   share_default_text:
     "Poker BTI — discover your Texas Hold'em personality in 12 questions.",
   share_on: (network: string) => `Share on ${network}`,
+  share_networks: {
+    wechat: 'WeChat',
+    weibo: 'Weibo',
+    qq: 'QQ',
+    qzone: 'Qzone',
+    douban: 'Douban',
+  },
+  share_wechat_copied: 'Message and link copied. Paste them into a WeChat chat.',
+  share_wechat_scan:
+    'To post to Moments, scan the QR code below with WeChat, then tap ··· at the top right.',
+  share_wechat_in_app:
+    'Tap ··· at the top right to send this page to a chat or share it on Moments.',
 
   footer_author: 'AUTHOR',
   footer_source: 'SOURCE',

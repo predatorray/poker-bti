@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { marked, lexer } = require('marked');
+const toTraditional = require('./traditional');
 const yaml = require('js-yaml');
 
 // CommonMark won't close `**粗体。**后面` because the closing ** sits between
@@ -37,7 +38,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content');
 const OUT_DIR = path.join(ROOT, 'src/content/generated');
 
-const LANGS = ['en', 'zh'];
+const LANGS = ['en', 'zh', 'zh-hant'];
 const WIDGETS = ['hand-rankings', 'starting-hand-chart', 'table-map'];
 const MAX_TITLE_WIDTH = 65;
 const MAX_DESCRIPTION_WIDTH = 160;
@@ -52,6 +53,10 @@ const width = (s) => [...s].reduce((n, ch) => n + (ch.codePointAt(0) > 0x2e7f ? 
 
 // CORE_SCHEMA leaves dates as strings.
 const parseYaml = (text) => yaml.load(text, { schema: yaml.CORE_SCHEMA });
+const readIfExists = (file) => {
+  const full = path.join(CONTENT_DIR, file);
+  return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
+};
 const readYaml = (file) => parseYaml(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8'));
 
 function requireText(where, value) {
@@ -63,7 +68,11 @@ function requireText(where, value) {
 }
 
 /** Picks one language out of { en, zh }. */
-const pick = (where, value, lang) => requireText(`${where}.${lang}`, value && value[lang]);
+/** Traditional Chinese comes from the Simplified text unless it's written out as `zh-hant`. */
+const pick = (where, value, lang) => {
+  if (lang === 'zh-hant' && value && value.zh && !value[lang]) return toTraditional(value.zh);
+  return requireText(`${where}.${lang}`, value && value[lang]);
+};
 
 function requireDate(where, value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) problem(where, `"${value}" is not a YYYY-MM-DD date`);
@@ -115,7 +124,7 @@ function inline(tokens, ctx) {
           break;
         }
         // Chinese has no spaces between words, so a wrapped line joins directly.
-        const text = token.text.replace(/\s*\n\s*/g, ctx.lang === 'zh' ? '' : ' ');
+        const text = token.text.replace(/\s*\n\s*/g, ctx.lang === 'en' ? ' ' : '');
         if (text.includes('**')) problem(ctx.where, `unclosed ** near "${text.slice(0, 40)}"`);
         if (typeof out[out.length - 1] === 'string') out[out.length - 1] += text;
         else out.push(text);
@@ -196,8 +205,8 @@ function markdown(text, where, lang) {
 }
 
 function readingMinutes(text, lang) {
-  const count = lang === 'zh' ? (text.match(/[\u4e00-\u9fff]/g) || []).length : text.split(/\s+/).length;
-  return Math.max(1, Math.round(count / (lang === 'zh' ? 400 : 220)));
+  const count = lang === 'en' ? text.split(/\s+/).length : (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  return Math.max(1, Math.round(count / (lang === 'en' ? 220 : 400)));
 }
 
 // ---------------------------------------------------------------- collections
@@ -219,12 +228,13 @@ function buildGuides() {
     index[lang].guides = order.flatMap(({ category, guides }) =>
       guides.flatMap((slug) => {
         const where = `learn/${slug}.${lang}.md`;
-        const file = path.join(CONTENT_DIR, where);
-        if (!fs.existsSync(file)) {
+        let text = readIfExists(where);
+        if (!text && lang === 'zh-hant') text = toTraditional(readIfExists(`learn/${slug}.zh.md`));
+        if (!text) {
           problem(where, 'missing');
           return [];
         }
-        const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(fs.readFileSync(file, 'utf8'));
+        const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
         if (!match) {
           problem(where, 'needs a --- header with title, seoTitle, description and updated');
           return [];

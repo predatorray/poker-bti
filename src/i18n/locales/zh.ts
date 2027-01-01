@@ -1,7 +1,7 @@
 import { Translations } from '../translations.type';
 
 const zh: Translations = {
-  lang: '中文',
+  lang: '简体中文',
   app_title: 'Poker BTI',
   app_subtitle: '德州扑克人格类型测试',
   app_description:
@@ -246,6 +246,16 @@ const zh: Translations = {
   share_native: '分享…',
   share_default_text: 'Poker BTI —— 12 道题，测出你的德州扑克人格。',
   share_on: (network: string) => `分享到 ${network}`,
+  share_networks: {
+    wechat: '微信',
+    weibo: '微博',
+    qq: 'QQ',
+    qzone: 'QQ 空间',
+    douban: '豆瓣',
+  },
+  share_wechat_copied: '文案和链接已复制，打开微信粘贴给好友即可。',
+  share_wechat_scan: '想发朋友圈？用微信扫描下方二维码，再点右上角「···」分享。',
+  share_wechat_in_app: '点击右上角「···」，即可发送给朋友或分享到朋友圈。',
 
   footer_author: '作者',
   footer_source: '源码',

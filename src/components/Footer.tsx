@@ -44,7 +44,7 @@ export default function Footer() {
         ))}
       </Stack>
       <Stack direction="row" useFlexGap sx={{ ...rowSx, mt: 2 }}>
-        {/* Plain links, so crawlers can reach the other language: the header menu
+        {/* Plain links, so crawlers can reach the other languages: the header menu
             only renders its items once opened. */}
         {SUPPORTED_LANGUAGES.filter((l) => l !== lang).map((l) => (
           <Link

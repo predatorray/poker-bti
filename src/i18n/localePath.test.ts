@@ -7,6 +7,8 @@ describe('splitLocalePath', () => {
     ['/zh', 'zh', '/'],
     ['/zh/', 'zh', '/'],
     ['/zh/result/NSGI/', 'zh', '/result/NSGI/'],
+    ['/zh-hant', 'zh-hant', '/'],
+    ['/zh-hant/result/NSGI/', 'zh-hant', '/result/NSGI/'],
     ['/zhou/', 'en', '/zhou/'],
   ])('%s -> %s %s', (pathname, lang, path) => {
     expect(splitLocalePath(pathname)).toEqual({ lang, path });
@@ -17,6 +19,7 @@ describe('localizePath', () => {
   test.each([
     ['/', 'en', '/'],
     ['/', 'zh', '/zh/'],
+    ['/', 'zh-hant', '/zh-hant/'],
     ['/test', 'en', '/test/'],
     ['/result/NSGI/', 'zh', '/zh/result/NSGI/'],
     ['/glossary/#outs', 'zh', '/zh/glossary/#outs'],

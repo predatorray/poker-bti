@@ -56,10 +56,14 @@ test('wizard previous button preserves answers and navigates back', async ({ pag
   await expect(page.getByTestId('wizard-next-button')).toBeEnabled();
 });
 
-test('language switcher updates UI to Chinese', async ({ page }) => {
+test('language switcher updates UI to Simplified and Traditional Chinese', async ({ page }) => {
   await page.getByTestId('language-menu-button').click();
   await page.getByTestId('language-option-zh').click();
   await expect(page.getByTestId('start-test-button')).toContainText('开始测试');
+
+  await page.getByTestId('language-menu-button').click();
+  await page.getByTestId('language-option-zh-hant').click();
+  await expect(page.getByTestId('start-test-button')).toContainText('開始測驗');
 });
 
 test('retake from the result returns to the wizard', async ({ page }) => {
@@ -88,6 +92,18 @@ test('result page share button opens the same dialog', async ({ page }) => {
   await page.goto('/result/MCVT?lang=en');
   await page.getByTestId('result-share-button').click();
   await expect(page.getByTestId('share-dialog')).toBeVisible();
+  await expect(page.getByTestId('share-qrcode')).toBeVisible();
+});
+
+test('the Chinese share dialog leads with WeChat and Weibo', async ({ page }) => {
+  await page.goto('/zh/result/NSGI/');
+  await page.getByTestId('result-share-button').click();
+  const targets = page.getByTestId('share-targets').locator('[data-testid^="share-target-"]');
+  await expect(targets.nth(0)).toHaveAttribute('data-testid', 'share-target-wechat');
+  await expect(targets.nth(1)).toHaveAttribute('href', /^https:\/\/service\.weibo\.com\/.*NSGI/);
+
+  await page.getByTestId('share-target-wechat').click();
+  await expect(page.getByTestId('share-wechat-hint')).toBeVisible();
   await expect(page.getByTestId('share-qrcode')).toBeVisible();
 });
 

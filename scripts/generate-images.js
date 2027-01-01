@@ -29,21 +29,24 @@ const FONTS = [
   'm-plus-rounded-1c/latin-800.css',
   'noto-sans-sc/700.css',
   'noto-sans-sc/900.css',
+  'noto-sans-tc/700.css',
+  'noto-sans-tc/900.css',
 ];
 
-const page = (theme, css, inner) => `<!doctype html><meta charset="utf-8">
+const page = (theme, htmlLang, css, inner) => `<!doctype html><html lang="${htmlLang}"><meta charset="utf-8">
+<link rel="stylesheet" href="${fileUrl('src/index.css')}">
 ${FONTS.map((f) => `<link rel="stylesheet" href="${fileUrl(`node_modules/@fontsource/${f}`)}">`).join('\n')}
 <style>
   * { box-sizing: border-box; margin: 0; }
   body {
     width: 1200px; height: 630px; position: relative; overflow: hidden; color: ${theme.INK};
-    font: 700 30px/1.45 "M PLUS Rounded 1c", "Noto Sans SC", sans-serif; font-synthesis: none;
+    font: 700 30px/1.45 "M PLUS Rounded 1c", var(--chinese-display-font), sans-serif; font-synthesis: none;
   }
   h1 { font: 900 64px/1.15 ${theme.DISPLAY_FONT}; }
   ${css}
 </style><body>${inner}</body>`;
 
-function typeCard({ theme, t, code, family }) {
+function typeCard({ theme, htmlLang, t, code, family }) {
   const { name, tagline } = t.types[code];
   const chips = code
     .split('')
@@ -51,6 +54,7 @@ function typeCard({ theme, t, code, family }) {
     .join('');
   return page(
     theme,
+    htmlLang,
     `body { background: repeating-conic-gradient(from 3deg at 22% 46%, ${family.bg} 0 10deg, color-mix(in srgb, ${family.bg}, #fff 14%) 10deg 20deg); }
      .card { position: absolute; left: 64px; top: 38px; width: 378px; padding: 11px; background: #fff; border-radius: 24px;
              box-shadow: 0 12px 0 ${family.deep}; transform: rotate(-2.5deg); }
@@ -73,9 +77,10 @@ function typeCard({ theme, t, code, family }) {
   );
 }
 
-function homeCard({ theme, t }) {
+function homeCard({ theme, htmlLang, t }) {
   return page(
     theme,
+    htmlLang,
     `body { background: repeating-conic-gradient(from 4deg at 50% 46%, ${theme.GOLD} 0 10deg, #ffe078 10deg 20deg); }
      .players { position: absolute; inset: 24px 0 auto; display: flex; justify-content: center; align-items: flex-end; height: 370px; }
      .players img { height: 350px; margin: 0 -6px; position: relative;
@@ -105,7 +110,7 @@ const SUIT_COLORS = { s: '#1b1240', h: '#e8203f', d: '#1479e0', c: '#0b8f4d' };
 const FAN = { spade: 'As Ks Qs', heart: 'Ah Kh Qh', diamond: 'Ad Kd Qd', club: 'Ac Kc Qc', none: 'As Kh Qd' };
 
 /** Guides and section pages: the title beside three fanned cards. */
-function sectionCard({ theme, t, section, title, note }) {
+function sectionCard({ theme, htmlLang, t, section, title, note }) {
   const cards = FAN[section.suit || 'none'].split(' ').map((card, i) => {
     const suit = card.slice(-1);
     return `<div class="playing" style="color:${SUIT_COLORS[suit]}; transform: rotate(${(i - 1) * 14}deg); z-index:${i}">
@@ -113,6 +118,7 @@ function sectionCard({ theme, t, section, title, note }) {
   });
   return page(
     theme,
+    htmlLang,
     `body { background: repeating-conic-gradient(from 3deg at 84% 60%, ${section.bg} 0 10deg, color-mix(in srgb, ${section.bg}, #fff 14%) 10deg 20deg); }
      .text { position: absolute; left: 64px; width: 670px; top: 50%; transform: translateY(-50%); padding: 46px 50px 50px;
              background: #fff; border-radius: 28px; box-shadow: 0 12px 0 ${section.deep}; }
@@ -149,8 +155,9 @@ function pngToIco(png, size) {
 
 async function main() {
   const only = process.argv[2] || '';
-  const [{ SUPPORTED_LANGUAGES, getTranslations }, { FAMILIES }, theme, { SECTIONS }] = await Promise.all([
+  const [{ SUPPORTED_LANGUAGES, getTranslations }, { HTML_LANG }, { FAMILIES }, theme, { SECTIONS }] = await Promise.all([
     bundle('src/i18n/translations.ts'),
+    bundle('src/seo/site.ts'),
     bundle('src/bti/families.ts'),
     bundle('src/theme.ts'),
     bundle('src/content/sections.ts'),
@@ -163,18 +170,19 @@ async function main() {
   const htmlFile = path.join(CACHE_DIR, 'card.html');
   for (const lang of SUPPORTED_LANGUAGES) {
     const t = getTranslations(lang);
+    const htmlLang = HTML_LANG[lang];
     const dir = path.join(PUBLIC_DIR, 'og', lang);
     fs.mkdirSync(dir, { recursive: true });
-    const jobs = [['home', homeCard({ theme, t })]];
+    const jobs = [['home', homeCard({ theme, htmlLang, t })]];
     for (const family of FAMILIES) {
-      for (const code of family.types) jobs.push([code, typeCard({ theme, t, code, family })]);
+      for (const code of family.types) jobs.push([code, typeCard({ theme, htmlLang, t, code, family })]);
     }
     for (const section of SECTIONS) {
-      jobs.push([section.key, sectionCard({ theme, t, section, title: t[`${section.key}_heading`] })]);
+      jobs.push([section.key, sectionCard({ theme, htmlLang, t, section, title: t[`${section.key}_heading`] })]);
     }
     for (const { slug, title } of contentIndex[lang].guides) {
       const section = SECTIONS.find((s) => s.key === 'learn');
-      jobs.push([`learn-${slug}`, sectionCard({ theme, t, section, title })]);
+      jobs.push([`learn-${slug}`, sectionCard({ theme, htmlLang, t, section, title })]);
     }
     for (const [name, html] of jobs.filter(([name]) => name.startsWith(only))) {
       fs.writeFileSync(htmlFile, html);

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Alert,
   Box,
   Button,
   Dialog,
@@ -22,13 +23,19 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import TelegramIcon from '@mui/icons-material/Telegram';
 import RedditIcon from '@mui/icons-material/Reddit';
 import QRCode from 'react-qr-code';
-import { useT } from '../i18n/useLangContext';
+import useLangContext, { useT } from '../i18n/useLangContext';
+import { SupportedLanguages, Translations } from '../i18n/translations.type';
+import { SITE_NAME, ogImageUrl } from '../seo/site';
+import { INK } from '../theme';
+import { DoubanIcon, QQIcon, QzoneIcon, WeChatIcon, WeiboIcon } from './brandIcons';
 
 interface ShareDialogProps {
   open: boolean;
   onClose: () => void;
   /** Optional message to share alongside the URL (e.g. result text). */
   text?: string;
+  /** Name of the social card to attach, as in `<Seo image>`. */
+  image?: string;
 }
 
 function getHomeUrl(): string {
@@ -38,61 +45,154 @@ function getHomeUrl(): string {
   return window.location.origin + trimmed;
 }
 
-interface ShareTarget {
-  name: string;
-  color: string;
-  Icon: React.ComponentType<{ fontSize?: 'small' | 'inherit' | 'medium' | 'large' }>;
-  href: (url: string, text: string) => string;
+/** WeChat's built-in browser, where pages are shared from the app's own menu. */
+function isInWeChat(): boolean {
+  return /MicroMessenger/i.test(navigator.userAgent);
 }
 
-const TARGETS: ShareTarget[] = [
+interface ShareContent {
+  url: string;
+  text: string;
+  /** Absolute URL of the social card. */
+  image: string;
+}
+
+interface ShareTarget {
+  id: string;
+  name: (t: Translations) => string;
+  color: string;
+  /** Icon colour, white unless the brand colour is too light for it. */
+  iconColor?: string;
+  Icon: React.ComponentType<{ fontSize?: 'small' | 'inherit' | 'medium' | 'large' }>;
+  /** Omitted for WeChat, which has no web share page. */
+  href?: (content: ShareContent) => string;
+}
+
+function shareLink(base: string, params: Record<string, string>): string {
+  const query = Object.entries(params)
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+    .join('&');
+  return `${base}?${query}`;
+}
+
+const GLOBAL_TARGETS: ShareTarget[] = [
   {
-    name: 'X',
+    id: 'x',
+    name: () => 'X',
     color: '#000000',
     Icon: XIcon,
-    href: (url, text) =>
-      `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+    href: ({ url, text }) => shareLink('https://twitter.com/intent/tweet', { text, url }),
   },
   {
-    name: 'Facebook',
+    id: 'facebook',
+    name: () => 'Facebook',
     color: '#1877F2',
     Icon: FacebookIcon,
-    href: (url) =>
-      `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+    href: ({ url }) => shareLink('https://www.facebook.com/sharer/sharer.php', { u: url }),
   },
   {
-    name: 'WhatsApp',
+    id: 'whatsapp',
+    name: () => 'WhatsApp',
     color: '#25D366',
     Icon: WhatsAppIcon,
-    href: (url, text) =>
-      `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`,
+    href: ({ url, text }) => shareLink('https://wa.me/', { text: `${text} ${url}` }),
   },
   {
-    name: 'Telegram',
+    id: 'telegram',
+    name: () => 'Telegram',
     color: '#229ED9',
     Icon: TelegramIcon,
-    href: (url, text) =>
-      `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+    href: ({ url, text }) => shareLink('https://t.me/share/url', { url, text }),
   },
   {
-    name: 'Reddit',
+    id: 'reddit',
+    name: () => 'Reddit',
     color: '#FF4500',
     Icon: RedditIcon,
-    href: (url, text) =>
-      `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`,
+    href: ({ url, text }) => shareLink('https://www.reddit.com/submit', { url, title: text }),
   },
 ];
 
-export default function ShareDialog({ open, onClose, text }: ShareDialogProps) {
+const CHINA_TARGETS: ShareTarget[] = [
+  {
+    id: 'wechat',
+    name: (t) => t.share_networks.wechat,
+    color: '#07C160',
+    Icon: WeChatIcon,
+  },
+  {
+    id: 'weibo',
+    name: (t) => t.share_networks.weibo,
+    color: '#E6162D',
+    Icon: WeiboIcon,
+    href: ({ url, text, image }) =>
+      shareLink('https://service.weibo.com/share/share.php', { url, title: text, pic: image }),
+  },
+  {
+    id: 'qq',
+    name: (t) => t.share_networks.qq,
+    color: '#12B7F5',
+    Icon: QQIcon,
+    href: ({ url, text, image }) =>
+      shareLink('https://connect.qq.com/widget/shareqq/index.html', {
+        url,
+        title: SITE_NAME,
+        summary: text,
+        pics: image,
+      }),
+  },
+  {
+    id: 'qzone',
+    name: (t) => t.share_networks.qzone,
+    color: '#FECE00',
+    iconColor: INK,
+    Icon: QzoneIcon,
+    href: ({ url, text, image }) =>
+      shareLink('https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey', {
+        url,
+        title: SITE_NAME,
+        summary: text,
+        pics: image,
+      }),
+  },
+  {
+    id: 'douban',
+    name: (t) => t.share_networks.douban,
+    color: '#2D963D',
+    Icon: DoubanIcon,
+    href: ({ url, text, image }) =>
+      shareLink('https://www.douban.com/share/service', {
+        href: url,
+        name: SITE_NAME,
+        text,
+        image,
+      }),
+  },
+];
+
+/**
+ * Every network is offered in every language; the local ones come first. In Taiwan and
+ * Hong Kong those are the global ones.
+ */
+const TARGETS: Record<SupportedLanguages, ShareTarget[]> = {
+  en: [...GLOBAL_TARGETS, ...CHINA_TARGETS],
+  zh: [...CHINA_TARGETS, ...GLOBAL_TARGETS],
+  'zh-hant': [...GLOBAL_TARGETS, ...CHINA_TARGETS],
+};
+
+export default function ShareDialog({ open, onClose, text, image = 'home' }: ShareDialogProps) {
   const t = useT();
+  const { lang } = useLangContext();
   const [copied, setCopied] = useState(false);
   const [url, setUrl] = useState('');
   const [canNativeShare, setCanNativeShare] = useState(false);
+  const [wechatHint, setWechatHint] = useState<string | null>(null);
 
   useEffect(() => {
     if (open) {
       setUrl(getHomeUrl());
       setCopied(false);
+      setWechatHint(null);
       setCanNativeShare(
         typeof navigator !== 'undefined' && typeof navigator.share === 'function',
       );
@@ -100,6 +200,7 @@ export default function ShareDialog({ open, onClose, text }: ShareDialogProps) {
   }, [open]);
 
   const shareText = text || t.share_default_text;
+  const content: ShareContent = { url, text: shareText, image: ogImageUrl(image, lang) };
 
   async function handleCopy() {
     try {
@@ -115,6 +216,20 @@ export default function ShareDialog({ open, onClose, text }: ShareDialogProps) {
         input.focus();
         input.select();
       }
+    }
+  }
+
+  async function handleWeChat() {
+    if (isInWeChat()) {
+      setWechatHint(t.share_wechat_in_app);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${shareText} ${url}`);
+      setWechatHint(`${t.share_wechat_copied}\n${t.share_wechat_scan}`);
+    } catch {
+      // Nothing was copied, so only offer the QR code.
+      setWechatHint(t.share_wechat_scan);
     }
   }
 
@@ -192,28 +307,37 @@ export default function ShareDialog({ open, onClose, text }: ShareDialogProps) {
             <Stack
               direction="row"
               spacing={1}
-              sx={{ flexWrap: 'wrap', rowGap: 1 }}
+              useFlexGap
+              sx={{ flexWrap: 'wrap' }}
               data-testid="share-targets"
             >
-              {TARGETS.map(({ name, color, Icon, href }) => (
-                <Tooltip key={name} title={t.share_on(name)}>
-                  <IconButton
-                    component="a"
-                    href={href(url, shareText)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={t.share_on(name)}
-                    data-testid={`share-target-${name.toLowerCase()}`}
-                    sx={{
-                      color: '#fff',
-                      bgcolor: color,
-                      '&:hover': { bgcolor: color, opacity: 0.85 },
-                    }}
-                  >
-                    <Icon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              ))}
+              {TARGETS[lang].map(({ id, name, color, iconColor = '#fff', Icon, href }) => {
+                const label = t.share_on(name(t));
+                const action = href
+                  ? {
+                      component: 'a',
+                      href: href(content),
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                    }
+                  : { onClick: handleWeChat };
+                return (
+                  <Tooltip key={id} title={label}>
+                    <IconButton
+                      {...action}
+                      aria-label={label}
+                      data-testid={`share-target-${id}`}
+                      sx={{
+                        color: iconColor,
+                        bgcolor: color,
+                        '&:hover': { bgcolor: color, opacity: 0.85 },
+                      }}
+                    >
+                      <Icon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                );
+              })}
               {canNativeShare && (
                 <Tooltip title={t.share_native}>
                   <IconButton
@@ -231,6 +355,16 @@ export default function ShareDialog({ open, onClose, text }: ShareDialogProps) {
                 </Tooltip>
               )}
             </Stack>
+            {wechatHint && (
+              <Alert
+                severity="success"
+                icon={<WeChatIcon fontSize="inherit" />}
+                sx={{ mt: 2, whiteSpace: 'pre-line' }}
+                data-testid="share-wechat-hint"
+              >
+                {wechatHint}
+              </Alert>
+            )}
           </Box>
 
           <Box

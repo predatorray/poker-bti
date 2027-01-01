@@ -63,8 +63,9 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = HTML_LANG[lang];
-    // ~100 KB of @font-face rules, so English visitors never download them.
+    // ~100 KB of @font-face rules each, so English visitors never download them.
     if (lang === 'zh') import('@fontsource/noto-sans-sc/900.css');
+    if (lang === 'zh-hant') import('@fontsource/noto-sans-tc/900.css');
   }, [lang]);
 
   // Type tiles sit far down the page, so a new page must not inherit their scroll

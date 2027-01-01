@@ -32,6 +32,26 @@ test('an English browser stays on a Chinese URL', async ({ page }) => {
   await expect(page).toHaveURL(/\/zh\/test\/$/);
 });
 
+for (const locale of ['zh-TW', 'zh-HK']) {
+  test.describe(`with a ${locale} browser`, () => {
+    test.use({ locale });
+
+    test('the default URLs switch to Traditional Chinese on arrival', async ({ page }) => {
+      await page.goto('/result/NSGI/?utm_source=x');
+      await expect(page).toHaveURL(/\/zh-hant\/result\/NSGI\/\?utm_source=x$/);
+      await expect(page.getByTestId('result-type-name')).toHaveText('賽博殺手');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant');
+    });
+
+    test('a Simplified URL stays Simplified', async ({ page }) => {
+      await page.goto('/zh/');
+      await expect(page.getByTestId('start-test-button')).toHaveText('开始测试');
+      await page.getByTestId('start-test-button').click();
+      await expect(page).toHaveURL(/\/zh\/test\/$/);
+    });
+  });
+}
+
 test.describe('with a Chinese browser', () => {
   test.use({ locale: 'zh-CN' });
 
