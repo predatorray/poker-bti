@@ -1,9 +1,15 @@
 {
   "short_name": "Poker BTI",
   "name": "Poker Behavior Type Indicator",
-  "icons": [],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#0a6b3d",
+  "theme_color": "#1b1240",
   "background_color": "#ffffff"
 }

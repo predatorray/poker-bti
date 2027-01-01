@@ -1,10 +1,11 @@
-import { Box, Container, Divider, Link, Stack } from '@mui/material';
+import { Link, Stack } from '@mui/material';
 import React, { ReactNode } from 'react';
 import { useT } from '../i18n/useLangContext';
+import { INK } from '../theme';
 
 function FooterLink({ children, href }: { href: string; children?: ReactNode }) {
   return (
-    <Link href={href} target="_blank" underline="hover" rel="noopener">
+    <Link href={href} target="_blank" underline="hover" rel="noopener" color="inherit">
       {children}
     </Link>
   );
@@ -13,25 +14,14 @@ function FooterLink({ children, href }: { href: string; children?: ReactNode }) 
 export default function Footer() {
   const t = useT();
   return (
-    <Container
+    <Stack
       component="footer"
-      sx={{
-        mt: 8,
-        fontSize: 12,
-        textAlign: 'center',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
+      direction="row"
+      spacing={4}
+      sx={{ bgcolor: INK, color: '#fff', py: 3, justifyContent: 'center', fontSize: 14, fontWeight: 700 }}
     >
-      <Stack
-        direction="row"
-        divider={<Divider orientation="vertical" flexItem />}
-        spacing={2}
-        sx={{ my: 2, justifyContent: 'center' }}
-      >
-        <Box><FooterLink href="https://www.predatorray.me">{t.footer_author}</FooterLink></Box>
-        <Box><FooterLink href="https://github.com/predatorray/poker-bti">{t.footer_source}</FooterLink></Box>
-      </Stack>
-    </Container>
+      <FooterLink href="https://www.predatorray.me">{t.footer_author}</FooterLink>
+      <FooterLink href="https://github.com/predatorray/poker-bti">{t.footer_source}</FooterLink>
+    </Stack>
   );
 }

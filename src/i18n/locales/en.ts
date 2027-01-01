@@ -6,6 +6,16 @@ const en = {
     "Sixteen Texas Hold'em personalities. Twelve quick questions. Discover the poker player you really are.",
   home_cta_start: 'Take the Test',
   home_footnote: 'About 2 minutes · 12 questions',
+  home_gallery_heading: 'Who sits at this table?',
+  home_gallery_hint:
+    'The first two letters of a type pick its suit: how many hands you play, and whether you bet or call.',
+
+  families: {
+    NS: { name: 'Sharks', style: 'Tight-aggressive', summary: 'Few hands, big bets.' },
+    MS: { name: 'Firecrackers', style: 'Loose-aggressive', summary: 'Any hand, big bets.' },
+    MC: { name: 'Stations', style: 'Loose-passive', summary: 'Any hand, and the answer is call.' },
+    NC: { name: 'Rocks', style: 'Tight-passive', summary: 'Few hands, small pots.' },
+  },
 
   wizard_progress: (current: number, total: number) =>
     `Question ${current} of ${total}`,
@@ -45,6 +55,7 @@ const en = {
   footer_author: 'AUTHOR',
   footer_source: 'SOURCE',
   result_axes_heading: 'Your dimensions',
+  result_family_heading: (family: string) => `More ${family} at the table`,
 
   axis_NM: 'Nit — Maniac',
   axis_SC: 'Shover — Caller',

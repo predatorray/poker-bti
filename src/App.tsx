@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 import theme from './theme';
@@ -14,6 +14,12 @@ import ResultPage from './pages/ResultPage';
 export default function App() {
   const [lang, setLang] = useState<SupportedLanguages>(DEFAULT_LOCALE);
   const langContextValue = useMemo(() => ({ lang, setLang }), [lang]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    // ~100 KB of @font-face rules, so English visitors never download them.
+    if (lang === 'zh') import('@fontsource/noto-sans-sc/900.css');
+  }, [lang]);
 
   return (
     <ThemeProvider theme={theme}>

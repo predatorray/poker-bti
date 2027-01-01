@@ -1,0 +1,29 @@
+{
+  "families": {
+    "NS": { "suit": "s", "bg": "#7a5cff", "light": "#b9a6ff", "felt": "#4a2fc4", "deep": "#2b1687" },
+    "NC": { "suit": "c", "bg": "#22c37b", "light": "#9ff0c4", "felt": "#12915a", "deep": "#07573a" },
+    "MS": { "suit": "h", "bg": "#ff4d6a", "light": "#ffb0a6", "felt": "#c81f47", "deep": "#7d0f35" },
+    "MC": { "suit": "d", "bg": "#2ea6ff", "light": "#a8e2ff", "felt": "#1668cf", "deep": "#0d3d8c" }
+  },
+  "hero": ["NCVI", "NSGI", "MSGT", "MCVI", "NSGT"],
+  "scenes": {
+    "NSGI": { "cards": ["As", "Ks"], "motif": "circuit", "stacks": [{"x":110,"y":1120,"chips":"kkkkkkkk"},{"x":722,"y":1120,"chips":"pppppppp"}] },
+    "NSGT": { "cards": ["Kh", "Ks"], "motif": "quant", "stacks": [{"x":112,"y":1130,"chips":"rpkrpkw","mess":26},{"x":726,"y":1140,"chips":"yyr","mess":30}] },
+    "NSVI": { "cards": ["Qs", "Qc"], "motif": "scope", "char": {"scale":1.12,"dy":10}, "stacks": [{"x":716,"y":1120,"chips":"k"}] },
+    "NSVT": { "cards": ["Ah", "4c"], "motif": "hero", "stacks": [{"x":110,"y":1130,"chips":"yyyyyyyyyy","mess":10},{"x":724,"y":1140,"chips":"ppp","mess":16}] },
+    "NCGI": { "char": {"scale":1.32,"dy":-10,"dx":-40}, "cards": ["Tc", "Td"], "motif": "formulas", "stacks": [{"x":92,"y":1110,"chips":"ggg","scale":1},{"x":736,"y":1110,"chips":"www","scale":1},{"x":148,"y":1170,"chips":"bbb","scale":1}] },
+    "NCGT": { "cards": ["Jc", "Jd"], "motif": "rain", "stacks": [{"x":720,"y":1130,"chips":"gw","mess":18}] },
+    "NCVI": { "cards": ["Ac", "Qc"], "motif": "halo", "stacks": [{"x":112,"y":1130,"chips":"yyyy"}] },
+    "NCVT": { "cards": ["7c", "2h"], "motif": "storm", "stacks": [{"x":716,"y":1140,"chips":"w"}] },
+    "MSGI": { "cards": ["8h", "7h"], "motif": "hud", "stacks": [{"x":96,"y":1110,"chips":"kkkkkkkkkk"},{"x":736,"y":1110,"chips":"rrrrrrrrrr"},{"x":160,"y":1180,"chips":"yyyyy"}] },
+    "MSGT": { "cards": ["Ah", "5h"], "motif": "inferno", "stacks": [{"x":96,"y":1120,"chips":"rkrkrkrkrkrk","mess":18},{"x":736,"y":1130,"chips":"yyyy","mess":30}] },
+    "MSVI": { "cards": ["As", "8c"], "motif": "sunset", "stacks": [{"x":112,"y":1130,"chips":"rrrrrr","mess":8},{"x":722,"y":1130,"chips":"kkkk","mess":8}] },
+    "MSVT": { "cards": ["back", "back"], "motif": "explosion", "stacks": [{"x":84,"y":1090,"chips":"ypypypypyp","mess":22},{"x":748,"y":1090,"chips":"rbrbrbrbrb","mess":22},{"x":160,"y":1180,"chips":"kykyk","mess":26},{"x":680,"y":1186,"chips":"gwgwg","mess":26}],
+      "flying": [[90,520,"y",-24,1],[752,470,"r",28,1.05],[120,250,"p",18,0.75],[716,210,"b",-16,0.8]] },
+    "MCGI": { "cards": ["Kd", "9c"], "motif": "blackboard", "stacks": [{"x":112,"y":1130,"chips":"bbw","mess":6},{"x":724,"y":1130,"chips":"wg","mess":6}] },
+    "MCGT": { "cards": ["7d", "2s"], "motif": "galaxy", "stacks": [{"x":112,"y":1130,"chips":"pbpbp","mess":34},{"x":724,"y":1140,"chips":"yw","mess":30}] },
+    "MCVI": { "cards": ["6d", "4d"], "motif": "ocean", "stacks": [{"x":112,"y":1130,"chips":"bwy","mess":14},{"x":724,"y":1140,"chips":"yy","mess":14}] },
+    "MCVT": { "cards": ["Jd", "3h"], "motif": "party", "stacks": [{"x":104,"y":1130,"chips":"brygp","mess":36},{"x":730,"y":1130,"chips":"yrb","mess":36}],
+      "flying": [[84,520,"r",-30,0.9],[768,620,"y",24,1],[752,120,"g",-12,0.7]] }
+  }
+}

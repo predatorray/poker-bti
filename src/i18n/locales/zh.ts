@@ -8,6 +8,15 @@ const zh: Translations = {
     '十六种德州扑克人格，十二道快问快答，看看牌桌上的你到底是哪一型。',
   home_cta_start: '开始测试',
   home_footnote: '约 2 分钟 · 12 道题',
+  home_gallery_heading: '这张桌上都坐着谁？',
+  home_gallery_hint: '类型的前两个字母决定花色：你玩多少手牌，以及你是下注还是跟注。',
+
+  families: {
+    NS: { name: '鲨鱼', style: '紧凶', summary: '出手少，下注狠。' },
+    MS: { name: '炮仗', style: '松凶', summary: '什么牌都敢重注。' },
+    MC: { name: '跟注站', style: '松弱', summary: '什么牌都玩，问就是跟。' },
+    NC: { name: '磐石', style: '紧弱', summary: '出手少，底池小。' },
+  },
 
   wizard_progress: (current: number, total: number) =>
     `第 ${current} 题 / 共 ${total} 题`,
@@ -31,6 +40,7 @@ const zh: Translations = {
   result_share_text: (code: string, name: string) =>
     `我是 ${code} —— ${name}。你的扑克人格是？`,
   result_axes_heading: '你的四个维度',
+  result_family_heading: (family: string) => `同桌的其他${family}`,
 
   share_button: '分享',
   share_title: '分享 Poker BTI',

@@ -1,12 +1,52 @@
 import React, { useEffect, useState } from 'react';
-import { Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
+import { keyframes } from '@mui/system';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useT } from '../i18n/useLangContext';
 import { TYPE_IMAGES } from '../assets/typeImages';
 import { ALL_TYPE_CODES, TypeCode } from '../bti/types';
+import PokerChip from '../components/poker/PokerChip';
+import Suit from '../components/poker/Suit';
+import { FELT, FELT_DEEP, GOLD, INK } from '../theme';
 
 const MIN_DURATION_MS = 1800;
 const MESSAGE_INTERVAL_MS = 600;
+
+const CARDS = [0, 1, 2, 3, 4];
+const shuffle = keyframes`
+  0%, 100% { transform: rotate(var(--fan)) translateX(0); }
+  45%      { transform: rotate(0deg) translateX(var(--cut)); }
+  70%      { transform: rotate(0deg) translateX(0); }
+`;
+
+function ShufflingDeck() {
+  return (
+    <Box aria-hidden="true" sx={{ position: 'relative', width: 120, height: 168 }}>
+      {CARDS.map((i) => (
+        <Box
+          key={i}
+          sx={{
+            '--fan': `${(i - 2) * 13}deg`,
+            '--cut': `${i % 2 ? 78 : -78}px`,
+            position: 'absolute',
+            inset: 0,
+            display: 'grid',
+            placeItems: 'center',
+            borderRadius: '14px',
+            border: `3px solid ${INK}`,
+            bgcolor: '#5b3df5',
+            boxShadow: `inset 0 0 0 6px #fff, inset 0 0 0 9px ${GOLD}`,
+            transformOrigin: '50% 120%',
+            transform: 'rotate(var(--fan))',
+            animation: `${shuffle} 1.2s ease-in-out infinite`,
+          }}
+        >
+          <Suit suit="spade" size={48} color={GOLD} />
+        </Box>
+      ))}
+    </Box>
+  );
+}
 
 function isValidTypeCode(code: string | undefined): code is TypeCode {
   return !!code && (ALL_TYPE_CODES as string[]).includes(code);
@@ -76,15 +116,17 @@ export default function LoadingPage() {
         alignItems: 'center',
         justifyContent: 'center',
         py: { xs: 6, sm: 10 },
+        overflow: 'hidden',
+        color: '#fff',
+        background: `radial-gradient(ellipse at 50% 40%, #16a567, ${FELT} 45%, ${FELT_DEEP})`,
       }}
       data-testid="loading-page"
     >
-      <Stack spacing={4} alignItems="center">
-        <CircularProgress size={56} thickness={4} />
+      <Stack spacing={5} alignItems="center">
+        <ShufflingDeck />
         <Typography
           variant="h6"
           sx={{
-            color: 'text.secondary',
             textAlign: 'center',
             minHeight: '2.5em',
             transition: 'opacity 0.3s',
@@ -96,15 +138,11 @@ export default function LoadingPage() {
         </Typography>
         <Stack direction="row" spacing={1.25}>
           {messages.map((_, i) => (
-            <Box
+            <PokerChip
               key={i}
-              sx={{
-                width: 10,
-                height: 10,
-                borderRadius: '50%',
-                bgcolor: i <= messageIndex ? 'primary.main' : 'action.disabledBackground',
-                transition: 'background-color 0.3s',
-              }}
+              color="#dd1a3a"
+              size={30}
+              sx={{ opacity: i <= messageIndex ? 1 : 0.25, transition: 'opacity .3s' }}
             />
           ))}
         </Stack>
