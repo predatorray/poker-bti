@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/poker-bti/static/css/main.80d75fc5.css",
-    "main.js": "/poker-bti/static/js/main.3cca5e91.js",
+    "main.js": "/poker-bti/static/js/main.e66b38b2.js",
     "static/js/799.c59b7b8d.chunk.js": "/poker-bti/static/js/799.c59b7b8d.chunk.js",
     "static/css/864.fe15e26b.chunk.css": "/poker-bti/static/css/864.fe15e26b.chunk.css",
     "static/media/noto-sans-sc-extra-900-normal.woff2": "/poker-bti/static/media/noto-sans-sc-extra-900-normal.84efddaf641b1be90f21.woff2",
@@ -128,12 +128,12 @@
     "static/media/noto-sans-sc-chinese-simplified-900-normal-23.woff2": "/poker-bti/static/media/noto-sans-sc-chinese-simplified-900-normal-23.a682efbcf582b1857779.woff2",
     "index.html": "/poker-bti/index.html",
     "main.80d75fc5.css.map": "/poker-bti/static/css/main.80d75fc5.css.map",
-    "main.3cca5e91.js.map": "/poker-bti/static/js/main.3cca5e91.js.map",
+    "main.e66b38b2.js.map": "/poker-bti/static/js/main.e66b38b2.js.map",
     "799.c59b7b8d.chunk.js.map": "/poker-bti/static/js/799.c59b7b8d.chunk.js.map",
     "864.fe15e26b.chunk.css.map": "/poker-bti/static/css/864.fe15e26b.chunk.css.map"
   },
   "entrypoints": [
     "static/css/main.80d75fc5.css",
-    "static/js/main.3cca5e91.js"
+    "static/js/main.e66b38b2.js"
   ]
 }
