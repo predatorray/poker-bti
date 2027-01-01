@@ -1,3 +1,15 @@
+/* Simplified and Traditional fonts draw many shared characters differently, so each
+   script needs its own. App loads Noto Sans SC or TC only for the matching locale. */
+:root {
+  --chinese-display-font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei";
+  --chinese-body-font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
+}
+
+:root:lang(zh-Hant) {
+  --chinese-display-font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei";
+  --chinese-body-font: "PingFang TC", "Microsoft JhengHei";
+}
+
 html, body, #root {
   margin: 0;
   padding: 0;

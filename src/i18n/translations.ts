@@ -6,12 +6,14 @@ import {
 } from './translations.type';
 import en from './locales/en';
 import zh from './locales/zh';
+import zhHant from './locales/zh-hant';
 import { getLanguagePreference } from './LocalLanguagePreference';
 import { DEFAULT_LANGUAGE } from './localePath';
 
 const TranslationsPerLang: Record<SupportedLanguages, Translations> = {
   en,
   zh,
+  'zh-hant': zhHant,
 };
 
 /**
@@ -34,7 +36,7 @@ export function detectPreferredLocale(
 
   const browserLanguages = navigator.languages || [navigator.language];
   for (const lang of browserLanguages) {
-    const matched = supportLanguage(lang) || supportLanguage(lang.split('-')[0]);
+    const matched = supportLanguage(lang);
     if (matched) return matched;
   }
 

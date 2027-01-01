@@ -9,6 +9,7 @@
     "@fontsource/dela-gothic-one": "^6.0.1",
     "@fontsource/m-plus-rounded-1c": "^6.0.1",
     "@fontsource/noto-sans-sc": "^6.0.2",
+    "@fontsource/noto-sans-tc": "^6.0.2",
     "@mui/icons-material": "^7.3.7",
     "@mui/material": "^7.3.7",
     "@testing-library/dom": "^10.4.1",

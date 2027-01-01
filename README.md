@@ -25,7 +25,7 @@ GitHub Pages.
 - MUI 7
 - `react-router-dom` 7 (BrowserRouter)
 - Every page rendered to static HTML at build time, then hydrated
-- Lightweight in-house i18n (English + 简体中文)
+- Lightweight in-house i18n (English, 简体中文 and 繁體中文)
 - Jest + React Testing Library (unit tests)
 - Playwright (end-to-end tests, desktop + mobile profiles)
 
@@ -74,7 +74,7 @@ prompts and the steps to redraw them.
 ## Pages and search
 
 `npm run build` ends with `scripts/prerender.js`, which renders these routes to
-HTML in both languages and writes `sitemap.xml` and `404.html`:
+HTML in every language and writes `sitemap.xml` and `404.html`:
 
 | Route | Page |
 |-------|------|
@@ -83,8 +83,10 @@ HTML in both languages and writes `sitemap.xml` and `404.html`:
 | `/types/` | All 16 types, with a guide to each family's style |
 | `/result/<CODE>/` | One type's profile; also where the test ends |
 
-Chinese pages have the same paths under `/zh/`. Visitors with a Chinese browser,
-or who picked Chinese before, are moved there from the English URLs on arrival.
+Chinese pages have the same paths under `/zh/` (Simplified) and `/zh-hant/`
+(Traditional). Visitors with a Chinese browser, or who picked Chinese before, are
+moved there from the English URLs on arrival: Taiwan, Hong Kong and Macau get
+Traditional, everyone else Simplified.
 
 - Titles, descriptions, canonical and `hreflang` links, social tags and JSON-LD
   come from `src/seo/`. Render `<Seo>` once per page.

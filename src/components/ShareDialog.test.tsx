@@ -38,8 +38,8 @@ describe('ShareDialog', () => {
     expect(targetIds()).toEqual([...china, ...global]);
   });
 
-  test('English visitors see the global networks first', () => {
-    renderDialog('en');
+  test.each(['en', 'zh-hant'] as const)('%s visitors see the global networks first', (lang) => {
+    renderDialog(lang);
     expect(targetIds()[0]).toBe('x');
     expect(targetIds()).toContain('wechat');
   });

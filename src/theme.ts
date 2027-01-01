@@ -9,11 +9,10 @@ export const FELT_DEEP = '#07573a';
 export const AXIS_COLORS = ['#dd1a3a', '#1479e0', '#8a3ffc', '#0b8f4d'];
 
 // Latin display letters come from Dela Gothic One, which ships one (very heavy) weight.
-// Chinese falls through to Noto Sans SC Black, which App loads only for the zh locale.
-export const DISPLAY_FONT =
-  '"Dela Gothic One", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+// Chinese falls through to the fonts index.css picks for the page's script.
+export const DISPLAY_FONT = '"Dela Gothic One", var(--chinese-display-font), sans-serif';
 const BODY_FONT =
-  '"M PLUS Rounded 1c", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif';
+  '"M PLUS Rounded 1c", var(--chinese-body-font), system-ui, sans-serif';
 
 const display = { fontFamily: DISPLAY_FONT, fontWeight: 900 };
 
